@@ -1,0 +1,3697 @@
+{
+ "version": "fixture",
+ "schemaVersion": 1,
+ "exportedAt": "2026-10-31T00:00:00.000Z",
+ "workouts": [
+  {
+   "id": "48657c22-0654-46a2-b52d-f6dfe6fdbe9c",
+   "date": "2026-10-18",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "手臂",
+    "核心",
+    "肩部",
+    "腹部",
+    "臀部"
+   ],
+   "exercises": [
+    {
+     "libId": "shoulder",
+     "muscleGroup": "肩部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "arms",
+     "muscleGroup": "手臂",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "core",
+     "muscleGroup": "核心",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "glutes",
+     "muscleGroup": "臀部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "22a7e154-2872-465e-8665-2630988e31c1",
+   "date": "2026-10-11",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "手臂",
+    "核心",
+    "肩部",
+    "腹部"
+   ],
+   "exercises": [
+    {
+     "libId": "shoulder",
+     "muscleGroup": "肩部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "arms",
+     "muscleGroup": "手臂",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "core",
+     "muscleGroup": "核心",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a7a5875c-4293-40e3-8728-16a639981828",
+   "date": "2026-10-04",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "手臂",
+    "肩部",
+    "腹部"
+   ],
+   "exercises": [
+    {
+     "libId": "shoulder",
+     "muscleGroup": "肩部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "arms",
+     "muscleGroup": "手臂",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2e48a32d-e99b-4dd7-98aa-0921bc998eba",
+   "date": "2026-09-29",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c8E8E93",
+     "muscleGroup": "其他",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5881610c-d530-4d0f-94cc-874c2722f51c",
+   "date": "2026-09-28",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "37b48c70-bdad-40bb-9087-072e9dbccca5",
+   "date": "2026-09-24",
+   "weekday": "Thursday",
+   "muscleGroups": [
+    "腹部"
+   ],
+   "exercises": [
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        25
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        25
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "67a466a4-9ed2-4868-b30f-79897626e1c1",
+   "date": "2026-09-23",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "手臂"
+   ],
+   "exercises": [
+    {
+     "libId": "arms",
+     "muscleGroup": "手臂",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        14,
+        14,
+        14,
+        14,
+        13
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c104d446-a3b0-417d-9c87-c5bea83a648f",
+   "date": "2026-09-22",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "手臂"
+   ],
+   "exercises": [
+    {
+     "libId": "arms",
+     "muscleGroup": "手臂",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        14,
+        14,
+        14,
+        14,
+        14
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dea5158b-dfc2-48f0-b1b9-51b5403a9d92",
+   "date": "2026-09-21",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腹部"
+   ],
+   "exercises": [
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        10,
+        10,
+        10,
+        10,
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9bd5c8c1-b62f-4639-a36e-3c79e3593650",
+   "date": "2026-09-20",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "腹部"
+   ],
+   "exercises": [
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        10,
+        10,
+        10,
+        10,
+        10
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d11d2048-aaa2-434c-81d1-9a7475f66e6f",
+   "date": "2026-09-10",
+   "weekday": "Thursday",
+   "muscleGroups": [
+    "伸展運動",
+    "有氧"
+   ],
+   "exercises": [
+    {
+     "libId": "cardio",
+     "muscleGroup": "有氧",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 0,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "stretch",
+     "muscleGroup": "伸展運動",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7265d1ef-1af7-4a42-9d75-0fb19772144c",
+   "date": "2026-09-09",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "核心",
+    "臀部"
+   ],
+   "exercises": [
+    {
+     "libId": "core",
+     "muscleGroup": "核心",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "glutes",
+     "muscleGroup": "臀部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3d10f4a9-3350-41fc-be52-4e9084246400",
+   "date": "2026-09-08",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "手臂",
+    "腹部"
+   ],
+   "exercises": [
+    {
+     "libId": "arms",
+     "muscleGroup": "手臂",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "abs",
+     "muscleGroup": "腹部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d31d82a4-d6ab-43b6-84e2-ffbc0c1fd2d8",
+   "date": "2026-09-07",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "肩部",
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "shoulder",
+     "muscleGroup": "肩部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1049c4d1-0ecc-41f3-a325-4f0306e706de",
+   "date": "2026-09-06",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "背部",
+    "胸肌"
+   ],
+   "exercises": [
+    {
+     "libId": "chest",
+     "muscleGroup": "胸肌",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "back",
+     "muscleGroup": "背部",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "28e16852-3858-41bf-bf43-530765924ab7",
+   "date": "2026-08-22",
+   "weekday": "Saturday",
+   "muscleGroups": [
+    "有氧"
+   ],
+   "exercises": [
+    {
+     "libId": "cardio",
+     "muscleGroup": "有氧",
+     "color": "#8E8E93",
+     "mode": "length_pace",
+     "equipment": "",
+     "feeling": "",
+     "lengthPace": [
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "48ef892c-f28a-447b-8691-b8193bf58051",
+   "date": "2026-08-15",
+   "weekday": "Saturday",
+   "muscleGroups": [
+    "跑步"
+   ],
+   "exercises": [
+    {
+     "libId": "run",
+     "muscleGroup": "跑步",
+     "color": "#5AC8FA",
+     "mode": "length_pace",
+     "equipment": "",
+     "feeling": "",
+     "lengthPace": [
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fb26cb10-87c5-4f47-9ecd-ca81ce067e83",
+   "date": "2026-08-06",
+   "weekday": "Thursday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c5856D6",
+     "muscleGroup": "其他",
+     "color": "#5856D6",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "23206573-2ee1-4d5b-a893-fed3f68df177",
+   "date": "2026-08-05",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c5AC8FA",
+     "muscleGroup": "其他",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c8E8E93",
+     "muscleGroup": "其他",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "464b4169-8585-45b8-abe9-ac41da0e1edd",
+   "date": "2026-08-04",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cAF52DE",
+     "muscleGroup": "其他",
+     "color": "#AF52DE",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1f57eb6d-8519-4867-8322-8f28aaeeb9f1",
+   "date": "2026-08-03",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "04ddaa28-f1d6-496e-8ed2-7dfb38abb71d",
+   "date": "2026-08-02",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFF6B6B",
+     "muscleGroup": "其他",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFF9500",
+     "muscleGroup": "其他",
+     "color": "#FF9500",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6d8de4ae-4c4e-4bf0-acca-44523441e9a9",
+   "date": "2026-07-26",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "跑步"
+   ],
+   "exercises": [
+    {
+     "libId": "run",
+     "muscleGroup": "跑步",
+     "color": "#5AC8FA",
+     "mode": "length_pace",
+     "equipment": "",
+     "feeling": "",
+     "lengthPace": [
+      {
+       "distance": 5,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4f30d23-ac43-4edc-a6e8-4e747fc40268",
+   "date": "2026-07-19",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "跑步"
+   ],
+   "exercises": [
+    {
+     "libId": "run",
+     "muscleGroup": "跑步",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "laps",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 400,
+       "unit": "m",
+       "note": "",
+       "reps": [
+        25
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6e94df0c-1712-4d74-baba-40067b283042",
+   "date": "2026-07-12",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "跑步"
+   ],
+   "exercises": [
+    {
+     "libId": "run",
+     "muscleGroup": "跑步",
+     "color": "#5AC8FA",
+     "mode": "length_pace",
+     "equipment": "",
+     "feeling": "",
+     "lengthPace": [
+      {
+       "distance": 6,
+       "unit": "mi",
+       "paceMin": 6,
+       "paceSec": 0
+      },
+      {
+       "distance": 6,
+       "unit": "mi",
+       "paceMin": 6,
+       "paceSec": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0d7d9b86-8829-46a2-9fb6-cf82d5315476",
+   "date": "2026-07-05",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "跑步"
+   ],
+   "exercises": [
+    {
+     "libId": "run",
+     "muscleGroup": "跑步",
+     "color": "#5AC8FA",
+     "mode": "length_pace",
+     "equipment": "",
+     "feeling": "",
+     "lengthPace": [
+      {
+       "distance": 10,
+       "unit": "km",
+       "paceMin": 6,
+       "paceSec": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17d70766-2eee-4c04-a803-68d6202337d8",
+   "date": "2026-06-23",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cAF52DE",
+     "muscleGroup": "其他",
+     "color": "#AF52DE",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c8E8E93",
+     "muscleGroup": "其他",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fece3fb4-4bfa-48d2-9f36-5506c6d7e46a",
+   "date": "2026-06-18",
+   "weekday": "Thursday",
+   "muscleGroups": [
+    "胸肌"
+   ],
+   "exercises": [
+    {
+     "libId": "chest",
+     "muscleGroup": "胸肌",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9408620e-9244-4093-8cca-9a11cf907edc",
+   "date": "2026-06-16",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cAF52DE",
+     "muscleGroup": "其他",
+     "color": "#AF52DE",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c8E8E93",
+     "muscleGroup": "其他",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c969511f-c7c5-4ec7-8e37-8eba374296e7",
+   "date": "2026-06-15",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "胸肌"
+   ],
+   "exercises": [
+    {
+     "libId": "chest",
+     "muscleGroup": "胸肌",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aa7a42c6-5af3-4cbb-9975-7db2df990d31",
+   "date": "2026-06-12",
+   "weekday": "Friday",
+   "muscleGroups": [
+    "背部"
+   ],
+   "exercises": [
+    {
+     "libId": "back",
+     "muscleGroup": "背部",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3bf3cd38-e31d-4d4c-9f3e-38f46deb443c",
+   "date": "2026-06-10",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "背部"
+   ],
+   "exercises": [
+    {
+     "libId": "back",
+     "muscleGroup": "背部",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3b0022a3-d51f-46da-84c5-bf8358342b0a",
+   "date": "2026-06-09",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cAF52DE",
+     "muscleGroup": "其他",
+     "color": "#AF52DE",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c8E8E93",
+     "muscleGroup": "其他",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "50fdcc5a-b072-48b7-807d-bc5e8c5fa44f",
+   "date": "2026-06-08",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "背部"
+   ],
+   "exercises": [
+    {
+     "libId": "back",
+     "muscleGroup": "背部",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7d2aa713-6610-4e44-b997-3690da4b2fb3",
+   "date": "2026-06-02",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cAF52DE",
+     "muscleGroup": "其他",
+     "color": "#AF52DE",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c8E8E93",
+     "muscleGroup": "其他",
+     "color": "#8E8E93",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cea0e318-dc26-4cb7-9659-10f1acece118",
+   "date": "2026-05-31",
+   "weekday": "Sunday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e073356e-ed9b-4c3e-8247-cd245705d9c5",
+   "date": "2026-05-26",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7a4960a6-5806-44af-ab56-506f7d94c065",
+   "date": "2026-05-19",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "989b4d6c-923d-48da-b383-c30ec57c6965",
+   "date": "2026-05-12",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f28f4f1e-9c0e-4573-9b94-9519b2414da6",
+   "date": "2026-05-06",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c14c2853-0332-4fcc-a4ae-7ccccdb48c51",
+   "date": "2026-05-05",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1e492565-e77a-4f02-9916-61cb2dacdf4c",
+   "date": "2026-05-04",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c7b9c8ca-975b-4b2f-a30f-d7472f15c1cd",
+   "date": "2026-05-02",
+   "weekday": "Saturday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cEA0000",
+     "muscleGroup": "其他",
+     "color": "#EA0000",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c34C759",
+     "muscleGroup": "其他",
+     "color": "#34C759",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c007AFF",
+     "muscleGroup": "其他",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20567e3a-6d6e-4dc3-b2b7-d0cf86c9f487",
+   "date": "2026-04-28",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFF6B6B",
+     "muscleGroup": "其他",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c5AC8FA",
+     "muscleGroup": "其他",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "39e5444d-77a1-4f27-af0c-15f36b9d8378",
+   "date": "2026-04-22",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "00d85c2e-125f-43d4-bc60-287bdf3f7502",
+   "date": "2026-04-21",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFF6B6B",
+     "muscleGroup": "其他",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c5AC8FA",
+     "muscleGroup": "其他",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "307d1807-fdc9-4a8f-b685-885b9c39c27c",
+   "date": "2026-04-20",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "631d7581-9b75-4875-8321-93dfe2ad19c2",
+   "date": "2026-04-15",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "53fe07ec-9847-4245-9896-7cdb0ba9314d",
+   "date": "2026-04-14",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFF6B6B",
+     "muscleGroup": "其他",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c5AC8FA",
+     "muscleGroup": "其他",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "921f4056-1bdf-49a0-ae25-056fa0a40082",
+   "date": "2026-04-13",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f18f259d-e48c-4fb3-afb2-ac4e3dac88e5",
+   "date": "2026-04-08",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3b6b1ca3-9c92-47e9-9b8a-aeef73d386a3",
+   "date": "2026-04-07",
+   "weekday": "Tuesday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFF6B6B",
+     "muscleGroup": "其他",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c5AC8FA",
+     "muscleGroup": "其他",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4e946972-fead-47d0-8735-6196a8885bdf",
+   "date": "2026-04-06",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "54a816f8-e32e-422e-84e9-b369da2f1fc6",
+   "date": "2026-04-02",
+   "weekday": "Thursday",
+   "muscleGroups": [
+    "其他"
+   ],
+   "exercises": [
+    {
+     "libId": "cFF6B6B",
+     "muscleGroup": "其他",
+     "color": "#FF6B6B",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "cFFCC00",
+     "muscleGroup": "其他",
+     "color": "#FFCC00",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "libId": "c5AC8FA",
+     "muscleGroup": "其他",
+     "color": "#5AC8FA",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f784df69-07ca-4ea5-963f-263d1bff5fcc",
+   "date": "2026-03-25",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "331155ac-9ef6-419e-94eb-fd23e3a026da",
+   "date": "2026-03-23",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1e437492-1669-4aba-b2ea-a58310e1eba6",
+   "date": "2026-03-18",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4eac1f6-00bd-45db-9507-a5b2610fefce",
+   "date": "2026-03-16",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bb2e0418-33da-4619-a083-05be12e534f0",
+   "date": "2026-03-11",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a04808c8-ca46-4f9a-81a9-4c1ae8a8ac95",
+   "date": "2026-03-09",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "890baf74-57ba-45d8-84a3-8b5091fc52de",
+   "date": "2026-03-04",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "789278c2-9db7-410f-9886-9b425fa6c6ea",
+   "date": "2026-03-02",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a91ee075-86a9-4b7d-92fb-7baf93be0082",
+   "date": "2026-02-25",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5ee0a1c2-a9ee-4892-907c-b7b2d56c5cf6",
+   "date": "2026-02-23",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6426ed1f-c771-495b-9c44-ba01824fe9a2",
+   "date": "2026-02-18",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ec348575-e6b7-4522-9d70-87530da917fd",
+   "date": "2026-02-16",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10fc0c84-e6fa-4857-bcce-4a2fe2319e03",
+   "date": "2026-02-11",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5fd1db79-c151-4f97-b831-8a18d9be127d",
+   "date": "2026-02-09",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "055cbf63-a91c-4673-a622-fb466c028d2b",
+   "date": "2026-02-04",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0b9eb41c-3027-4a4c-b717-f547e91add47",
+   "date": "2026-02-02",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2da5866-8211-4f4f-a0e9-96b91fd4d3b4",
+   "date": "2026-01-28",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f17898da-f948-4f7b-82f7-c088aa437484",
+   "date": "2026-01-26",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d66e1215-92f0-4394-aa1f-50664f9999f8",
+   "date": "2026-01-21",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "168b6a9d-442a-4517-bf8c-a765dc92ae62",
+   "date": "2026-01-19",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0acb3f1d-99fb-4d59-94f5-660077f09d4e",
+   "date": "2026-01-14",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "56fe1adf-467b-4d5b-965f-1c351d5ab7df",
+   "date": "2026-01-12",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5366d988-60bc-4a43-ba86-d598c7f46512",
+   "date": "2026-01-09",
+   "weekday": "Friday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0051f0b4-c1ff-4413-a10b-faf5e9f25922",
+   "date": "2026-01-07",
+   "weekday": "Wednesday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "da65e8bb-e1e1-4c9e-b017-5c3875ce1c39",
+   "date": "2026-01-05",
+   "weekday": "Monday",
+   "muscleGroups": [
+    "腿部"
+   ],
+   "exercises": [
+    {
+     "libId": "leg",
+     "muscleGroup": "腿部",
+     "color": "#007AFF",
+     "mode": "weight_sets",
+     "setKind": "weight",
+     "equipment": "",
+     "feeling": "",
+     "weightSets": [
+      {
+       "value": 20,
+       "unit": "kg",
+       "note": "",
+       "reps": [
+        5,
+        5,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "library": [
+  {
+   "id": "leg",
+   "name": "Leg",
+   "muscleGroup": "腿部",
+   "color": "#007AFF",
+   "note": ""
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "muscleGroup": "背部",
+   "color": "#34C759",
+   "note": ""
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "muscleGroup": "胸肌",
+   "color": "#FF6B6B",
+   "note": ""
+  },
+  {
+   "id": "abs",
+   "name": "abs",
+   "muscleGroup": "腹部",
+   "color": "#8E8E93",
+   "note": ""
+  },
+  {
+   "id": "arms",
+   "name": "arms",
+   "muscleGroup": "手臂",
+   "color": "#8E8E93",
+   "note": ""
+  },
+  {
+   "id": "shoulder",
+   "name": "shoulder",
+   "muscleGroup": "肩部",
+   "color": "#8E8E93",
+   "note": ""
+  },
+  {
+   "id": "core",
+   "name": "core",
+   "muscleGroup": "核心",
+   "color": "#8E8E93",
+   "note": ""
+  },
+  {
+   "id": "glutes",
+   "name": "glutes",
+   "muscleGroup": "臀部",
+   "color": "#8E8E93",
+   "note": ""
+  },
+  {
+   "id": "stretch",
+   "name": "stretch",
+   "muscleGroup": "伸展運動",
+   "color": "#8E8E93",
+   "note": ""
+  },
+  {
+   "id": "run",
+   "name": "Run",
+   "muscleGroup": "跑步",
+   "color": "#5AC8FA",
+   "note": "",
+   "recordingMode": "length_pace"
+  },
+  {
+   "id": "cardio",
+   "name": "Cardio",
+   "muscleGroup": "有氧",
+   "color": "#8E8E93",
+   "note": "",
+   "recordingMode": "length_pace"
+  },
+  {
+   "id": "cFF6B6B",
+   "name": "Color #FF6B6B",
+   "muscleGroup": "其他",
+   "color": "#FF6B6B",
+   "note": ""
+  },
+  {
+   "id": "cEA0000",
+   "name": "Color #EA0000",
+   "muscleGroup": "其他",
+   "color": "#EA0000",
+   "note": ""
+  },
+  {
+   "id": "cFF9500",
+   "name": "Color #FF9500",
+   "muscleGroup": "其他",
+   "color": "#FF9500",
+   "note": ""
+  },
+  {
+   "id": "cFFCC00",
+   "name": "Color #FFCC00",
+   "muscleGroup": "其他",
+   "color": "#FFCC00",
+   "note": ""
+  },
+  {
+   "id": "c34C759",
+   "name": "Color #34C759",
+   "muscleGroup": "其他",
+   "color": "#34C759",
+   "note": ""
+  },
+  {
+   "id": "c5AC8FA",
+   "name": "Color #5AC8FA",
+   "muscleGroup": "其他",
+   "color": "#5AC8FA",
+   "note": ""
+  },
+  {
+   "id": "c007AFF",
+   "name": "Color #007AFF",
+   "muscleGroup": "其他",
+   "color": "#007AFF",
+   "note": ""
+  },
+  {
+   "id": "c5856D6",
+   "name": "Color #5856D6",
+   "muscleGroup": "其他",
+   "color": "#5856D6",
+   "note": ""
+  },
+  {
+   "id": "cAF52DE",
+   "name": "Color #AF52DE",
+   "muscleGroup": "其他",
+   "color": "#AF52DE",
+   "note": ""
+  },
+  {
+   "id": "c8E8E93",
+   "name": "Color #8E8E93",
+   "muscleGroup": "其他",
+   "color": "#8E8E93",
+   "note": ""
+  }
+ ],
+ "routines": []
+}

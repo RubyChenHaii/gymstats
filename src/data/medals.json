@@ -1,0 +1,861 @@
+[
+  {
+    "id": "con-leg-1",
+    "name": {
+      "en": "Leg Loyalist",
+      "zh": "腿控"
+    },
+    "desc": {
+      "zh": "一週內從事 2 天以上的腿部運動",
+      "en": "Train legs on 2 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "bronze",
+    "tags": [
+      "leg"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "腿部"
+          ]
+        },
+        "gte": 2
+      }
+    }
+  },
+  {
+    "id": "con-leg-2",
+    "name": {
+      "en": "Leggie",
+      "zh": "美腿"
+    },
+    "desc": {
+      "zh": "一週內從事 3 天以上的腿部運動",
+      "en": "Train legs on 3 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "silver",
+    "tags": [
+      "leg"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "腿部"
+          ]
+        },
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "con-leg-3",
+    "name": {
+      "en": "Drumsticks",
+      "zh": "棒棒腿"
+    },
+    "desc": {
+      "zh": "連續 4 週，每週至少 2 天的腿部運動",
+      "en": "Train legs on at least 2 days a week, for 4 weeks in a row"
+    },
+    "category": "consistency",
+    "rarity": "gold",
+    "tags": [
+      "leg"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "已改版：原本是一週 4 天；連續 4 週每滿一次算 1 次，不重疊，中斷就重新累計",
+    "rule": {
+      "streak": {
+        "window": "week",
+        "length": 4,
+        "each": {
+          "distinctDays": {
+            "muscleGroup": [
+              "腿部"
+            ]
+          },
+          "gte": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "con-leg-4",
+    "name": {
+      "en": "",
+      "zh": ""
+    },
+    "desc": {
+      "zh": "連續取得 3 次「棒棒腿」，也就是連續 12 週，每週至少 2 天的腿部運動",
+      "en": "Earn Drumsticks 3 times in a row: 12 consecutive weeks with at least 2 leg days each week"
+    },
+    "category": "consistency",
+    "rarity": "platinum",
+    "tags": [
+      "leg"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）；名稱留到成就工具階段決定",
+    "rule": {
+      "medalStreak": {
+        "medal": "con-leg-3",
+        "length": 3
+      }
+    }
+  },
+  {
+    "id": "con-back-1",
+    "name": {
+      "en": "Back to Back",
+      "zh": "背對背"
+    },
+    "desc": {
+      "zh": "一週內從事 2 天以上的背部運動",
+      "en": "Train back on 2 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "bronze",
+    "tags": [
+      "back"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "背部"
+          ]
+        },
+        "gte": 2
+      }
+    }
+  },
+  {
+    "id": "con-back-2",
+    "name": {
+      "en": "Backup",
+      "zh": "背份"
+    },
+    "desc": {
+      "zh": "一週內從事 3 天以上的背部運動",
+      "en": "Train back on 3 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "silver",
+    "tags": [
+      "back"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "背部"
+          ]
+        },
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "con-back-3",
+    "name": {
+      "en": "Hanma",
+      "zh": "範馬"
+    },
+    "desc": {
+      "zh": "連續 4 週，每週至少 2 天的背部運動",
+      "en": "Train back on at least 2 days a week, for 4 weeks in a row"
+    },
+    "category": "consistency",
+    "rarity": "gold",
+    "tags": [
+      "back"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "已改版：原本是一週 4 天；連續 4 週每滿一次算 1 次，不重疊，中斷就重新累計",
+    "rule": {
+      "streak": {
+        "window": "week",
+        "length": 4,
+        "each": {
+          "distinctDays": {
+            "muscleGroup": [
+              "背部"
+            ]
+          },
+          "gte": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "con-back-4",
+    "name": {
+      "en": "",
+      "zh": ""
+    },
+    "desc": {
+      "zh": "連續取得 3 次「範馬」，也就是連續 12 週，每週至少 2 天的背部運動",
+      "en": "Earn Hanma 3 times in a row: 12 consecutive weeks with at least 2 back days each week"
+    },
+    "category": "consistency",
+    "rarity": "platinum",
+    "tags": [
+      "back"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）；名稱留到成就工具階段決定",
+    "rule": {
+      "medalStreak": {
+        "medal": "con-back-3",
+        "length": 3
+      }
+    }
+  },
+  {
+    "id": "con-chest-1",
+    "name": {
+      "en": "Chest Bro",
+      "zh": "胸肌夥伴"
+    },
+    "desc": {
+      "zh": "一週內從事 2 天以上的胸肌運動",
+      "en": "Train chest on 2 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "bronze",
+    "tags": [
+      "chest"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "胸肌"
+          ]
+        },
+        "gte": 2
+      }
+    }
+  },
+  {
+    "id": "con-chest-2",
+    "name": {
+      "en": "Chestnut",
+      "zh": "栗子"
+    },
+    "desc": {
+      "zh": "一週內從事 3 天以上的胸肌運動",
+      "en": "Train chest on 3 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "silver",
+    "tags": [
+      "chest"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "胸肌"
+          ]
+        },
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "con-chest-3",
+    "name": {
+      "en": "Chester",
+      "zh": "胸肌人"
+    },
+    "desc": {
+      "zh": "連續 4 週，每週至少 2 天的胸肌運動",
+      "en": "Train chest on at least 2 days a week, for 4 weeks in a row"
+    },
+    "category": "consistency",
+    "rarity": "gold",
+    "tags": [
+      "chest"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "已改版：原本是一週 4 天；連續 4 週每滿一次算 1 次，不重疊，中斷就重新累計",
+    "rule": {
+      "streak": {
+        "window": "week",
+        "length": 4,
+        "each": {
+          "distinctDays": {
+            "muscleGroup": [
+              "胸肌"
+            ]
+          },
+          "gte": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "con-chest-4",
+    "name": {
+      "en": "",
+      "zh": ""
+    },
+    "desc": {
+      "zh": "連續取得 3 次「胸肌人」，也就是連續 12 週，每週至少 2 天的胸肌運動",
+      "en": "Earn Chester 3 times in a row: 12 consecutive weeks with at least 2 chest days each week"
+    },
+    "category": "consistency",
+    "rarity": "platinum",
+    "tags": [
+      "chest"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）；名稱留到成就工具階段決定",
+    "rule": {
+      "medalStreak": {
+        "medal": "con-chest-3",
+        "length": 3
+      }
+    }
+  },
+  {
+    "id": "vol-abs",
+    "name": {
+      "en": "Crunchy Abs",
+      "zh": "腹肌卡唧"
+    },
+    "desc": {
+      "zh": "單日腹肌訓練累計達成 50 reps",
+      "en": "Reach 50 total reps of ab training in a single day"
+    },
+    "category": "volume",
+    "rarity": "gold",
+    "tags": [
+      "abs"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "只算重量模式的 reps（圈數模式的 reps 是圈數）；伸展運動是否排除待定",
+    "rule": {
+      "window": "day",
+      "when": {
+        "totalReps": {
+          "muscleGroup": [
+            "腹部"
+          ]
+        },
+        "gte": 50
+      }
+    }
+  },
+  {
+    "id": "vol-arms",
+    "name": {
+      "en": "Popeye",
+      "zh": "大力水手"
+    },
+    "desc": {
+      "zh": "單日手臂訓練累計達成 70 reps",
+      "en": "Reach 70 total reps of arm training in a single day"
+    },
+    "category": "volume",
+    "rarity": "platinum",
+    "tags": [
+      "arms"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "同 Crunchy Abs",
+    "rule": {
+      "window": "day",
+      "when": {
+        "totalReps": {
+          "muscleGroup": [
+            "手臂"
+          ]
+        },
+        "gte": 70
+      }
+    }
+  },
+  {
+    "id": "dist-marathon",
+    "name": {
+      "en": "Mar-A-Thon",
+      "zh": "馬-拉-松"
+    },
+    "desc": {
+      "zh": "跑步累積總里程每達到 42 公里取得一次",
+      "en": "Earn this each time your total running distance adds up to another 42 km"
+    },
+    "category": "distance",
+    "rarity": "gold",
+    "tags": [
+      "running"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "終身累計、可重複取得；只計算肌群為「跑步」的紀錄（需在 GymReco 把跑步動作的肌群改成「跑步」）",
+    "rule": {
+      "window": "lifetime",
+      "when": {
+        "totalDistance": {
+          "muscleGroup": [
+            "跑步"
+          ],
+          "unit": "km"
+        },
+        "repeatEvery": 42
+      }
+    }
+  },
+  {
+    "id": "mil-green",
+    "name": {
+      "en": "Green Day",
+      "zh": "綠色日"
+    },
+    "desc": {
+      "zh": "當日運動紀錄 2 筆以上且均為綠色",
+      "en": "Log 2 or more exercises in a day, all of them green"
+    },
+    "category": "milestones",
+    "rarity": "bronze",
+    "tags": [
+      "green"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "已定案：當日所有 exercise 都是綠色，而且至少 2 筆",
+    "rule": {
+      "window": "day",
+      "when": {
+        "exerciseCount": {
+          "colors": [
+            "#34C759"
+          ],
+          "only": true
+        },
+        "gte": 2
+      }
+    }
+  },
+  {
+    "id": "mil-triangle",
+    "name": {
+      "en": "Triangle",
+      "zh": "三角形"
+    },
+    "desc": {
+      "zh": "當日運動紀錄 3 種不同肌群的運動",
+      "en": "Train 3 different muscle groups in a single day"
+    },
+    "category": "milestones",
+    "rarity": "bronze",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "用字待統一（筆→種）",
+    "rule": {
+      "window": "day",
+      "when": {
+        "distinctMuscleGroups": {},
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "mil-square",
+    "name": {
+      "en": "Square",
+      "zh": "正方形"
+    },
+    "desc": {
+      "zh": "當日運動紀錄 4 種不同肌群的運動",
+      "en": "Train 4 different muscle groups in a single day"
+    },
+    "category": "milestones",
+    "rarity": "silver",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "用字待統一（筆→種）",
+    "rule": {
+      "window": "day",
+      "when": {
+        "distinctMuscleGroups": {},
+        "gte": 4
+      }
+    }
+  },
+  {
+    "id": "mil-pentagon",
+    "name": {
+      "en": "Pentagon",
+      "zh": "五邊形"
+    },
+    "desc": {
+      "zh": "當日運動紀錄 5 種不同肌群的運動",
+      "en": "Train 5 different muscle groups in a single day"
+    },
+    "category": "milestones",
+    "rarity": "gold",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "用字待統一（筆→種）",
+    "rule": {
+      "window": "day",
+      "when": {
+        "distinctMuscleGroups": {},
+        "gte": 5
+      }
+    }
+  },
+  {
+    "id": "mil-primary",
+    "name": {
+      "en": "Primary Colours",
+      "zh": "三原色"
+    },
+    "desc": {
+      "zh": "單日內完成「紅、黃、藍」顏色的運動至少各一次",
+      "en": "Do exercises in red, yellow and blue at least once each in a single day"
+    },
+    "category": "milestones",
+    "rarity": "silver",
+    "tags": [
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "紅＝任一紅；藍＝淺藍或深藍皆可",
+    "rule": {
+      "window": "day",
+      "when": {
+        "colorsCovered": {
+          "groups": [
+            [
+              "#FF6B6B",
+              "#EA0000"
+            ],
+            [
+              "#FFCC00"
+            ],
+            [
+              "#5AC8FA",
+              "#007AFF"
+            ]
+          ]
+        },
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "mil-rgb",
+    "name": {
+      "en": "RGB",
+      "zh": "RGB"
+    },
+    "desc": {
+      "zh": "單日內完成「紅、綠、藍」顏色的運動至少各一次",
+      "en": "Do exercises in red, green and blue at least once each in a single day"
+    },
+    "category": "milestones",
+    "rarity": "silver",
+    "tags": [
+      "red",
+      "green",
+      "blue"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "紅＝任一紅；藍＝淺藍或深藍皆可",
+    "rule": {
+      "window": "day",
+      "when": {
+        "colorsCovered": {
+          "groups": [
+            [
+              "#FF6B6B",
+              "#EA0000"
+            ],
+            [
+              "#34C759"
+            ],
+            [
+              "#5AC8FA",
+              "#007AFF"
+            ]
+          ]
+        },
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "mil-cmyk",
+    "name": {
+      "en": "CMYK",
+      "zh": "CMYK"
+    },
+    "desc": {
+      "zh": "單日內完成「深藍、紫、黃、灰」顏色的運動至少各一次",
+      "en": "Do exercises in dark blue, purple, yellow and grey at least once each in a single day"
+    },
+    "category": "milestones",
+    "rarity": "gold",
+    "tags": [
+      "blue",
+      "purple",
+      "yellow",
+      "grey"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "深藍＝#007AFF；紫只算 #AF52DE",
+    "rule": {
+      "window": "day",
+      "when": {
+        "colorsCovered": {
+          "groups": [
+            [
+              "#007AFF"
+            ],
+            [
+              "#AF52DE"
+            ],
+            [
+              "#FFCC00"
+            ],
+            [
+              "#8E8E93"
+            ]
+          ]
+        },
+        "gte": 4
+      }
+    }
+  },
+  {
+    "id": "egg-decagon",
+    "name": {
+      "en": "Decagon",
+      "zh": "十邊形"
+    },
+    "desc": {
+      "zh": "單週運動紀錄中包含 10 種不同肌群的運動",
+      "en": "Train 10 different muscle groups within a single week"
+    },
+    "category": "easterEggs",
+    "rarity": "platinum",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctMuscleGroups": {},
+        "gte": 10
+      }
+    }
+  },
+  {
+    "id": "egg-artist",
+    "name": {
+      "en": "Artist",
+      "zh": "藝術家"
+    },
+    "desc": {
+      "zh": "一個月尺度中，每週皆取得「三原色」成就",
+      "en": "Earn Primary Colours in every week of a month"
+    },
+    "category": "easterEggs",
+    "rarity": "silver",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "月類成就用實質天數：每週只計算實際落在該月內的天數；只計算完整月份，月初早於資料起點的月份略過（已定案）",
+    "rule": {
+      "window": "month",
+      "everySegment": "week",
+      "has": {
+        "medal": "mil-primary"
+      }
+    }
+  },
+  {
+    "id": "egg-screen",
+    "name": {
+      "en": "Screen",
+      "zh": "螢幕"
+    },
+    "desc": {
+      "zh": "一個月尺度中，每週皆取得「RGB」成就",
+      "en": "Earn RGB in every week of a month"
+    },
+    "category": "easterEggs",
+    "rarity": "silver",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "同 Artist",
+    "rule": {
+      "window": "month",
+      "everySegment": "week",
+      "has": {
+        "medal": "mil-rgb"
+      }
+    }
+  },
+  {
+    "id": "egg-printer",
+    "name": {
+      "en": "Printer",
+      "zh": "影印機"
+    },
+    "desc": {
+      "zh": "一個月尺度中，每週皆取得「CMYK」成就",
+      "en": "Earn CMYK in every week of a month"
+    },
+    "category": "easterEggs",
+    "rarity": "gold",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "同 Artist",
+    "rule": {
+      "window": "month",
+      "everySegment": "week",
+      "has": {
+        "medal": "mil-cmyk"
+      }
+    }
+  },
+  {
+    "id": "egg-itten",
+    "name": {
+      "en": "Itten's Colour Wheel",
+      "zh": "伊登色相環"
+    },
+    "desc": {
+      "zh": "單週內完成色盤全部 10 種顏色的運動至少各一次",
+      "en": "Do exercises in all 10 palette colours at least once each within a single week"
+    },
+    "category": "easterEggs",
+    "rarity": "platinum",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "兩個紅色不算同一色",
+    "rule": {
+      "window": "week",
+      "when": {
+        "colorsCovered": {
+          "groups": [
+            [
+              "#FF6B6B"
+            ],
+            [
+              "#EA0000"
+            ],
+            [
+              "#FF9500"
+            ],
+            [
+              "#FFCC00"
+            ],
+            [
+              "#34C759"
+            ],
+            [
+              "#5AC8FA"
+            ],
+            [
+              "#007AFF"
+            ],
+            [
+              "#5856D6"
+            ],
+            [
+              "#AF52DE"
+            ],
+            [
+              "#8E8E93"
+            ]
+          ]
+        },
+        "gte": 10
+      }
+    }
+  },
+  {
+    "id": "egg-trinity",
+    "name": {
+      "en": "Trinity",
+      "zh": "三位一體"
+    },
+    "desc": {
+      "zh": "同時持有 Bronze、Silver、Gold 成就至少各一個",
+      "en": "Hold at least one Bronze, one Silver and one Gold medal at the same time"
+    },
+    "category": "easterEggs",
+    "rarity": "platinum",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "lifetime",
+      "when": {
+        "medalsHeld": {
+          "rarity": [
+            "bronze",
+            "silver",
+            "gold"
+          ]
+        },
+        "gte": 1
+      }
+    }
+  }
+]
