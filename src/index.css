@@ -1,0 +1,39 @@
+/* index.css：全域基礎樣式與顏色 token（目前只含外殼用到的；色盤與 Tile 顏色在 M4c 加入）
+   淺／深色先跟隨系統。色碼是佔位值，PRD 也註明要在實際 UI 上確認後再鎖定。 */
+:root {
+  color-scheme: light dark;
+  --gs-bg: #FFFFFF;
+  --gs-fg: #111111;
+  --gs-fg-dim: #6B6B70;
+  --gs-surface: #F2F2F7;
+  --gs-line: #D1D1D6;
+  --gs-accent: #007AFF;
+  --gs-nav-bg: #F7F7F7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gs-bg: #000000;
+    --gs-fg: #F2F2F7;
+    --gs-fg-dim: #A1A1A8;
+    --gs-surface: #1C1C1E;
+    --gs-line: #3A3A3C;
+    --gs-accent: #0A84FF;
+    --gs-nav-bg: #161618;
+  }
+}
+
+/* 以下只在 AppShell 存在時生效（AppShell 會在 <html> 加上 data-gs-shell），不影響驗證頁與成就工具 */
+html[data-gs-shell],
+html[data-gs-shell] body,
+html[data-gs-shell] #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--gs-bg);
+  color: var(--gs-fg);
+  font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-gs-shell] * { box-sizing: border-box; touch-action: pan-x pan-y; }

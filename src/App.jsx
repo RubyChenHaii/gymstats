@@ -1,82 +1,93 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { checkBackup, normalizeBackup } from "./core/normalize.js";
-import { buildReport } from "./core/report.js";
-import { evaluateMedals } from "./core/medals/engine.js";
-import { buildMedalReport } from "./core/medalReport.js";
-import medals from "./data/medals.json";
-import { LangCtx, T, readLang, writeLang, describeBackupError } from "./data/i18n.js";
+// App.jsx：路由分派（a3）
+//   五個分頁放在 AppShell 裡，底部是 BottomNav；#/validate（驗證頁）在外殼之外。
+//   開發模式另有 #/medal-tool（成就建立工具）。
+//   沒有 hash 或認不得的網址，一律換成 #/home（不新增上一頁紀錄）。
+// 設定：語言存 gs_lang（i18n.js 的 readLang／writeLang），字級存 gs_font_scale。
+// 匯入資料：loadData() 的結果放在 DataCtx，各分頁用 useData() 取得；匯入或清除後呼叫 reload()。
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { LangCtx, readLang, writeLang } from "./data/i18n.js";
+import { readJSON, writeJSON } from "./core/storage.js";
+import { DataCtx } from "./data/dataContext.js";
+import { loadData } from "./core/dataStore.js";
+import AppShell from "./components/shell/AppShell.jsx";
+import BottomNav from "./components/shell/BottomNav.jsx";
+import { FONT_SCALES } from "./components/shell/scale.js";
+import { useHashRoute, isTab, replaceRoute, DEFAULT_PATH } from "./components/shell/router.js";
+import HomeTab from "./tabs/HomeTab.jsx";
+import HistoryTab from "./tabs/HistoryTab.jsx";
+import StatTab from "./tabs/StatTab.jsx";
+import MedalTab from "./tabs/MedalTab.jsx";
+import AboutTab from "./tabs/AboutTab.jsx";
+import ValidatePage from "./pages/ValidatePage.jsx";
+import PasteBanner from "./components/PasteImport.jsx";
+import { readLiveSignature, LIVE_KEY_LIST } from "./core/gymrecoLink.js";
 
-// 成就建立工具：只在開發模式（npm start）載入。正式 build 時這個條件是常數 false，
-// 整個分支（連同工具的程式碼）都不會進 bundle。入口：http://localhost:3000/#/medal-tool
-const MedalTool = process.env.NODE_ENV === "development" ? lazy(() => import("./devtools/loadMedalTool.jsx")) : null;
+// 開發用頁面：正式 build 時條件是常數 false，整個分支（連同程式碼）不會進 bundle。
+const DEV = process.env.NODE_ENV === "development";
+const MedalTool = DEV ? lazy(() => import("./devtools/loadMedalTool.jsx")) : null;
+const DEV_PAGES = DEV ? ["medal-tool"] : [];
 
-const useHash = () => {
-  const [hash, setHash] = useState(window.location.hash);
-  useEffect(() => {
-    const onChange = () => setHash(window.location.hash);
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
-  }, []);
-  return hash;
+const TAB_VIEWS = { home: HomeTab, history: HistoryTab, stats: StatTab, medals: MedalTab, about: AboutTab };
+
+const FONT_KEY = "gs_font_scale";
+const readFontKey = () => {
+  const k = readJSON(FONT_KEY, "normal");
+  return typeof k === "string" && Object.prototype.hasOwnProperty.call(FONT_SCALES, k) ? k : "normal";
 };
 
-// M1＋M2：選取 GymReco 匯出的 JSON → 檢查 → 正規化 → 校驗報告＋成就試算
-// （報告本身是開發用的診斷文字，維持中文；介面文字與錯誤訊息有中／英；成就建立工具只有中文，不受語言切換影響）
 export default function App() {
-  const hash = useHash();
-  const [report, setReport] = useState("");
-  const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [lang, setLang] = useState(readLang);
-  const t = T[lang];
-  const toggleLang = () => { const next = lang === "zh" ? "en" : "zh"; writeLang(next); setLang(next); };
+  const route = useHashRoute();
+  const [lang, setLangState] = useState(readLang);
+  const [fontKey, setFontKeyState] = useState(readFontKey);
+  const setLang = (next) => { writeLang(next); setLangState(next); };
+  const setFontKey = (next) => { writeJSON(FONT_KEY, next); setFontKeyState(next); };
+  const [data, setData] = useState(loadData);
+  const dataValue = useMemo(() => ({ data, reload: () => setData(loadData()) }), [data]);
+  // 即時資料（b2b）：wt_ 有變動才重新讀取。同來源其他分頁寫入時有 storage 事件；App 回到前景時也檢查一次。
+  const liveSig = useRef(readLiveSignature());
+  useEffect(() => {
+    const refresh = () => {
+      const sig = readLiveSignature();
+      if (sig === liveSig.current) return;
+      liveSig.current = sig;
+      setData(loadData());
+    };
+    const onStorage = (e) => { if (e.key === null || LIVE_KEY_LIST.includes(e.key)) refresh(); };
+    const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
+    window.addEventListener("storage", onStorage);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+  const [bannerOpen, setBannerOpen] = useState(true); // 每次開啟 App 問一次；按「稍後」或「關閉」就收起
 
-  if (MedalTool && hash.startsWith("#/medal-tool")) {
-    return (
+  const known = isTab(route.tab) || route.tab === "validate" || DEV_PAGES.includes(route.tab);
+  useEffect(() => { if (!known) replaceRoute(DEFAULT_PATH); }, [known]);
+
+  let page = null;
+  if (route.tab === "medal-tool" && MedalTool) {
+    page = (
       <Suspense fallback={<p style={{ padding: 16 }}>載入成就建立工具…</p>}>
         <MedalTool />
       </Suspense>
     );
+  } else if (route.tab === "validate") {
+    page = <ValidatePage setLang={setLang} />;
+  } else if (isTab(route.tab)) {
+    const View = TAB_VIEWS[route.tab];
+    page = (
+      <AppShell nav={<BottomNav route={route} />} fontScale={FONT_SCALES[fontKey]} scrollKey={route.path}>
+        {bannerOpen && data.source !== "live" && <PasteBanner onClose={() => setBannerOpen(false)} />}
+        <View params={route.params} setLang={setLang} fontKey={fontKey} setFontKey={setFontKey} />
+      </AppShell>
+    );
   }
-
-  const onFile = async (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    setError(""); setReport(""); setCopied(false);
-    try {
-      const json = JSON.parse(await file.text());
-      const check = checkBackup(json);
-      if (!check.ok) { setError(describeBackupError(t, check)); return; }
-      const normalized = normalizeBackup(json);
-      const evaluated = evaluateMedals(normalized.records, medals);
-      setReport(`${buildReport(normalized)}\n\n${buildMedalReport(evaluated, medals)}`);
-    } catch (err) {
-      setError(t.appReadFail(err.message));
-    }
-    e.target.value = "";
-  };
-
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(report); setCopied(true); }
-    catch { setCopied(false); }
-  };
 
   return (
     <LangCtx.Provider value={lang}>
-      <div style={{ maxWidth: 720, margin: "0 auto", padding: "16px", fontFamily: "system-ui, sans-serif" }}>
-        <h1 style={{ fontSize: 20 }}>
-          GymStats <button onClick={toggleLang} style={{ marginLeft: 8 }}>{t.langBtn}</button>
-        </h1>
-        <p>{t.appPickFile}</p>
-        <input type="file" accept="application/json,.json" onChange={onFile} />
-        {error && <p style={{ color: "#c0392b" }}>{error}</p>}
-        {report && (
-          <>
-            <p><button onClick={copy}>{copied ? t.appCopied : t.appCopy}</button></p>
-            <pre style={{ whiteSpace: "pre-wrap", fontSize: 13, lineHeight: 1.6 }}>{report}</pre>
-          </>
-        )}
-      </div>
+      <DataCtx.Provider value={dataValue}>{page}</DataCtx.Provider>
     </LangCtx.Provider>
   );
 }

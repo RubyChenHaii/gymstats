@@ -41,6 +41,39 @@ export const T = {
     backupErrBadSchema:(v)=>`schemaVersion 無效：${v}`,
     backupErrTooNew:(v, max)=>`備份的 schemaVersion（${v}）比 GymStats 認得的（${max}）新，請先更新 GymStats。`,
     backupErrNoWorkouts:"缺少 workouts 陣列。",
+    // Navigation & shell（a3）
+    navHome:"首頁", navHistory:"歷史", navStats:"統計", navMedals:"成就", navAbout:"關於",
+    back:"返回",
+    settingsTitle:"設定", settingsLang:"語言", settingsFontSize:"字級",
+    fontNormal:"預設", fontLarge:"大", fontXLarge:"特大",
+    aboutData:"資料", aboutValidate:"驗證頁（暫時）",
+    statExercise:(id)=>`運動：${id}`, statDay:(d)=>`日期：${d}`,
+    // a3 暫代頁面用（M4 做正式畫面時刪除）
+    phSoon:"這一頁在 M4 製作。", phTestExercise:"測試：打開某個運動的統計", phPickFromList:"從首頁或歷史打開某個運動或某一天。",
+    // M4b 匯入
+    importTitle:"GymReco 資料", importPick:"選擇備份檔案",
+    dataEmpty:"還沒有匯入資料。請先在 GymReco 匯出備份 JSON，再從這裡選取。",
+    dataInvalid:"已存的資料無法讀取，請重新匯入。",
+    dataCounts:(w, l, r)=>`${w} 筆訓練、${l} 個動作、${r} 條規則`,
+    dataExportedAt:(d)=>`備份匯出時間：${d}`, dataImportedAt:(d)=>`匯入時間：${d}`,
+    importAsk:"要匯入這份備份嗎？", importReplaceAsk:"要用這份備份取代目前的資料嗎？",
+    importConfirm:"匯入", importCancel:"取消",
+    importOlder:"注意：這份備份比目前的資料舊。",
+    importBadJson:"這個檔案不是有效的 JSON。",
+    importWriteFail:"儲存失敗（可能是空間不足），目前的資料沒有變動。",
+    importDone:"匯入完成。", importDoneNoHistory:"匯入完成，但 Routine 歷史沒有記錄成功。",
+    // M4b 剪貼簿匯入（b2a）
+    pastePick:"從剪貼簿匯入", pasteBtn:"貼上", pasteRetry:"再貼一次", pasteLater:"稍後", pasteClose:"關閉", pasteBusy:"讀取中…",
+    pasteAskEmpty:"還沒有訓練資料。在 GymReco 按「傳送到 GymStats」後，可以從剪貼簿貼上；也可以到「關於」選擇備份檔案。",
+    pasteAskUpdate:"要從剪貼簿更新訓練資料嗎？（先在 GymReco 按「傳送到 GymStats」）",
+    pasteEmpty:"剪貼簿是空的。請先在 GymReco 按「傳送到 GymStats」。",
+    pasteNotBackup:"剪貼簿裡不是 GymReco 備份。請先在 GymReco 按「傳送到 GymStats」。",
+    pasteFail:"無法讀取剪貼簿（可能沒有允許貼上）。",
+    pasteSame:"已是最新資料。", pasteImported:(w)=>`已更新：${w} 筆訓練。`, pasteOlderConfirm:"仍要匯入",
+    // M4b GymReco 即時資料（b2b）
+    liveUsing:"正在使用 GymReco 的即時資料（從 GymReco 打開時自動讀取，不需要匯入）。",
+    liveEmpty:"GymReco 裡還沒有訓練資料。",
+    liveInvalid:"GymReco 的資料無法讀取。請回到 GymReco 重新打開 GymStats；如果還是不行，可以在主畫面的 GymStats 匯入備份。",
   },
   en: {
     // Common
@@ -61,6 +94,39 @@ export const T = {
     backupErrBadSchema:(v)=>`Invalid schemaVersion: ${v}`,
     backupErrTooNew:(v, max)=>`The backup's schemaVersion (${v}) is newer than GymStats supports (${max}). Please update GymStats.`,
     backupErrNoWorkouts:"The workouts array is missing.",
+    // Navigation & shell (a3)
+    navHome:"Home", navHistory:"History", navStats:"Stats", navMedals:"Medals", navAbout:"About",
+    back:"Back",
+    settingsTitle:"Settings", settingsLang:"Language", settingsFontSize:"Text size",
+    fontNormal:"Default", fontLarge:"Large", fontXLarge:"Extra large",
+    aboutData:"Data", aboutValidate:"Validation page (temporary)",
+    statExercise:(id)=>`Exercise: ${id}`, statDay:(d)=>`Date: ${d}`,
+    // a3 placeholder pages (remove when M4 builds the real screens)
+    phSoon:"This page is coming in M4.", phTestExercise:"Test: open an exercise's stats", phPickFromList:"Open an exercise or a day from Home or History.",
+    // M4b import
+    importTitle:"GymReco data", importPick:"Choose backup file",
+    dataEmpty:"No data yet. Export a backup JSON from GymReco, then choose it here.",
+    dataInvalid:"The saved data can't be read. Please import again.",
+    dataCounts:(w, l, r)=>`${w} workouts, ${l} exercises, ${r} routines`,
+    dataExportedAt:(d)=>`Backup exported: ${d}`, dataImportedAt:(d)=>`Imported: ${d}`,
+    importAsk:"Import this backup?", importReplaceAsk:"Replace the current data with this backup?",
+    importConfirm:"Import", importCancel:"Cancel",
+    importOlder:"Note: this backup is older than the current data.",
+    importBadJson:"This file is not valid JSON.",
+    importWriteFail:"Could not save (storage may be full). The current data was not changed.",
+    importDone:"Import complete.", importDoneNoHistory:"Import complete, but the routine history could not be saved.",
+    // M4b clipboard import (b2a)
+    pastePick:"Import from clipboard", pasteBtn:"Paste", pasteRetry:"Paste again", pasteLater:"Later", pasteClose:"Close", pasteBusy:"Reading…",
+    pasteAskEmpty:"No workout data yet. After tapping “Send to GymStats” in GymReco, paste it here — or choose a backup file in About.",
+    pasteAskUpdate:"Update workout data from the clipboard? (Tap “Send to GymStats” in GymReco first.)",
+    pasteEmpty:"The clipboard is empty. Tap “Send to GymStats” in GymReco first.",
+    pasteNotBackup:"The clipboard doesn't contain a GymReco backup. Tap “Send to GymStats” in GymReco first.",
+    pasteFail:"Could not read the clipboard (pasting may not have been allowed).",
+    pasteSame:"Already up to date.", pasteImported:(w)=>`Updated: ${w} workouts.`, pasteOlderConfirm:"Import anyway",
+    // M4b live GymReco data (b2b)
+    liveUsing:"Using live GymReco data (read automatically when opened from GymReco; no import needed).",
+    liveEmpty:"No workouts in GymReco yet.",
+    liveInvalid:"GymReco's data can't be read. Go back to GymReco and open GymStats again. If it still fails, import a backup in the home-screen GymStats.",
   },
 };
 
