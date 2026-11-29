@@ -14,8 +14,10 @@
 const VERSION = "3914e12b9055"; // @gs:version
 const PRECACHE = ["icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest","medal-icons/_default-bronze.png","medal-icons/_default-gold.png","medal-icons/_default-platinum.png","medal-icons/_default-silver.png","medal-icons/con-leg-3.png","static/css/main.ac4d4d44.css","static/js/main.640e9f18.js"]; // @gs:precache
 
-const PREFIX = "gs-precache-";
+// 快取名稱帶上 scope 路徑：同一個網域上可能同時有 /gymstats/ 與 /gymsuite/gymstats/ 兩份 GymStats，名稱相同會互刪
+const PREFIX = `gs-precache:${new URL(self.registration.scope).pathname}:`;
 const CACHE = PREFIX + VERSION;
+const LEGACY_PREFIX = "gs-precache-"; // 2026-11-30 以前的命名（沒帶 scope），遇到就刪
 
 const toURL = (p) => new URL(p, self.registration.scope).href;
 
@@ -33,8 +35,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      // 只刪自己前綴的舊版快取，不碰其他快取
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+      // 只刪自己（同前綴、同 scope）的舊版快取與舊命名的快取，不碰其他 App 的快取
+      .then((keys) => Promise.all(keys.filter((k) => (k.startsWith(PREFIX) && k !== CACHE) || k.startsWith(LEGACY_PREFIX)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
