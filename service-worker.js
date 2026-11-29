@@ -11,8 +11,8 @@
  *   已開著的畫面繼續用舊版，下次開啟 App 才是新版。
  */
 
-const VERSION = "aa95fcaaf3a6"; // @gs:version
-const PRECACHE = ["icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest","medal-icons/_default-bronze.png","medal-icons/_default-gold.png","medal-icons/_default-platinum.png","medal-icons/_default-silver.png","medal-icons/con-leg-3.png","static/css/main.3add45b8.css","static/js/main.65735a49.js"]; // @gs:precache
+const VERSION = "1e7616a8590a"; // @gs:version
+const PRECACHE = ["icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest","medal-icons/_default-bronze.png","medal-icons/_default-gold.png","medal-icons/_default-platinum.png","medal-icons/_default-silver.png","medal-icons/con-leg-3.png","static/css/main.ac4d4d44.css","static/js/main.7439c1d0.js"]; // @gs:precache
 
 const PREFIX = "gs-precache-";
 const CACHE = PREFIX + VERSION;
