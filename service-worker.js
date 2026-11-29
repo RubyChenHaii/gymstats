@@ -11,8 +11,8 @@
  *   已開著的畫面繼續用舊版，下次開啟 App 才是新版。
  */
 
-const VERSION = "3914e12b9055"; // @gs:version
-const PRECACHE = ["icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest","medal-icons/_default-bronze.png","medal-icons/_default-gold.png","medal-icons/_default-platinum.png","medal-icons/_default-silver.png","medal-icons/con-leg-3.png","static/css/main.ac4d4d44.css","static/js/main.640e9f18.js"]; // @gs:precache
+const VERSION = "b5f7f72dfca7"; // @gs:version
+const PRECACHE = ["icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","index.html","manifest.webmanifest","medal-icons/_default-bronze.png","medal-icons/_default-gold.png","medal-icons/_default-platinum.png","medal-icons/_default-silver.png","medal-icons/con-leg-3.png","static/css/main.ac4d4d44.css","static/js/main.a98b8412.js"]; // @gs:precache
 
 // 快取名稱帶上 scope 路徑：同一個網域上可能同時有 /gymstats/ 與 /gymsuite/gymstats/ 兩份 GymStats，名稱相同會互刪
 const PREFIX = `gs-precache:${new URL(self.registration.scope).pathname}:`;
