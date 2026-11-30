@@ -1,6 +1,6 @@
 // App.jsx：路由分派（a3）
-//   五個分頁放在 AppShell 裡，底部是 BottomNav；#/validate（驗證頁）在外殼之外。
-//   開發模式另有 #/medal-tool（成就建立工具）。
+//   五個分頁放在 AppShell 裡，底部是 BottomNav。
+//   開發模式另有 #/validate（驗證頁）和 #/medal-tool（成就建立工具），都在外殼之外。
 //   沒有 hash 或認不得的網址，一律換成 #/home（不新增上一頁紀錄）。
 // 設定：語言存 gs_lang（i18n.js 的 readLang／writeLang），字級存 gs_font_scale。
 // 匯入資料：loadData() 的結果放在 DataCtx，各分頁用 useData() 取得；匯入或清除後呼叫 reload()。
@@ -18,13 +18,14 @@ import HistoryTab from "./tabs/HistoryTab.jsx";
 import StatTab from "./tabs/StatTab.jsx";
 import MedalTab from "./tabs/MedalTab.jsx";
 import AboutTab from "./tabs/AboutTab.jsx";
-import ValidatePage from "./pages/ValidatePage.jsx";
 import { readLiveSignature, LIVE_KEY_LIST } from "./core/gymrecoLink.js";
 
 // 開發用頁面：正式 build 時條件是常數 false，整個分支（連同程式碼）不會進 bundle。
 const DEV = process.env.NODE_ENV === "development";
 const MedalTool = DEV ? lazy(() => import("./devtools/loadMedalTool.jsx")) : null;
-const DEV_PAGES = DEV ? ["medal-tool"] : [];
+// 這裡直接寫 process.env.NODE_ENV（不用 DEV），打包工具才能在正式 build 略過這個動態匯入
+const ValidatePage = process.env.NODE_ENV === "development" ? lazy(() => import("./pages/ValidatePage.jsx")) : null;
+const DEV_PAGES = DEV ? ["medal-tool", "validate"] : [];
 
 const TAB_VIEWS = { home: HomeTab, history: HistoryTab, stats: StatTab, medals: MedalTab, about: AboutTab };
 
@@ -61,7 +62,7 @@ export default function App() {
     };
   }, []);
 
-  const known = isTab(route.tab) || route.tab === "validate" || DEV_PAGES.includes(route.tab);
+  const known = isTab(route.tab) || DEV_PAGES.includes(route.tab);
   useEffect(() => { if (!known) replaceRoute(DEFAULT_PATH); }, [known]);
 
   let page = null;
@@ -71,8 +72,12 @@ export default function App() {
         <MedalTool />
       </Suspense>
     );
-  } else if (route.tab === "validate") {
-    page = <ValidatePage setLang={setLang} />;
+  } else if (route.tab === "validate" && ValidatePage) {
+    page = (
+      <Suspense fallback={<p style={{ padding: 16 }}>載入驗證頁…</p>}>
+        <ValidatePage setLang={setLang} />
+      </Suspense>
+    );
   } else if (isTab(route.tab)) {
     const View = TAB_VIEWS[route.tab];
     page = (

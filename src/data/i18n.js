@@ -47,7 +47,7 @@ export const T = {
     settingsTitle:"設定", settingsLang:"語言", settingsFontSize:"字級",
     backToSuite:"回到 GymSuite",
     fontNormal:"預設", fontLarge:"大", fontXLarge:"特大",
-    aboutData:"資料", aboutValidate:"驗證頁（暫時）",
+    aboutData:"資料", aboutValidate:"驗證頁（開發用）",
     statExercise:(id)=>`運動：${id}`, statDay:(d)=>`日期：${d}`,
     // a3 暫代頁面用（M4 做正式畫面時刪除）
     phSoon:"這一頁在 M4 製作。", phTestExercise:"測試：打開某個運動的統計", phPickFromList:"從首頁或歷史打開某個運動或某一天。",
@@ -67,6 +67,14 @@ export const T = {
     liveUsing:"正在使用 GymSuite 裡 GymReco 的即時資料（自動讀取，不需要匯入）。",
     liveInvalid:"GymReco 的資料無法讀取。請回到 GymSuite 打開 GymReco 確認資料，再重新打開 GymStats。",
     liveEmpty:"GymReco 裡還沒有訓練資料。",
+    // M4b 清除資料與 Routine 歷史（b3）
+    clearData:"清除資料", clearAsk:"要清除匯入的資料嗎？",
+    clearNote:"只清除 GymStats 匯入的備份。Routine 歷史會保留，GymReco 的資料不受影響。",
+    clearConfirm:"清除", clearDone:"已清除匯入的資料。",
+    historyTitle:"Routine 歷史", historyEmpty:"還沒有紀錄。",
+    historyCount:(n)=>`共 ${n} 筆紀錄`, historyLatest:(d)=>`最新紀錄：${d}`,
+    historyShow:"展開清單", historyHide:"收合清單",
+    historyFromImport:"匯入", historyFromLive:"即時資料", historyRules:(n)=>`${n} 條規則`,
   },
   en: {
     // Common
@@ -93,7 +101,7 @@ export const T = {
     settingsTitle:"Settings", settingsLang:"Language", settingsFontSize:"Text size",
     backToSuite:"Back to GymSuite",
     fontNormal:"Default", fontLarge:"Large", fontXLarge:"Extra large",
-    aboutData:"Data", aboutValidate:"Validation page (temporary)",
+    aboutData:"Data", aboutValidate:"Validation page (dev)",
     statExercise:(id)=>`Exercise: ${id}`, statDay:(d)=>`Date: ${d}`,
     // a3 placeholder pages (remove when M4 builds the real screens)
     phSoon:"This page is coming in M4.", phTestExercise:"Test: open an exercise's stats", phPickFromList:"Open an exercise or a day from Home or History.",
@@ -113,6 +121,14 @@ export const T = {
     liveUsing:"Using GymReco's live data in GymSuite (read automatically, no import needed).",
     liveInvalid:"GymReco's data can't be read. Go back to GymSuite, check your data in GymReco, then open GymStats again.",
     liveEmpty:"No workouts in GymReco yet.",
+    // M4b clear data & routine history (b3)
+    clearData:"Clear data", clearAsk:"Clear the imported data?",
+    clearNote:"Only the backup imported into GymStats is removed. Routine history is kept, and GymReco's data is not affected.",
+    clearConfirm:"Clear", clearDone:"Imported data cleared.",
+    historyTitle:"Routine history", historyEmpty:"No records yet.",
+    historyCount:(n)=>`Records: ${n}`, historyLatest:(d)=>`Latest: ${d}`,
+    historyShow:"Show list", historyHide:"Hide list",
+    historyFromImport:"Import", historyFromLive:"Live data", historyRules:(n)=>`Rules: ${n}`,
   },
 };
 
