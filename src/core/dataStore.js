@@ -3,7 +3,7 @@
 // 資料來源（即時資料優先）：
 //   1. 即時資料（b2b）：從 GymReco 打開時，和 GymReco 共用 localStorage，直接讀 wt_（見 gymrecoLink.js）。
 //      每次啟動直接讀、不存成 gs_backup。
-//   2. 匯入的備份（b2、b2a）：主畫面 GymStats 讀不到 wt_（b1 實測，2026-11-29），用檔案或剪貼簿匯入。
+//   2. 匯入的備份（b2）：主畫面 GymStats 讀不到 wt_（b1 實測，2026-11-29），用 GymReco 匯出的備份檔案匯入。
 // - 備份存原檔，啟動時再正規化：normalize.js 之後改規則，舊的匯入也會跟著套用。
 // - 再次匯入時整份取代備份。寫入失敗（例如空間不足）時，原本的資料不會被動到。
 // - Routine 歷史：每次匯入追加一筆當時的 routines，只增不減；清除備份也不會刪。
@@ -114,23 +114,4 @@ export const isOlderBackup = (nextSummary, currentSummary) => {
   const a = Date.parse(nextSummary?.exportedAt ?? "");
   const b = Date.parse(currentSummary?.exportedAt ?? "");
   return Number.isFinite(a) && Number.isFinite(b) && a < b;
-};
-
-// 和目前的是同一份（匯出時間相同、訓練筆數相同）
-export const isSameBackup = (nextSummary, currentSummary) =>
-  !!nextSummary?.exportedAt &&
-  nextSummary.exportedAt === currentSummary?.exportedAt &&
-  nextSummary.workouts === currentSummary?.workouts;
-
-// 快速匯入（剪貼簿用，b2a）：比目前新、或目前沒有資料 → 直接寫入；同一份 → same；較舊 → older（由畫面詢問後再 commitImport）
-// 回傳 { result: "imported"|"same"|"older"|"error"|"writeFail", prepared, historyOk? }
-export const quickImport = (text, fileName, current) => {
-  const prepared = prepareImport(text, fileName);
-  if (!prepared.ok) return { result: "error", prepared };
-  if (current?.status === "ready") {
-    if (isSameBackup(prepared.summary, current.summary)) return { result: "same", prepared };
-    if (isOlderBackup(prepared.summary, current.summary)) return { result: "older", prepared };
-  }
-  const r = commitImport(prepared);
-  return r.ok ? { result: "imported", prepared, historyOk: r.historyOk } : { result: "writeFail", prepared };
 };

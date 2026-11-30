@@ -14,7 +14,8 @@
     "build": "react-scripts build",
     "postbuild": "node scripts/gen-sw.js",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build --nojekyll"
+    "deploy": "gh-pages -d build --nojekyll",
+    "release": "git add . && (git commit -m updates || true) && git push && npm run deploy"
   },
   "eslintConfig": {
     "extends": [

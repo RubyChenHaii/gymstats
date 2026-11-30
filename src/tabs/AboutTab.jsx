@@ -1,13 +1,13 @@
 // AboutTab.jsx：關於（設定區：語言、字級；資料區：匯入 GymReco 備份（M4b）；簡介、匯出之後製作）
 // 語言存 gs_lang、字級存 gs_font_scale，狀態放在 App（字級要傳給 AppShell）。
 import TabPage, { Card, PAD_X, smallBtnStyle } from "./TabPage.jsx";
-import { usePasteImport, PasteStatus } from "../components/PasteImport.jsx";
 import { T, useLang, describeBackupError } from "../data/i18n.js";
 import { fluidSize, fs, FONT_SCALES } from "../components/shell/scale.js";
 import { pushRoute } from "../components/shell/router.js";
 import { useRef, useState } from "react";
 import { useData } from "../data/dataContext.js";
 import { prepareImport, commitImport, isOlderBackup } from "../core/dataStore.js";
+import { IN_SUITE, goToSuite } from "../core/suite.js";
 
 // 語言名稱用各自的語言顯示，不隨介面語言翻譯
 const LANGS = [{ id: "zh", label: "中文" }, { id: "en", label: "English" }];
@@ -54,7 +54,6 @@ function ImportCard() {
   const inputRef = useRef(null);
   const [pending, setPending] = useState(null); // prepareImport 的結果
   const [msg, setMsg] = useState("");
-  const pasteImp = usePasteImport();
 
   const fmt = (iso) => {
     const d = new Date(iso ?? "");
@@ -70,7 +69,6 @@ function ImportCard() {
     e.target.value = ""; // 同一個檔案再選一次也會觸發
     if (!file) return;
     setMsg("");
-    pasteImp.reset();
     try { setPending(prepareImport(await file.text(), file.name)); }
     catch (err) { setPending({ ok: false, code: "readFail", message: err.message }); }
   };
@@ -117,17 +115,8 @@ function ImportCard() {
       ) : (
         <div style={row}>
           <button type="button" style={smallBtnStyle(true)} onClick={() => inputRef.current?.click()}>{t.importPick}</button>
-          <button
-            type="button"
-            style={smallBtnStyle(false)}
-            disabled={pasteImp.state.kind === "busy"}
-            onClick={() => { setPending(null); setMsg(""); pasteImp.paste(); }}
-          >
-            {t.pastePick}
-          </button>
         </div>
       )}
-      <PasteStatus imp={pasteImp} />
       {pendingError && <div style={{ ...line, color: "#FF3B30" }}>{pendingError}</div>}
       {msg && <div style={line}>{msg}</div>}
       <input ref={inputRef} type="file" accept=".json,application/json" onChange={onPick} style={{ display: "none" }} />
@@ -228,7 +217,7 @@ export default function AboutTab({ setLang, fontKey, setFontKey }) {
         {t.settingsFontSize}
         <Segmented options={fontOptions} value={fontKey} onChange={setFontKey} />
       </Card>
-
+      {IN_SUITE && <Card onClick={goToSuite}>{t.backToSuite} ›</Card>}
       <SectionTitle>{t.aboutData}</SectionTitle>
       {data.source === "live" ? <LiveCard /> : <ImportCard />}
       <LinkProbe />

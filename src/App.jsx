@@ -19,7 +19,6 @@ import StatTab from "./tabs/StatTab.jsx";
 import MedalTab from "./tabs/MedalTab.jsx";
 import AboutTab from "./tabs/AboutTab.jsx";
 import ValidatePage from "./pages/ValidatePage.jsx";
-import PasteBanner from "./components/PasteImport.jsx";
 import { readLiveSignature, LIVE_KEY_LIST } from "./core/gymrecoLink.js";
 
 // 開發用頁面：正式 build 時條件是常數 false，整個分支（連同程式碼）不會進 bundle。
@@ -61,7 +60,6 @@ export default function App() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
-  const [bannerOpen, setBannerOpen] = useState(true); // 每次開啟 App 問一次；按「稍後」或「關閉」就收起
 
   const known = isTab(route.tab) || route.tab === "validate" || DEV_PAGES.includes(route.tab);
   useEffect(() => { if (!known) replaceRoute(DEFAULT_PATH); }, [known]);
@@ -79,7 +77,6 @@ export default function App() {
     const View = TAB_VIEWS[route.tab];
     page = (
       <AppShell nav={<BottomNav route={route} />} fontScale={FONT_SCALES[fontKey]} scrollKey={route.path}>
-        {bannerOpen && data.source !== "live" && <PasteBanner onClose={() => setBannerOpen(false)} />}
         <View params={route.params} setLang={setLang} fontKey={fontKey} setFontKey={setFontKey} />
       </AppShell>
     );
