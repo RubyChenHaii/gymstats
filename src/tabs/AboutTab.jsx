@@ -221,6 +221,7 @@ export default function AboutTab({ setLang, fontKey, setFontKey }) {
 
   return (
     <TabPage title={t.navAbout}>
+      {IN_SUITE && <Card onClick={goToSuite}>{t.backToSuite} ›</Card>}
       <SectionTitle>{t.settingsTitle}</SectionTitle>
       <Card>
         {t.settingsLang}
@@ -230,7 +231,6 @@ export default function AboutTab({ setLang, fontKey, setFontKey }) {
         {t.settingsFontSize}
         <Segmented options={fontOptions} value={fontKey} onChange={setFontKey} />
       </Card>
-      {IN_SUITE && <Card onClick={goToSuite}>{t.backToSuite} ›</Card>}
       <SectionTitle>{t.aboutData}</SectionTitle>
       {data.source === "live" ? <LiveCard /> : <ImportCard />}
       <RoutineHistoryCard />
