@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/gymstats/static/css/main.ac4d4d44.css",
-    "main.js": "/gymstats/static/js/main.cbdf3294.js",
+    "main.js": "/gymstats/static/js/main.e363da17.js",
     "index.html": "/gymstats/index.html",
     "main.ac4d4d44.css.map": "/gymstats/static/css/main.ac4d4d44.css.map",
-    "main.cbdf3294.js.map": "/gymstats/static/js/main.cbdf3294.js.map"
+    "main.e363da17.js.map": "/gymstats/static/js/main.e363da17.js.map"
   },
   "entrypoints": [
     "static/css/main.ac4d4d44.css",
-    "static/js/main.cbdf3294.js"
+    "static/js/main.e363da17.js"
   ]
 }
