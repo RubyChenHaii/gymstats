@@ -68,7 +68,7 @@ export const calcMonthColorStats = (workouts, library, viewDate = new Date()) =>
 // ── 2. 組出 CSS 漸層字串 ──────────────────────────────────────────
 // 每種顏色的色標位置 = 它在總天數中所佔區間的「中點」
 // linear：135 度斜向；conic：從 --gs-grad-angle 起算（動態模式下由 CSS 動畫旋轉），最後補一個回到第一色的 360deg 色標讓首尾相接
-export const buildGradientImage = (topColors, colorTotal, gradientStyle = "linear") => {
+export const buildGradientImage = (topColors, colorTotal, gradientStyle = "linear", alpha = GRADIENT_ALPHA) => {
   if (!topColors || topColors.length === 0 || colorTotal <= 0) return null;
   let cum = 0;
   if (gradientStyle === "conic") {
@@ -76,16 +76,16 @@ export const buildGradientImage = (topColors, colorTotal, gradientStyle = "linea
       const frac = count / colorTotal;
       const posDeg = ((cum + frac / 2) * 360).toFixed(1);
       cum += frac;
-      return `${color}${GRADIENT_ALPHA} ${posDeg}deg`;
+      return `${color}${alpha} ${posDeg}deg`;
     });
-    stops.push(`${topColors[0][0]}${GRADIENT_ALPHA} 360deg`);
+    stops.push(`${topColors[0][0]}${alpha} 360deg`);
     return `conic-gradient(from var(--gs-grad-angle, 0deg), ${stops.join(", ")})`;
   }
   const stops = topColors.map(([color, count]) => {
     const frac = count / colorTotal;
     const pos = ((cum + frac / 2) * 100).toFixed(1);
     cum += frac;
-    return `${color}${GRADIENT_ALPHA} ${pos}%`;
+    return `${color}${alpha} ${pos}%`;
   });
   return `linear-gradient(135deg, ${stops.join(", ")})`;
 };
@@ -157,7 +157,7 @@ export function GradientToggle({ mode, onModeChange, style, onStyleChange, lang 
 // ── 5. 漸層卡片 ───────────────────────────────────────────────────
 // 動畫所需的 keyframes。conic 的旋轉靠 @property 註冊 --gs-grad-angle 讓角度可以被動畫化
 // （需要 Safari 16.4+ / Chrome 85+；不支援時 conic 仍會顯示，只是不旋轉）
-const GRADIENT_CSS = `
+export const GRADIENT_CSS = `
 @property --gs-grad-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes gs-grad-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 @keyframes gs-grad-fadein { from { opacity: 0; } to { opacity: 1; } }

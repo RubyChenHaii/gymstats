@@ -8,6 +8,8 @@ import { useRef, useState } from "react";
 import { useData } from "../data/dataContext.js";
 import { prepareImport, commitImport, isOlderBackup, clearBackup, readRoutineHistory } from "../core/dataStore.js";
 import { IN_SUITE, goToSuite } from "../core/suite.js";
+import { useDateTileSettings, DATE_FONTS } from "../components/tiles/dateTileSettings.js";
+import { GRADIENT_STYLES } from "../components/MonthGradient.jsx";
 
 // 語言名稱用各自的語言顯示，不隨介面語言翻譯
 const LANGS = [{ id: "zh", label: "中文" }, { id: "en", label: "English" }];
@@ -20,8 +22,8 @@ const formatTime = (iso, lang) => {
     : d.toLocaleString(lang === "zh" ? "zh-TW" : "en-US", { dateStyle: "medium", timeStyle: "short" });
 };
 
-const Segmented = ({ options, value, onChange }) => (
-  <div style={{ display: "flex", gap: fluidSize(6, 8), marginTop: fluidSize(8, 10) }}>
+const Segmented = ({ options, value, onChange, columns = options.length }) => (
+  <div style={{ display: "grid", gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: fluidSize(6, 8), marginTop: fluidSize(8, 10) }}>
     {options.map((o) => {
       const on = o.id === value;
       return (
@@ -31,7 +33,7 @@ const Segmented = ({ options, value, onChange }) => (
           aria-pressed={on}
           onClick={() => onChange(o.id)}
           style={{
-            flex: 1, minWidth: 0, padding: `${fluidSize(8, 10)} 0`,
+            minWidth: 0, padding: `${fluidSize(8, 10)} 0`,
             borderRadius: fluidSize(8, 10), cursor: "pointer", font: "inherit", fontSize: fs(15),
             border: `1px solid ${on ? "var(--gs-accent)" : "var(--gs-line)"}`,
             background: on ? "var(--gs-accent)" : "var(--gs-bg)",
@@ -213,6 +215,33 @@ function RoutineHistoryCard() {
   );
 }
 
+const GRADIENT_LABEL_KEY = { linear: "gradLinear", conic: "gradConic" };
+
+// 首頁日期格的設定
+function DateTileCards() {
+  const t = T[useLang()];
+  const { gradientStyle, setGradientStyle, fontId, setFontId } = useDateTileSettings();
+  return (
+    <>
+      <Card>
+        {t.settingsDateGradient}
+        <Segmented
+          options={GRADIENT_STYLES.map((id) => ({ id, label: t[GRADIENT_LABEL_KEY[id]] }))}
+          value={gradientStyle} onChange={setGradientStyle}
+        />
+      </Card>
+      <Card>
+        {t.settingsDateFont}
+        <Segmented
+          columns={3}
+          options={DATE_FONTS.map((f) => ({ id: f.id, label: t[f.labelKey] }))}
+          value={fontId} onChange={setFontId}
+        />
+      </Card>
+    </>
+  );
+}
+
 export default function AboutTab({ setLang, fontKey, setFontKey }) {
   const lang = useLang();
   const t = T[lang];
@@ -231,6 +260,7 @@ export default function AboutTab({ setLang, fontKey, setFontKey }) {
         {t.settingsFontSize}
         <Segmented options={fontOptions} value={fontKey} onChange={setFontKey} />
       </Card>
+      <DateTileCards />
       <SectionTitle>{t.aboutData}</SectionTitle>
       {data.source === "live" ? <LiveCard /> : <ImportCard />}
       <RoutineHistoryCard />

@@ -47,6 +47,8 @@ export const T = {
     settingsTitle:"設定", settingsLang:"語言", settingsFontSize:"字級",
     backToSuite:"回到 GymSuite",
     fontNormal:"預設", fontLarge:"大", fontXLarge:"特大",
+    settingsDateGradient:"首頁漸層樣式", gradLinear:"線性", gradConic:"放射狀",
+    settingsDateFont:"首頁日期字體", dateFontDefault:"預設", dateFontTypewriter:"打字機", dateFontArtistic:"藝術",
     aboutData:"資料", aboutValidate:"驗證頁（開發用）",
     statExercise:(id)=>`運動：${id}`, statDay:(d)=>`日期：${d}`,
     // a3 暫代頁面用（M4 做正式畫面時刪除）
@@ -101,6 +103,8 @@ export const T = {
     settingsTitle:"Settings", settingsLang:"Language", settingsFontSize:"Text size",
     backToSuite:"Back to GymSuite",
     fontNormal:"Default", fontLarge:"Large", fontXLarge:"Extra large",
+    settingsDateGradient:"Home gradient style", gradLinear:"Linear", gradConic:"Radial",
+    settingsDateFont:"Home date font", dateFontDefault:"Default", dateFontTypewriter:"Typewriter", dateFontArtistic:"Artistic",
     aboutData:"Data", aboutValidate:"Validation page (dev)",
     statExercise:(id)=>`Exercise: ${id}`, statDay:(d)=>`Date: ${d}`,
     // a3 placeholder pages (remove when M4 builds the real screens)
