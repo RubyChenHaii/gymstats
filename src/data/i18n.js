@@ -77,6 +77,16 @@ export const T = {
     historyCount:(n)=>`共 ${n} 筆紀錄`, historyLatest:(d)=>`最新紀錄：${d}`,
     historyShow:"展開清單", historyHide:"收合清單",
     historyFromImport:"匯入", historyFromLive:"即時資料", historyRules:(n)=>`${n} 條規則`,
+    // Graph（G2）
+    graphTypeWeight:"負重", graphTypeBodyweight:"自重", graphTypeLaps:"趟數", graphTypeDistance:"距離",
+    graphRepsPerSet:"每組 reps", graphLapDistance:"分段距離", graphTotalDistance:"總距離",
+    graphListMeta:(n, d)=>`${n} 天 · 最近 ${d}`,
+    graphDeleted:"（已刪除的動作）", graphNoData:"沒有可以畫成圖表的紀錄。",
+    graphInfoLabel:"圖表說明",
+    graphInfoWeight:["每根長條是一個重量，堆疊的每一段是一組，高度是 reps。","同一天的長條依訓練順序由左到右排列。","長條上方的粗體數字是組數。","一天最多顯示 3 根；超過時保留重量最高的 3 根。","左右滑動可查看較早的紀錄。"],
+    graphInfoBodyweight:["每根長條是一次自重紀錄，堆疊的每一段是一組，高度是 reps。","同一天的長條依訓練順序由左到右排列，最多顯示 3 根。","長條上方的粗體數字是組數。","左右滑動可查看較早的紀錄。"],
+    graphInfoLaps:["每天一根長條，堆疊的每一段是一組的距離，總高度是當日總距離。","長條上方的粗體數字是組數。","左右滑動可查看較早的紀錄。"],
+    graphInfoDistance:["每天一根長條，高度是當日總距離。","左右滑動可查看較早的紀錄。"],
   },
   en: {
     // Common
@@ -133,6 +143,16 @@ export const T = {
     historyCount:(n)=>`Records: ${n}`, historyLatest:(d)=>`Latest: ${d}`,
     historyShow:"Show list", historyHide:"Hide list",
     historyFromImport:"Import", historyFromLive:"Live data", historyRules:(n)=>`Rules: ${n}`,
+    // Graph (G2)
+    graphTypeWeight:"Weighted", graphTypeBodyweight:"Bodyweight", graphTypeLaps:"Laps", graphTypeDistance:"Distance",
+    graphRepsPerSet:"Reps per set", graphLapDistance:"Distance per set", graphTotalDistance:"Total distance",
+    graphListMeta:(n, d)=>`Days: ${n} · Latest ${d}`,
+    graphDeleted:"(deleted exercise)", graphNoData:"No records to chart.",
+    graphInfoLabel:"About this chart",
+    graphInfoWeight:["Each bar is one weight. Each stacked segment is a set; height is reps.","The bold number above a bar is the set count.","Bars for a day run left to right in training order.","Up to 3 bars per day; if there are more, the 3 heaviest are kept.","Swipe sideways to see earlier records."],
+    graphInfoBodyweight:["Each bar is one bodyweight entry. Each stacked segment is a set; height is reps.","The bold number above a bar is the set count.","Bars for a day run left to right in training order, up to 3.","Swipe sideways to see earlier records."],
+    graphInfoLaps:["One bar per day. Each segment is one set's distance; the full height is the day's total.","The bold number above a bar is the set count.","Swipe sideways to see earlier records."],
+    graphInfoDistance:["One bar per day; height is the day's total distance.","Swipe sideways to see earlier records."],
   },
 };
 
