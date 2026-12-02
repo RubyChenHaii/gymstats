@@ -17,4 +17,22 @@ export const BAR_STYLE = {
   axisWidth: 36,            // 縱軸寬度
   majorTicks: 5,            // 縱軸大約分成幾大格
   minorPerMajor: 5,         // 每大格再分幾小格
+  majorLineWidth: 1,     // 大刻度線粗細（px）
+  majorLineOpacity: 0.4,   // 大刻度線濃度
+  minWindow: 10,       // 縮放至少參考幾天
+  lookaheadPx: 80,     // 預判距離：可見範圍左右各多看幾 px
+  zoomOutMs: 150,      // 目標變高（縮小）的時間常數，愈小愈快
+  zoomInMs: 300,       // 目標變低（放大）的時間常數
+  tickFade: 0.3,       // 刻度出現／消失的淡入範圍（佔一格間距的比例）
+};
+// 預覽泡泡（Peek.jsx）
+export const PEEK_STYLE = {
+  holdMs: 200,         // 手指按住多久後顯示
+  moveTolerance: 8,    // 按住期間移動超過幾 px 視為在捲動，取消
+  gap: 8,              // 泡泡和該段的距離
+  arrow: 8,            // 小箭頭大小
+  fontSize: 12, fontWeight: 600,
+  padX: 10, padY: 5, radius: 8,
+  bgMix: 22,           // 泡泡底色：主色佔幾 %，其餘混頁面底色
+  base: "var(--gs-bg, Canvas)", // 頁面底色變數；若你的底色變數不叫 --gs-bg 請改這裡
 };
