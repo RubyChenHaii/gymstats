@@ -42,3 +42,9 @@ export function useDateTileSettings() {
   const setFontId = (id) => { writeJSON(FONT_KEY, id); setFontState(id); };
   return { gradientStyle, setGradientStyle, fontId, setFontId, look: findFont(fontId) };
 }
+
+export const TILE_GRADIENT_ALPHA = "B3"; // 約 70%
+export const GRADIENT_ANIMATION = {
+  conic: "gs-grad-conic-spin 18s linear infinite, gs-grad-fadein 0.6s ease",
+  linear: "gs-grad-flow 12s ease infinite, gs-grad-fadein 0.6s ease",
+};

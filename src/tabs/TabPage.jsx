@@ -45,9 +45,13 @@ export default function TabPage({ title, backTo, children }) {
           ‹ {t.back}
         </button>
       )}
-      <h1 style={{ margin: `${fluidSize(12, 16)} ${PAD_X} ${fluidSize(8, 12)}`, fontSize: fs(28), fontWeight: 700 }}>
-        {title}
-      </h1>
+      {title ? (
+        <h1 style={{ margin: `${fluidSize(12, 16)} ${PAD_X} ${fluidSize(8, 12)}`, fontSize: fs(28), fontWeight: 700 }}>
+          {title}
+        </h1>
+      ) : (
+        <div style={{ height: fluidSize(12, 16) }} />
+      )}
       {children}
     </div>
   );

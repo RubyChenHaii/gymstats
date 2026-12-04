@@ -46,7 +46,7 @@ const collectHistory = (records, libId) => {
   }
 
   return {
-    info: { libId, name: latest.libName, color: latest.color, type, lastDate: latest.date, dayCount: byDate.size },
+    info: { libId, name: latest.libName, color: latest.color, group: latest.group, type, lastDate: latest.date, dayCount: byDate.size },
     byDate,
   };
 };
@@ -94,8 +94,8 @@ const toBar = (segments, extra) => ({
   total: sum(segments.map((s) => s.value)),
 });
 
-const weightDay = (sets, weightByKey) => {
-  const picked = pickHeaviest(sets, MAX_WEIGHT_BARS);
+const weightDay = (sets, weightByKey, limit = MAX_WEIGHT_BARS) => {
+  const picked = pickHeaviest(sets, limit);
   return {
     bars: picked.map((s) => {
       // value／unit 用該組原始紀錄；tone 依重量排名
@@ -154,4 +154,71 @@ export const buildBarSeries = (records, libId) => {
   const maxValue = Math.max(...days.flatMap((d) => d.bars.map((b) => b.total)));
 
   return { ...info, valueUnit, weights, days, maxValue };
+};
+// ── 折線圖資料（G4）─────────────────────────────────────────
+// 負重／自重：每個重量一條線，點＝當天這個重量的總 reps（同一天同重量的各組加總）；
+//   線由重到輕排列，tone 與長條圖相同（同重量跨日期同色）。
+// 趟數：一條線，點＝當日總距離（單位同長條圖）。
+// 距離類的折線圖是配速，之後再做，這裡回傳 null。
+// days 與長條圖的日期一一對應（由舊到新）；point.di 是日期索引。
+export const supportsLine = (type) => type === "weight" || type === "bodyweight" || type === "laps";
+
+export const buildLineSeries = (records, libId) => {
+  const history = collectHistory(records, libId);
+  if (!history || !supportsLine(history.info.type)) return null;
+  const { info, byDate } = history;
+  const dates = [...byDate.keys()];
+  const days = dates.map((date) => ({ date }));
+
+  if (info.type === "laps") {
+    const lastDay = byDate.get(info.lastDate);
+    const valueUnit = lastDay[lastDay.length - 1].unit;
+    const points = dates.map((date, di) => ({ di, value: lapsDay(byDate.get(date), valueUnit).bars[0].total }));
+    return { ...info, valueUnit, days, lines: [{ weight: null, points }] };
+  }
+
+  const weights = buildWeights(byDate);
+  const lines = weights.map((w) => ({
+    weight: { key: w.key, value: w.value, unit: w.unit, noLoad: w.noLoad, tone: w.tone },
+    points: [],
+  }));
+  const lineByKey = new Map(lines.map((l) => [l.weight.key, l]));
+  dates.forEach((date, di) => {
+    const totals = new Map();
+    for (const s of byDate.get(date)) totals.set(weightKey(s), (totals.get(weightKey(s)) || 0) + sum(s.reps));
+    for (const [key, value] of totals) lineByKey.get(key).points.push({ di, value });
+  });
+  return { ...info, valueUnit: "reps", days, lines };
+};
+// ── 單日圖資料（單日頁）──────────────────────────────────────
+// 這一天做過的所有運動，依資料類型分組（reps＝負重／自重、laps＝趟數、distance＝距離），不同類型不混在同一張圖。
+// 長條規則同長條圖（同重量一根、依訓練順序、tone 依該運動全部歷史的重量排名），但不限根數。
+export const DAY_KINDS = ["reps", "laps", "distance"];
+const dayKindOf = (type) => (type === "weight" || type === "bodyweight" ? "reps" : type);
+
+export const buildDaySeries = (records, date) => {
+  const ids = [...new Set(records.filter((r) => r.date === date).map((r) => r.libId))]; // 依第一次出現的順序
+  const found = [];
+  for (const libId of ids) {
+    const history = collectHistory(records, libId);
+    const sets = history && history.byDate.get(date);
+    if (sets) found.push({ info: history.info, byDate: history.byDate, sets, kind: dayKindOf(history.info.type) });
+  }
+  const groups = DAY_KINDS.map((kind) => {
+    const list = found.filter((f) => f.kind === kind);
+    if (list.length === 0) return null;
+    // 同一張距離圖要用同一個單位：取第一個運動當天最後一組的單位
+    const valueUnit = kind === "reps" ? "reps" : list[0].sets[list[0].sets.length - 1].unit;
+    const exercises = list.map(({ info, byDate, sets }) => {
+      let bars;
+      if (kind === "reps") {
+        const weights = buildWeights(byDate);
+        bars = weightDay(sets, new Map(weights.map((w) => [w.key, w])), Infinity).bars;
+      } else if (kind === "laps") bars = lapsDay(sets, valueUnit).bars;
+      else bars = distanceDay(sets, valueUnit).bars;
+      return { libId: info.libId, name: info.name, color: info.color, type: info.type, bars };
+    });
+    return { kind, valueUnit, exercises };
+  }).filter(Boolean);
+  return groups.length ? { date, groups } : null;
 };

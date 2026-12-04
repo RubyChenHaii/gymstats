@@ -1,50 +1,66 @@
 // StatTab.jsx：資訊圖表
-//   #/stats                       運動清單（暫用版，入口草稿完成後替換）
-//   #/stats/exercise/<libId>      某個運動（詳細頁，有返回按鈕）
-//   #/stats/day/<YYYY-MM-DD>      某一天（G4 之後製作）
+//   #/stats                       入口頁（StatHome：日曆＋依肌群分組的運動清單＋篩選）
+//   #/stats/exercise/<libId>      某個運動（詳細頁，有返回按鈕）；長條圖（每組 reps）／折線圖（總計）可切換
+//   #/stats/day/<YYYY-MM-DD>      某一天（單日頁）
 // 認不得的子路徑一律當成分頁首頁。
 import { useMemo, useState } from "react";
 import TabPage, { Card, PAD_X } from "./TabPage.jsx";
 import { T, useLang } from "../data/i18n.js";
 import { useData } from "../data/dataContext.js";
-import { listExercises, buildBarSeries } from "../core/graph/series.js";
+import { buildBarSeries, buildLineSeries } from "../core/graph/series.js";
 import { variantsOf } from "../data/palette.js";
-import { pushRoute, exercisePath } from "../components/shell/router.js";
 import { fluidSize, fs } from "../components/shell/scale.js";
 import BarChart from "../components/graph/BarChart.jsx";
+import LineChart from "../components/graph/LineChart.jsx";
+import IdealRangeTile from "../components/tiles/IdealRangeTile.jsx";
+import DayPage from "./DayPage.jsx";
+import StatHome from "./StatHome.jsx";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 // 各類型的圖表名稱與說明（i18n key）
 const CAPTION_KEY = { weight: "graphRepsPerSet", bodyweight: "graphRepsPerSet", laps: "graphLapDistance", distance: "graphTotalDistance" };
 const INFO_KEY = { weight: "graphInfoWeight", bodyweight: "graphInfoBodyweight", laps: "graphInfoLaps", distance: "graphInfoDistance" };
-const TYPE_KEY = { weight: "graphTypeWeight", bodyweight: "graphTypeBodyweight", laps: "graphTypeLaps", distance: "graphTypeDistance" };
+// 折線圖（總計）的圖表名稱與說明
+const LINE_CAPTION_KEY = { weight: "graphTotalReps", bodyweight: "graphTotalReps", laps: "graphTotalDistance" };
+const LINE_INFO_KEY = { weight: "graphInfoLineReps", bodyweight: "graphInfoLineReps", laps: "graphInfoLineLaps" };
 
 const Dot = ({ color }) => (
   <span style={{ flex: "none", width: "0.65em", height: "0.65em", borderRadius: "50%", background: variantsOf(color).main }} />
 );
 
-function ExerciseList({ records }) {
-  const t = T[useLang()];
-  const list = useMemo(() => listExercises(records), [records]);
-  if (list.length === 0) return <Card>{t.graphNoData}</Card>;
-  return list.map((ex) => (
-    <Card key={ex.libId} onClick={() => pushRoute(exercisePath(ex.libId))}>
-      <span style={{ display: "flex", alignItems: "center", gap: "0.5em", fontSize: fs(17) }}>
-        <Dot color={ex.color} />
-        {ex.name || t.graphDeleted}
-      </span>
-      <span style={{ display: "block", marginTop: 4, fontSize: fs(12), color: "var(--gs-fg-dim)" }}>
-        {t[TYPE_KEY[ex.type]]} · {t.graphListMeta(ex.dayCount, ex.lastDate)}
-      </span>
-    </Card>
-  ));
+// 兩段切換鈕：每組（長條）／總計（折線）
+function ViewToggle({ value, onChange, t }) {
+  const item = (id, text) => {
+    const on = value === id;
+    return (
+      <button
+        key={id} type="button" aria-pressed={on} onClick={() => onChange(id)}
+        style={{
+          padding: `${fs(4)} ${fs(12)}`, cursor: "pointer", font: "inherit", fontSize: fs(13), fontWeight: 600,
+          border: "none", borderRadius: 999,
+          background: on ? "var(--gs-accent)" : "transparent",
+          color: on ? "#FFFFFF" : "var(--gs-accent)",
+        }}
+      >
+        {text}
+      </button>
+    );
+  };
+  return (
+    <span style={{ display: "inline-flex", border: "1.5px solid var(--gs-accent)", borderRadius: 999, overflow: "hidden" }}>
+      {item("perSet", t.graphViewPerSet)}
+      {item("total", t.graphViewTotal)}
+    </span>
+  );
 }
 
 function ExercisePage({ records, libId }) {
   const t = T[useLang()];
   const series = useMemo(() => buildBarSeries(records, libId), [records, libId]);
+  const lineSeries = useMemo(() => buildLineSeries(records, libId), [records, libId]);
   const [showInfo, setShowInfo] = useState(false);
+  const [view, setView] = useState("perSet"); // perSet＝長條圖、total＝折線圖
 
   if (!series) {
     return (
@@ -53,6 +69,10 @@ function ExercisePage({ records, libId }) {
       </TabPage>
     );
   }
+
+  const asLine = view === "total" && !!lineSeries;
+  const caption = asLine ? t[LINE_CAPTION_KEY[series.type]] : t[CAPTION_KEY[series.type]];
+  const info = asLine ? t[LINE_INFO_KEY[series.type]] : t[INFO_KEY[series.type]];
 
   const title = (
     <span style={{ display: "flex", alignItems: "center", gap: "0.45em" }}>
@@ -63,32 +83,36 @@ function ExercisePage({ records, libId }) {
 
   return (
     <TabPage title={title} backTo="/stats">
-      <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, padding: `0 ${PAD_X}`, color: "var(--gs-fg-dim)", fontSize: fs(14) }}>
-        <span>{t[CAPTION_KEY[series.type]]}{series.valueUnit === "reps" ? "" : ` (${series.valueUnit})`}</span>
-        <button
-          type="button"
-          aria-label={t.graphInfoLabel}
-          aria-expanded={showInfo}
-          onClick={() => setShowInfo((v) => !v)}
-          style={{
-            width: fs(24), height: fs(24), padding: 0, borderRadius: "50%", cursor: "pointer",
-            border: "1.5px solid var(--gs-accent)",
-            background: showInfo ? "var(--gs-accent)" : "transparent",
-            color: showInfo ? "#FFFFFF" : "var(--gs-accent)",
-            font: "inherit", fontSize: fs(14), fontStyle: "italic", fontWeight: 700, lineHeight: 1,
-          }}
-        >
-          i
-        </button>
+      <div style={{ display: "flex", justifyContent: lineSeries ? "space-between" : "flex-end", alignItems: "center", gap: 8, padding: `0 ${PAD_X}`, color: "var(--gs-fg-dim)", fontSize: fs(14) }}>
+        {lineSeries && <ViewToggle value={view} onChange={setView} t={t} />}
+        <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span>{caption}{series.valueUnit === "reps" ? "" : ` (${series.valueUnit})`}</span>
+          <button
+            type="button"
+            aria-label={t.graphInfoLabel}
+            aria-expanded={showInfo}
+            onClick={() => setShowInfo((v) => !v)}
+            style={{
+              width: fs(24), height: fs(24), padding: 0, borderRadius: "50%", cursor: "pointer",
+              border: "1.5px solid var(--gs-accent)",
+              background: showInfo ? "var(--gs-accent)" : "transparent",
+              color: showInfo ? "#FFFFFF" : "var(--gs-accent)",
+              font: "inherit", fontSize: fs(14), fontStyle: "italic", fontWeight: 700, lineHeight: 1,
+            }}
+          >
+            i
+          </button>
+        </span>
       </div>
       {showInfo && (
         <Card>
-          {t[INFO_KEY[series.type]].map((line) => <p key={line} style={{ margin: "4px 0" }}>{line}</p>)}
+          {info.map((line) => <p key={line} style={{ margin: "4px 0" }}>{line}</p>)}
         </Card>
       )}
       <div style={{ padding: `${fluidSize(4, 6)} ${PAD_X} 0` }}>
-        <BarChart series={series} />
+        {asLine ? <LineChart series={lineSeries} /> : <BarChart series={series} />}
       </div>
+      <IdealRangeTile libId={series.libId} type={series.type} weights={series.weights} />
     </TabPage>
   );
 }
@@ -105,16 +129,12 @@ export default function StatTab({ params }) {
     return <ExercisePage key={value} records={data.records} libId={value} />;
   }
   if (kind === "day" && DATE_RE.test(value || "")) {
-    return (
-      <TabPage title={t.navStats} backTo="/history">
-        <Card>{t.statDay(value)}</Card>
-        <Card>{t.phSoon}</Card>
-      </TabPage>
-    );
+    if (!ready) return <TabPage title={value} backTo="/history">{notReady}</TabPage>;
+    return <DayPage key={value} records={data.records} date={value} />;
   }
   return (
-    <TabPage title={t.navStats}>
-      {ready ? <ExerciseList records={data.records} /> : notReady}
+    <TabPage>
+      {ready ? <StatHome records={data.records} /> : notReady}
     </TabPage>
   );
 }

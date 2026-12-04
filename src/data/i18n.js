@@ -87,6 +87,36 @@ export const T = {
     graphInfoBodyweight:["每根長條是一次自重紀錄，堆疊的每一段是一組，高度是 reps。","同一天的長條依訓練順序由左到右排列，最多顯示 3 根。","長條上方的粗體數字是組數。","左右滑動可查看較早的紀錄。"],
     graphInfoLaps:["每天一根長條，堆疊的每一段是一組的距離，總高度是當日總距離。","長條上方的粗體數字是組數。","左右滑動可查看較早的紀錄。"],
     graphInfoDistance:["每天一根長條，高度是當日總距離。","左右滑動可查看較早的紀錄。"],
+    // 首頁 Tile（G3）
+    tileMenuEdit:"編輯 tile（選擇顯示內容）", tileMenuRemove:"移除", tileMenuCancel:"取消",
+    tilePickTitle:"選擇 tile 內容", tilePickExercise:"選擇運動",
+    tileKindExercise:"運動統計", tileKindExerciseDesc:"追蹤單一運動的進度",
+    tileKindDate:"今日日期", tileKindDateDesc:"今天的日期與本月運動漸層",
+    tileKindLastDay:"上次運動日", tileKindLastDayDesc:"上一個有訓練的日子做了哪些運動",
+    tileExerciseRecent:"最近做過的運動", tileExerciseRecentDesc:"自動顯示最近一次訓練的運動",
+    tileNoData:"沒有紀錄", tileEmptyLabel:"空白格",
+    tileSizeSmall:"小", tileSizeLarge:"大", tileMenuPick:"選擇顯示內容", tileToday:"今天",
+    tileDaysAgo:(n)=>n===1?"昨天":`${n} 天前`,
+    idealTitle:"理想區間", idealNone:"尚未設定", idealHint:"長按編輯",
+    idealTotalLine:(c, tol)=>`總 reps：${c} ± ${tol}`,
+    idealPerSetLine:(sets, target)=>`每組 reps：${sets} 組內達成 ${target}`,
+    idealEditTotal:"總 reps（目標 ± 範圍）", idealEditPerSet:"每組 reps（前 N 組累計達成）", idealEditSetsWithin:"組內達成",
+    idealSave:"完成", idealCancel:"取消", idealClear:"清除",
+    idealErr:"請輸入有效的數字（目標與組數要大於 0），或把整組留空。",
+    idealColTotal:"總 reps", idealColPerSet:"N 組→M", idealAddWeight:"＋ 新增重量", idealNoMoreWeights:"沒有可新增的重量",
+    idealRemove:"移除這個重量", idealMenuEdit:"編輯理想區間", idealMenuClear:"清除全部",
+    // 折線圖（G4）
+    graphViewPerSet:"每組", graphViewTotal:"總計", graphTotalReps:"總 reps",
+    graphInfoLineReps:["每條線是一個重量，線上的點是那天這個重量的總 reps（同一天同重量的各組會加總）。","點上方的數字是總 reps；長按或移入點可以看重量。","淡色色帶是理想區間（總 reps），虛線是區間中心。","左右滑動可查看較早的紀錄。"],
+    graphInfoLineLaps:["每天一個點，高度是當日總距離。","長按或移入點可以看數值。","左右滑動可查看較早的紀錄。"],
+    // 單日頁
+    dayTabReps:"Reps", dayTabLaps:"趟數", dayTabDistance:"里程",
+    // filter
+    filterLabel:"篩選", filterTitle:"篩選", filterHint:"點選項目切換顯示或不顯示；沒有勾的不會出現在清單。",
+    filterGroups:"肌群", filterColors:"顏色", filterShowAll:"全部顯示", filterDone:"完成", filterUnknown:"未知",
+    filterActive:(n)=>`已隱藏 ${n} 項`,
+    statCalendar:"日曆", statWorkouts:"運動", statLatest:(d)=>`最近 ${d}`,
+    statFilteredEmpty:"目前的篩選條件下沒有運動可以顯示。",
   },
   en: {
     // Common
@@ -153,6 +183,36 @@ export const T = {
     graphInfoBodyweight:["Each bar is one bodyweight entry. Each stacked segment is a set; height is reps.","The bold number above a bar is the set count.","Bars for a day run left to right in training order, up to 3.","Swipe sideways to see earlier records."],
     graphInfoLaps:["One bar per day. Each segment is one set's distance; the full height is the day's total.","The bold number above a bar is the set count.","Swipe sideways to see earlier records."],
     graphInfoDistance:["One bar per day; height is the day's total distance.","Swipe sideways to see earlier records."],
+    // Home tiles (G3)
+    tileMenuEdit:"Edit tile (choose content)", tileMenuRemove:"Remove", tileMenuCancel:"Cancel",
+    tilePickTitle:"Choose tile content", tilePickExercise:"Choose exercise",
+    tileKindExercise:"Exercise stats", tileKindExerciseDesc:"Track progress of a single exercise",
+    tileKindDate:"Today's date", tileKindDateDesc:"Today's date over this month's color gradient",
+    tileKindLastDay:"Last workout day", tileKindLastDayDesc:"What you did on your last training day",
+    tileExerciseRecent:"Most recent exercise", tileExerciseRecentDesc:"Automatically shows the exercise you trained last",
+    tileNoData:"No records", tileEmptyLabel:"Empty tile",
+    tileSizeSmall:"Small", tileSizeLarge:"Large", tileMenuPick:"Choose content", tileToday:"Today",
+    tileDaysAgo:(n)=>n===1?"Yesterday":`${n} days ago`,
+    idealTitle:"Ideal range", idealNone:"Not set", idealHint:"Long-press to edit",
+    idealTotalLine:(c, tol)=>`Total reps: ${c} ± ${tol}`,
+    idealPerSetLine:(sets, target)=>`Per set: reach ${target} within ${sets} sets`,
+    idealEditTotal:"Total reps (target ± range)", idealEditPerSet:"Per set (cumulative over the first N sets)", idealEditSetsWithin:"sets, reach",
+    idealSave:"Done", idealCancel:"Cancel", idealClear:"Clear",
+    idealErr:"Enter valid numbers (target and sets must be above 0), or leave a group empty.",
+    idealColTotal:"Total", idealColPerSet:"Sets→reps", idealAddWeight:"+ Add weight", idealNoMoreWeights:"No more weights to add",
+    idealRemove:"Remove this weight", idealMenuEdit:"Edit ideal ranges", idealMenuClear:"Clear all",
+    // Line chart (G4)
+    graphViewPerSet:"Per set", graphViewTotal:"Total", graphTotalReps:"Total reps",
+    graphInfoLineReps:["Each line is one weight. A point is that weight's total reps for the day (all sets at that weight are added up).","The number above a point is the total reps; long-press or hover a point to see the weight.","The soft band is the ideal range (total reps); the dashed line is its center.","Swipe sideways to see earlier records."],
+    graphInfoLineLaps:["One point per day; height is the day's total distance.","Long-press or hover a point to see its value.","Swipe sideways to see earlier records."],
+    // Day page
+    dayTabReps:"Reps", dayTabLaps:"Laps", dayTabDistance:"Distance",
+    // filter
+    filterLabel:"Filter", filterTitle:"Filter", filterHint:"Tap to show or hide. Unchecked items are left out of the list.",
+    filterGroups:"Muscle groups", filterColors:"Colors", filterShowAll:"Show all", filterDone:"Done", filterUnknown:"Unknown",
+    filterActive:(n)=>`${n} hidden`,
+    statCalendar:"Calendar", statWorkouts:"Workouts", statLatest:(d)=>`Last ${d}`,
+    statFilteredEmpty:"No exercises match the current filter.",
   },
 };
 

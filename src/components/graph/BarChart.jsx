@@ -1,32 +1,46 @@
-// BarChart.jsx：完整版堆疊長條圖（G2）。資料來自 core/graph/series.js 的 buildBarSeries。
+// BarChart.jsx：完整版堆疊長條圖（G2；理想區間：每組 reps 的橘色虛線與皇冠）。資料來自 core/graph/series.js 的 buildBarSeries。
 // 橫軸可左右滑動，預設停在最新日期；縱軸固定在右側。
+// 理想區間（core/idealRange.js）依重量各自設定：某個重量有「N 組內達成 M」時，
+//   該重量的長條前 N 組累計 reps ≥ M 就在標籤上方標皇冠（達標的都標）；
+//   橘色虛線每天只畫一條：畫在「當天有設定的長條中 reps 最高的那根」所屬重量的 M 高度（縱軸上限會涵蓋它）。
 import { useLayoutEffect, useMemo, useRef } from "react";
 import useAutoYScale from "./useAutoYScale.js";
 import { fluidSize, fs } from "../shell/scale.js";
 import { variantsOf } from "../../data/palette.js";
 import { fmtDistance } from "../../utils/paceUtils.js";
-import { BAR_STYLE as S } from "./graphStyle.js";
+import { BAR_STYLE as S, IDEAL_STYLE as I } from "./graphStyle.js";
 import { T, useLang } from "../../data/i18n.js";
 import { PeekArea, PeekTarget } from "./Peek.jsx";
+import { useIdeal, supportsIdeal, idealRows, perSetOf, perSetReached, guideOf } from "../../core/idealRange.js";
 
-const tidy = (n) => String(Math.round(n * 1000) / 1000);
+export const tidy = (n) => String(Math.round(n * 1000) / 1000);
 const shortDate = (date) => `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`;
 
-const barLabel = (bar, series) => {
+export const barLabel = (bar, series) => {
   const head = bar.weight
     ? (bar.weight.noLoad ? "BW" : `${tidy(bar.weight.value)}${bar.weight.unit}`)
     : `${fmtDistance(bar.total)}${series.valueUnit}`;
   return { head, count: series.type === "distance" ? null : bar.setCount };
 };
 
-// 第一行：重量或距離；第二行：組數（放大加粗）
-const BarLabel = ({ head, count }) => (
+const Crown = () => (
+  <svg
+    viewBox="0 0 24 24" aria-hidden
+    style={{ display: "block", margin: "0 auto", width: fs(S.crownSize), height: fs(S.crownSize) }}
+  >
+    <path d="M3 18h18v2H3zM3 7l4.5 4L12 4l4.5 7L21 7l-2 9H5z" fill={S.crownColor} />
+  </svg>
+);
+
+// 第一行（達標時）：皇冠；然後：重量或距離；最後：組數（放大加粗）
+export const BarLabel = ({ head, count, crown }) => (
   <>
+    {crown && <Crown />}
     <div>{head}</div>
     {count !== null && <div style={{ fontSize: fs(S.setCountSize), fontWeight: S.setCountWeight }}>{count}</div>}
   </>
 );
-const segmentPeek = (seg, series, t, color) => {
+export const segmentPeek = (seg, series, t, color) => {
   if (series.type === "distance") return null;
   const text = series.valueUnit === "reps" ? t.peekReps(seg.value) : `${fmtDistance(seg.value)}${series.valueUnit}`;
   return { text, color };
@@ -43,8 +57,16 @@ export default function BarChart({ series }) {
   const colors = variantsOf(series.color);
   const toneColor = (tone) => (tone === 0 ? colors.main : colors.accent1);
 
+  const stored = useIdeal(series.libId);
+  const ideal = supportsIdeal(series.type) ? stored : null; // { size, byWeight }
+  const hasPerSet = idealRows(ideal).some((r) => r.perSet);
+  const guides = useMemo(() => series.days.map((d) => guideOf(d.bars, ideal)), [series, ideal]); // 每天的橘色虛線（或 null）
+
   const dayRefs = useRef([]);
-  const maxes = useMemo(() => series.days.map((d) => Math.max(...d.bars.map((b) => b.total))), [series]);
+  const maxes = useMemo(
+    () => series.days.map((d, i) => Math.max(guides[i] ? guides[i].target : 0, ...d.bars.map((b) => b.total))),
+    [series, guides]
+  );
   const { top, step, onScroll } = useAutoYScale({
     scrollRef, dayRefs, maxes, resetKey: series.libId,
     ticks: S.majorTicks, minCount: S.minWindow, ahead: S.lookaheadPx,
@@ -58,7 +80,8 @@ export default function BarChart({ series }) {
   const fade = (v) => Math.min(1, (top - v) / (step * S.tickFade)); // 刻度從上緣淡入淡出
 
   const plotHeight = fluidSize(...S.plotHeight);
-  const headroom = fs((S.barLabelSize + S.setCountSize) * S.barLabelLine + 8); // 最高長條的標籤空間
+  // 最高長條的標籤空間（有皇冠時多一個皇冠的高度）
+  const headroom = fs((S.barLabelSize + S.setCountSize) * S.barLabelLine + 8 + (hasPerSet ? S.crownSize + 2 : 0));
 
   return (
     <PeekArea style={{ display: "flex", alignItems: "flex-start" }}>
@@ -85,35 +108,46 @@ export default function BarChart({ series }) {
               <div style={{ position: "absolute", inset: 0, display: "flex" }}>
                 {series.days.map((day, di) => (
                   <div key={day.date} ref={(el) => { dayRefs.current[di] = el; }} style={dayColumn(day)}>
-                    {day.bars.map((bar, i) => (
-                      <div key={i} style={{ position: "relative", width: fs(S.slotWidth), height: "100%" }}>
-                        <div
-                          style={{
-                            position: "absolute", bottom: 0, left: "50%", marginLeft: -S.barWidth / 2,
-                            width: S.barWidth, height: pct(bar.total),
-                            display: "flex", flexDirection: "column-reverse", gap: S.segmentGap,
-                          }}
-                        >
-                          {bar.segments.map((seg, j) => (
-                            <PeekTarget
-                              key={j}
-                              content={segmentPeek(seg, series, t, toneColor(seg.tone))}
-                              style={{ flex: `${seg.value} 1 0px`, minHeight: 0, background: toneColor(seg.tone) }}
-                            />
-                          ))}
+                    {guides[di] && (
+                      <div
+                        style={{
+                          position: "absolute", left: 0, right: 0, bottom: pct(guides[di].target), marginBottom: -I.lineWidth / 2,
+                          borderTop: `${I.lineWidth}px dashed ${I.line}`, opacity: I.lineOpacity, pointerEvents: "none", zIndex: 1,
+                        }}
+                      />
+                    )}
+                    {day.bars.map((bar, i) => {
+                      const perSet = perSetOf(ideal, bar);
+                      return (
+                        <div key={i} style={{ position: "relative", width: fs(S.slotWidth), height: "100%" }}>
+                          <div
+                            style={{
+                              position: "absolute", bottom: 0, left: "50%", marginLeft: -S.barWidth / 2,
+                              width: S.barWidth, height: pct(bar.total),
+                              display: "flex", flexDirection: "column-reverse", gap: S.segmentGap,
+                            }}
+                          >
+                            {bar.segments.map((seg, j) => (
+                              <PeekTarget
+                                key={j}
+                                content={segmentPeek(seg, series, t, toneColor(seg.tone))}
+                                style={{ flex: `${seg.value} 1 0px`, minHeight: 0, background: toneColor(seg.tone) }}
+                              />
+                            ))}
+                          </div>
+                          <div
+                            style={{
+                              position: "absolute", left: 0, right: 0, bottom: `calc(${pct(bar.total)} + 3px)`,
+                              textAlign: "center", whiteSpace: "nowrap",
+                              fontSize: fs(S.barLabelSize), lineHeight: S.barLabelLine,
+                              color: toneColor(bar.weight ? bar.weight.tone : 0),
+                            }}
+                          >
+                            <BarLabel {...barLabel(bar, series)} crown={!!perSet && perSetReached(bar, perSet)} />
+                          </div>
                         </div>
-                        <div
-                          style={{
-                            position: "absolute", left: 0, right: 0, bottom: `calc(${pct(bar.total)} + 3px)`,
-                            textAlign: "center", whiteSpace: "nowrap",
-                            fontSize: fs(S.barLabelSize), lineHeight: S.barLabelLine,
-                            color: toneColor(bar.weight ? bar.weight.tone : 0),
-                          }}
-                        >
-                          <BarLabel {...barLabel(bar, series)} />
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 ))}
               </div>
@@ -149,9 +183,10 @@ export default function BarChart({ series }) {
   );
 }
 
-// 長條區與日期區共用，兩排欄寬才會一致
+// 長條區與日期區共用，兩排欄寬才會一致（position: relative 讓當天的橘色虛線以這一欄為範圍）
 function dayColumn(day) {
   return {
+    position: "relative",
     flex: `${day.bars.length} 0 auto`,
     minWidth: `max(${fs(S.minDayWidth)}, calc(${day.bars.length} * ${fs(S.slotWidth)} + ${2 * S.dayPadding}px))`,
     padding: `0 ${S.dayPadding}px`,

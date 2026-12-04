@@ -9,6 +9,10 @@
 //
 // 操作：滑鼠＝移入顯示、移出消失；手指＝按住 holdMs 後顯示、放開消失。
 //       按住期間開始滑動（橫向捲動）會取消，不影響圖表原本的左右滑動。
+// 感應範圍：每個 PeekTarget 在左右（和上下）各多出 hitPadX／hitPadY 的看不見的感應區（PEEK_STYLE），
+//           手指不用剛好壓在細細的長條上；可用 hitPadX／hitPadY 屬性單獨覆蓋。
+// 泡泡位置：依「目標在圖表的左半邊還是右半邊」決定——在左半邊就出現在目標右邊，在右半邊就出現在目標左邊，
+//           避免被手指或螢幕邊緣擋住；只有選定那一側真的放不下、另一側放得下時才翻到另一側。
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { fs } from "../shell/scale.js";
 import { PEEK_STYLE as P } from "./graphStyle.js";
@@ -18,7 +22,7 @@ const PeekContext = createContext(null);
 export function PeekArea({ children, style }) {
   const areaRef = useRef(null);
   const bubbleRef = useRef(null);
-  const [peek, setPeek] = useState(null); // { text, color, left, right, cy, areaWidth, side }
+  const [peek, setPeek] = useState(null); // { text, color, left, right, cy, areaWidth, side, settled }
 
   const hide = useCallback(() => setPeek(null), []);
   const show = useCallback((el, content) => {
@@ -26,20 +30,28 @@ export function PeekArea({ children, style }) {
     if (!area || !content) return;
     const a = area.getBoundingClientRect();
     const r = el.getBoundingClientRect();
+    const left = r.left - a.left;
+    const right = r.right - a.left;
     setPeek({
       ...content,
-      left: r.left - a.left, right: r.right - a.left,
+      left, right,
       cy: r.top - a.top + r.height / 2,
-      areaWidth: a.width, side: "right",
+      areaWidth: a.width,
+      side: (left + right) / 2 < a.width / 2 ? "right" : "left", // 左半邊→泡泡在右邊；右半邊→泡泡在左邊
+      settled: false,
     });
   }, []);
 
-  // 右邊放不下就翻到左邊（量到泡泡寬度後、畫面更新前決定）
+  // 量到泡泡寬度後（畫面更新前）確認放得下；選定那一側放不下、另一側放得下才翻邊
   useLayoutEffect(() => {
-    if (!peek || peek.side !== "right" || !bubbleRef.current) return;
-    if (peek.right + P.gap + bubbleRef.current.offsetWidth > peek.areaWidth) {
-      setPeek((p) => (p && p.side === "right" ? { ...p, side: "left" } : p));
-    }
+    if (!peek || peek.settled || !bubbleRef.current) return;
+    const w = bubbleRef.current.offsetWidth;
+    const fitsRight = peek.right + P.gap + w <= peek.areaWidth;
+    const fitsLeft = peek.left - P.gap - w >= 0;
+    const fits = peek.side === "right" ? fitsRight : fitsLeft;
+    const other = peek.side === "right" ? "left" : "right";
+    const otherFits = peek.side === "right" ? fitsLeft : fitsRight;
+    setPeek((p) => (p ? { ...p, side: !fits && otherFits ? other : p.side, settled: true } : p));
   }, [peek]);
 
   const api = useMemo(() => ({ show, hide }), [show, hide]);
@@ -58,6 +70,7 @@ export function PeekArea({ children, style }) {
               top: peek.cy,
               left: onRight ? peek.right + P.gap : peek.left - P.gap,
               transform: onRight ? "translateY(-50%)" : "translate(-100%, -50%)",
+              visibility: peek.settled ? "visible" : "hidden", // 還沒決定在哪一側前先不顯示，避免閃一下
               padding: `${P.padY}px ${P.padX}px`, borderRadius: P.radius,
               fontSize: fs(P.fontSize), fontWeight: P.fontWeight, lineHeight: 1.3,
               color: peek.color,
@@ -79,7 +92,7 @@ export function PeekArea({ children, style }) {
   );
 }
 
-export function PeekTarget({ content, style, children }) {
+export function PeekTarget({ content, style, children, hitPadX = P.hitPadX, hitPadY = P.hitPadY }) {
   const { show, hide } = useContext(PeekContext);
   const timer = useRef(null);
   const origin = useRef(null);
@@ -120,9 +133,13 @@ export function PeekTarget({ content, style, children }) {
   return (
     <div
       {...handlers}
-      style={{ ...style, userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
+      style={{ position: "relative", ...style, userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
     >
       {children}
+      {/* 看不見的加寬感應區：事件冒泡到外層，泡泡位置仍以外層（長條本身）計算 */}
+      {(hitPadX > 0 || hitPadY > 0) && (
+        <span aria-hidden style={{ position: "absolute", top: -hitPadY, bottom: -hitPadY, left: -hitPadX, right: -hitPadX }} />
+      )}
     </div>
   );
 }

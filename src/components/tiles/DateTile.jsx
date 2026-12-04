@@ -3,20 +3,14 @@
 // 旋轉靠 MonthGradient.jsx 的 GRADIENT_CSS（@property 角度變數，iOS 16.4+；較舊版本靜止顯示，PRD A6）。
 import { useEffect, useMemo, useState } from "react";
 import Tile from "./Tile.jsx";
-import { useDateTileSettings } from "./dateTileSettings.js";
+import { useDateTileSettings, TILE_GRADIENT_ALPHA, GRADIENT_ANIMATION } from "./dateTileSettings.js";
 import { GRADIENT_CSS, buildGradientImage } from "../MonthGradient.jsx";
 import { monthColorStats } from "../../core/monthColors.js";
 import { todayStr, localDate } from "../../utils/date.js";
 import { useData } from "../../data/dataContext.js";
 import { useLang } from "../../data/i18n.js";
 import { pushRoute, dayPath } from "../shell/router.js";
-import { fs } from "../shell/scale.js";
-
-const TILE_GRADIENT_ALPHA = "B3"; // 約 70%（GymReco 月曆是 "47"，約 28%）
-const ANIMATION = {
-  conic: "gs-grad-conic-spin 18s linear infinite, gs-grad-fadein 0.6s ease", // 放射狀：旋轉
-  linear: "gs-grad-flow 12s ease infinite, gs-grad-fadein 0.6s ease",        // 線性：流動
-};
+import { fs } from "../shell/scale.js"; 
 
 // 今天的 "YYYY-MM-DD"；App 回到前景時更新（跨日後不用重開）
 function useToday() {
@@ -29,7 +23,7 @@ function useToday() {
   return today;
 }
 
-export default function DateTile() {
+export default function DateTile({ wide, onLongPress }) {
   const lang = useLang();
   const { data } = useData();
   const today = useToday();
@@ -48,7 +42,7 @@ export default function DateTile() {
 
   return (
     <Tile
-      label={`${weekday} ${monthDay}`}
+      wide={wide} onLongPress={onLongPress} label={`${weekday} ${monthDay}`}
       onClick={trainedToday ? () => pushRoute(dayPath(today)) : undefined}
     >
       <style>{GRADIENT_CSS}</style>
@@ -58,7 +52,7 @@ export default function DateTile() {
           style={{
             position: "absolute", inset: 0, pointerEvents: "none", backgroundImage: gradient,
             backgroundSize: gradientStyle === "linear" ? "200% 200%" : "100% 100%",
-            animation: ANIMATION[gradientStyle],
+            animation: GRADIENT_ANIMATION[gradientStyle]
           }}
         />
       )}
