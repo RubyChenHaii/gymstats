@@ -78,9 +78,7 @@ export default function AppShell({ nav, overlay, fontScale = 1, maxWidth = MAX_W
           <div
             style={{
               position: "relative", zIndex: 2, flex: "none",
-              paddingBottom: "env(safe-area-inset-bottom)",
               paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)",
-              background: "var(--gs-nav-bg)", borderTop: "1px solid var(--gs-line)",
             }}
           >
             {nav}

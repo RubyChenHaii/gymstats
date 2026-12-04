@@ -10,13 +10,14 @@ import { readJSON, writeJSON } from "./core/storage.js";
 import { DataCtx } from "./data/dataContext.js";
 import { loadData } from "./core/dataStore.js";
 import AppShell from "./components/shell/AppShell.jsx";
-import BottomNav from "./components/shell/BottomNav.jsx";
+import ShellNav from "./components/shell/navItems.jsx";
 import { FONT_SCALES } from "./components/shell/scale.js";
 import { useHashRoute, isTab, replaceRoute, DEFAULT_PATH } from "./components/shell/router.js";
 import HomeTab from "./tabs/HomeTab.jsx";
 import HistoryTab from "./tabs/HistoryTab.jsx";
 import StatTab from "./tabs/StatTab.jsx";
 import MedalTab from "./tabs/MedalTab.jsx";
+import MedalCelebration from "./components/medals/MedalCelebration.jsx";
 import AboutTab from "./tabs/AboutTab.jsx";
 import { readLiveSignature, LIVE_KEY_LIST } from "./core/gymrecoLink.js";
 
@@ -81,8 +82,9 @@ export default function App() {
   } else if (isTab(route.tab)) {
     const View = TAB_VIEWS[route.tab];
     page = (
-      <AppShell nav={<BottomNav route={route} />} fontScale={FONT_SCALES[fontKey]} scrollKey={route.path}>
+      <AppShell nav={<ShellNav route={route} />} fontScale={FONT_SCALES[fontKey]} scrollKey={route.path}>
         <View params={route.params} setLang={setLang} fontKey={fontKey} setFontKey={setFontKey} />
+        <MedalCelebration />
       </AppShell>
     );
   }

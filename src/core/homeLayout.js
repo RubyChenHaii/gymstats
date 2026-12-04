@@ -10,7 +10,7 @@ import { useState } from "react";
 import { readJSON, writeJSON } from "./storage.js";
 
 const KEY = "gs_home_layout";
-export const TILE_KINDS = ["exercise", "date", "lastDay"]; // 長按選單可選的內容
+export const TILE_KINDS = ["exercise", "date", "lastDay", "sentence"]; // 長按選單可選的內容
 export const TILE_SIZES = ["small", "large"];
 const MAX_ROW = 200; // 防止壞掉的存檔產生超大版面
 
@@ -22,7 +22,9 @@ const cleanContent = (s) => {
   if (!s || typeof s !== "object" || !TILE_KINDS.includes(s.kind)) return null;
   if (s.kind === "date") return { kind: "date", size: "small" };
   const size = s.size === "large" ? "large" : "small";
-  if (s.kind === "exercise") return { kind: "exercise", size, libId: typeof s.libId === "string" && s.libId ? s.libId : null };
+  if (s.kind === "exercise") {
+    return { kind: "exercise", size, libId: typeof s.libId === "string" && s.libId ? s.libId : null, chart: s.chart === "bar" ? "bar" : "line" };
+  }
   return { kind: s.kind, size };
 };
 
@@ -61,7 +63,9 @@ export const withTile = (tiles, { id, row, col }, content) => {
 
 export const defaultTiles = () => [
   { id: newId(), row: 0, col: 0, kind: "date", size: "small" },
-  { id: newId(), row: 0, col: 1, kind: "exercise", size: "small", libId: null },
+  { id: newId(), row: 0, col: 1, kind: "exercise", size: "small", libId: null, chart: "line" },
+  { id: newId(), row: 1, col: 0, kind: "lastDay", size: "small" },
+  { id: newId(), row: 1, col: 1, kind: "sentence", size: "small" },
 ];
 
 // 舊版固定 7 格：照 CSS grid「row dense」的排法算出每格原本的位置，再丟掉空白格

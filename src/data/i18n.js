@@ -95,6 +95,8 @@ export const T = {
     tileKindLastDay:"上次運動日", tileKindLastDayDesc:"上一個有訓練的日子做了哪些運動",
     tileExerciseRecent:"最近做過的運動", tileExerciseRecentDesc:"自動顯示最近一次訓練的運動",
     tileNoData:"沒有紀錄", tileEmptyLabel:"空白格",
+    tilePickChart:"選擇圖型", tileChartBar:"長條圖", tileChartBarDesc:"每組 reps／分段距離",
+    tileChartLine:"折線圖", tileChartLineDesc:"總 reps／總距離／配速的變化",
     tileSizeSmall:"小", tileSizeLarge:"大", tileMenuPick:"選擇顯示內容", tileToday:"今天",
     tileDaysAgo:(n)=>n===1?"昨天":`${n} 天前`,
     idealTitle:"理想區間", idealNone:"尚未設定", idealHint:"長按編輯",
@@ -105,10 +107,11 @@ export const T = {
     idealErr:"請輸入有效的數字（目標與組數要大於 0），或把整組留空。",
     idealColTotal:"總 reps", idealColPerSet:"N 組→M", idealAddWeight:"＋ 新增重量", idealNoMoreWeights:"沒有可新增的重量",
     idealRemove:"移除這個重量", idealMenuEdit:"編輯理想區間", idealMenuClear:"清除全部",
-    // 折線圖（G4）
+    // 折線圖
     graphViewPerSet:"每組", graphViewTotal:"總計", graphTotalReps:"總 reps",
     graphInfoLineReps:["每條線是一個重量，線上的點是那天這個重量的總 reps（同一天同重量的各組會加總）。","點上方的數字是總 reps；長按或移入點可以看重量。","淡色色帶是理想區間（總 reps），虛線是區間中心。","左右滑動可查看較早的紀錄。"],
     graphInfoLineLaps:["每天一個點，高度是當日總距離。","長按或移入點可以看數值。","左右滑動可查看較早的紀錄。"],
+    graphPace:"配速", graphInfoLinePace:["每天一個點，是當天各段依距離加權的平均配速。","越上面代表越快；沒填配速的段落不計入。","長按或移入點可以看配速與距離。","左右滑動可查看較早的紀錄。"],
     // 單日頁
     dayTabReps:"Reps", dayTabLaps:"趟數", dayTabDistance:"里程",
     // filter
@@ -117,6 +120,31 @@ export const T = {
     filterActive:(n)=>`已隱藏 ${n} 項`,
     statCalendar:"日曆", statWorkouts:"運動", statLatest:(d)=>`最近 ${d}`,
     statFilteredEmpty:"目前的篩選條件下沒有運動可以顯示。",
+    // 1204 - reset & sentences
+    tileKindSentence:"簡述短句", tileKindSentenceDesc:"用一句話說明最近的表現，每天輪換",
+    sentenceNone:"紀錄再多一些，就會出現短句。",
+    resetTitle:"重設 GymStats", resetButton:"重設", resetAsk:"確定要重設 GymStats 嗎？",
+    resetNote:"清除 GymStats 的所有資料與設定，回到初始狀態。",
+    resetDetail:"首頁版面、篩選、展開狀態、語言、字級、日期格樣式、理想區間、匯入的備份、Routine 歷史都會清除，無法復原。GymReco 的資料不受影響。",
+    resetConfirm:"全部清除並重設",
+    // Stats 小 Tile
+    statTileIdealDesc:"這個運動各重量的目標",
+    statTileLastDate:"最近一次", statTileLastDateDesc:"最近一次做這個動作的日期",
+    statTileDayIdeal:"當日理想區間", statTileDayIdealDesc:"這天各動作的理想區間",
+    statTileDayLine:"迷你折線圖", statTileDayLineDesc:"這天第一個動作到當天為止的走勢",
+    statTileNoReps:"這天沒有負重／自重動作", idealPerSetShort:(sets, target)=>`${sets}組→${target}`,
+    // Medals
+    medalSortTitle:"排序方式", medalSortRarity:"依據稀有度", medalSortColor:"依據顏色", medalSortGroup:"依據肌群",
+    medalDirDesc:"遞減", medalDirAsc:"遞增", medalDirForward:"順序", medalDirReverse:"反序",
+    medalShowLocked:"顯示未取得的成就", medalEmpty:"目前的條件下沒有成就可以顯示。",
+    medalDetailTitle:"成就", medalCountLine:(n)=>`已取得 ${n} 次`, medalNotYet:"尚未取得", medalLocked:"前置成就未取得",
+    medalRequire:"前置成就", medalDates:"取得日期",
+    medalHideLocked:"隱藏未取得的成就",
+    medalHiddenNote:"部分成就為隱藏成就，即使選擇「顯示未取得的成就」也不會出現。",
+    // 成就慶祝彈窗
+    celebTitle:"取得成就！", celebNext:"下一個", celebDone:"完成", celebSkip:"跳過", celebToSummary:"查看總覽",
+    celebSummaryTitle:(n)=>`本次取得 ${n} 個成就`,
+    celebNth:(n)=>`第 ${n} 次取得`, celebMulti:(k, n)=>`本次取得 ${k} 次 · 累計 ${n} 次`,
   },
   en: {
     // Common
@@ -191,6 +219,8 @@ export const T = {
     tileKindLastDay:"Last workout day", tileKindLastDayDesc:"What you did on your last training day",
     tileExerciseRecent:"Most recent exercise", tileExerciseRecentDesc:"Automatically shows the exercise you trained last",
     tileNoData:"No records", tileEmptyLabel:"Empty tile",
+    tilePickChart:"Choose chart", tileChartBar:"Bar chart", tileChartBarDesc:"Reps or distance per set",
+    tileChartLine:"Line chart", tileChartLineDesc:"Total reps, distance or pace over time",
     tileSizeSmall:"Small", tileSizeLarge:"Large", tileMenuPick:"Choose content", tileToday:"Today",
     tileDaysAgo:(n)=>n===1?"Yesterday":`${n} days ago`,
     idealTitle:"Ideal range", idealNone:"Not set", idealHint:"Long-press to edit",
@@ -201,10 +231,11 @@ export const T = {
     idealErr:"Enter valid numbers (target and sets must be above 0), or leave a group empty.",
     idealColTotal:"Total", idealColPerSet:"Sets→reps", idealAddWeight:"+ Add weight", idealNoMoreWeights:"No more weights to add",
     idealRemove:"Remove this weight", idealMenuEdit:"Edit ideal ranges", idealMenuClear:"Clear all",
-    // Line chart (G4)
+    // Line chart
     graphViewPerSet:"Per set", graphViewTotal:"Total", graphTotalReps:"Total reps",
     graphInfoLineReps:["Each line is one weight. A point is that weight's total reps for the day (all sets at that weight are added up).","The number above a point is the total reps; long-press or hover a point to see the weight.","The soft band is the ideal range (total reps); the dashed line is its center.","Swipe sideways to see earlier records."],
     graphInfoLineLaps:["One point per day; height is the day's total distance.","Long-press or hover a point to see its value.","Swipe sideways to see earlier records."],
+    graphPace:"Pace", graphInfoLinePace:["One point per day: the distance-weighted average pace.","Higher means faster. Segments without a pace are skipped.","Long-press or hover a point to see pace and distance.","Swipe sideways to see earlier records."],
     // Day page
     dayTabReps:"Reps", dayTabLaps:"Laps", dayTabDistance:"Distance",
     // filter
@@ -213,6 +244,32 @@ export const T = {
     filterActive:(n)=>`${n} hidden`,
     statCalendar:"Calendar", statWorkouts:"Workouts", statLatest:(d)=>`Last ${d}`,
     statFilteredEmpty:"No exercises match the current filter.",
+    // 1204 - reset & sentences
+    tileKindSentence:"Summary", tileKindSentenceDesc:"One line about your recent training, rotates daily",
+    sentenceNone:"Log a bit more to get a summary here.",
+    resetTitle:"Reset GymStats", resetButton:"Reset", resetAsk:"Reset GymStats?",
+    resetNote:"Erase all GymStats data and settings and start over.",
+    resetDetail:"Home layout, filters, open sections, language, text size, date tile style, ideal ranges, the imported backup and routine history will all be erased. This can't be undone. GymReco's data is not affected.",
+    resetConfirm:"Erase and reset",
+    // Stats tiles
+    statTileIdealDesc:"Targets for each weight of this exercise",
+    statTileLastDate:"Last done", statTileLastDateDesc:"The last day you did this exercise",
+    statTileDayIdeal:"Day's ideal ranges", statTileDayIdealDesc:"Ideal ranges for this day's exercises",
+    statTileDayLine:"Mini line chart", statTileDayLineDesc:"Trend of the day's first exercise, up to that day",
+    statTileNoReps:"No weighted or bodyweight exercises", idealPerSetShort:(sets, target)=>`${sets} sets→${target}`,
+    // Medals
+    medalSortTitle:"Sort by", medalSortRarity:"By rarity", medalSortColor:"By color", medalSortGroup:"By muscle group",
+    medalDirDesc:"Descending", medalDirAsc:"Ascending", medalDirForward:"In order", medalDirReverse:"Reversed",
+    medalShowLocked:"Show unearned medals", medalEmpty:"No medals match the current settings.",
+    medalDetailTitle:"Medal", medalCountLine:(n)=>`Earned ${n} time${n===1?"":"s"}`, medalNotYet:"Not earned yet", medalLocked:"Prerequisite not earned",
+    medalRequire:"Prerequisites", medalDates:"Earned on",
+    medalHideLocked:"Hide unearned medals",
+    medalHiddenNote:"Some medals are hidden and won't appear until earned, even with \"Show unearned medals\" selected.",
+    // Medal celebration
+    celebTitle:"Medal earned!", celebNext:"Next", celebDone:"Done", celebSkip:"Skip", celebToSummary:"See all",
+    celebSummaryTitle:(n)=>`Medals earned: ${n}`,
+    celebNth:(n)=>`Earned for the ${n}${n%100>=11&&n%100<=13?"th":["th","st","nd","rd"][n%10]||"th"} time`,
+    celebMulti:(k, n)=>`${k} new · ${n} in total`,
   },
 };
 

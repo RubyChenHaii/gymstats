@@ -7,11 +7,12 @@
 // 「移除」＝變成空白灰格（長按空白格可再選內容）；改大小、選內容後選單會關閉。
 // 彈窗用 portal 放進外殼根節點（蓋過導覽列），不需要改 App／AppShell。
 // 剛長按完手指還按在畫面上，放開時的 click 會落在彈窗上，所以彈窗開啟後 guardMs 內不接受點擊。
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
+import { useMemo, useState } from "react";
+import ShellSheet from "../ShellSheet.jsx";
+import { useC, GLASS_SURFACE_SHADOW } from "../../theme.js";
 import { useData } from "../../data/dataContext.js";
 import { T, useLang } from "../../data/i18n.js";
-import { listExercises } from "../../core/graph/series.js";
+import { listExercises, supportsLine } from "../../core/graph/series.js";
 import { TILE_KINDS } from "../../core/homeLayout.js";
 import { variantsOf } from "../../data/palette.js";
 import { fluidSize, fs } from "../shell/scale.js";
@@ -34,15 +35,12 @@ const KIND_KEY = {
   exercise: ["tileKindExercise", "tileKindExerciseDesc"],
   date: ["tileKindDate", "tileKindDateDesc"],
   lastDay: ["tileKindLastDay", "tileKindLastDayDesc"],
+  sentence: ["tileKindSentence", "tileKindSentenceDesc"],
 };
 const TYPE_KEY = { weight: "graphTypeWeight", bodyweight: "graphTypeBodyweight", laps: "graphTypeLaps", distance: "graphTypeDistance" };
 
-const CSS = `
-@keyframes gs-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes gs-sheet-fade { from { opacity: 0; } to { opacity: 1; } }
-`;
-
 export function Row({ onClick, title, desc, leading, checked, danger }) {
+  const C = useC();
   return (
     <button
       type="button"
@@ -50,7 +48,7 @@ export function Row({ onClick, title, desc, leading, checked, danger }) {
       style={{
         display: "flex", alignItems: "center", gap: "0.6em", width: "100%", textAlign: "left",
         marginBottom: SHEET.rowGap, padding: fluidSize(...SHEET.rowPadding), border: 0, borderRadius: fluidSize(...SHEET.rowRadius),
-        background: "var(--gs-surface)", color: danger ? "#FF3B30" : "var(--gs-fg)",
+        background: C.card, boxShadow: GLASS_SURFACE_SHADOW, color: danger ? "#FF3B30" : "var(--gs-fg)",
         font: "inherit", fontSize: fs(16), cursor: "pointer",
       }}
     >
@@ -66,6 +64,7 @@ export function Row({ onClick, title, desc, leading, checked, danger }) {
 
 // 小／大樣式的圖像化選擇：兩個按鈕，各畫一個示意方塊（小＝一欄寬、大＝兩欄寬）
 export function SizePicker({ value, onChange, t }) {
+  const C = useC();
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: SHEET.rowGap, marginBottom: SHEET.rowGap }}>
       {[["small", t.tileSizeSmall], ["large", t.tileSizeLarge]].map(([id, label]) => {
@@ -77,7 +76,7 @@ export function SizePicker({ value, onChange, t }) {
             style={{
               display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8,
               padding: fluidSize(...SHEET.rowPadding), borderRadius: fluidSize(...SHEET.rowRadius), cursor: "pointer",
-              border: `1.5px solid ${on ? "var(--gs-accent)" : "transparent"}`, background: "var(--gs-surface)",
+              border: `1.5px solid ${on ? "var(--gs-accent)" : "transparent"}`, background: C.card, boxShadow: GLASS_SURFACE_SHADOW,
               color: "var(--gs-fg)", font: "inherit", fontSize: fs(14),
             }}
           >
@@ -100,19 +99,15 @@ export default function TileMenu({ slot, onClose, onPick, onSize, onRemove }) {
   const { data } = useData();
   const isEmpty = slot.kind === "empty";
   const [view, setView] = useState("root"); // root | kinds | exercise
-  const [live, setLive] = useState(false);
-
-  useEffect(() => {
-    const id = setTimeout(() => setLive(true), SHEET.guardMs);
-    return () => clearTimeout(id);
-  }, []);
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  const [pending, setPending] = useState(null); // 選圖型時暫存的運動 { libId }
 
   const exercises = useMemo(() => (data.status === "ready" ? listExercises(data.records) : []), [data]);
+  // 選好運動後：支援折線圖的類型再問圖型，否則直接用長條圖
+  const chooseExercise = (libId, type) => {
+    if (!supportsLine(type)) { onPick({ kind: "exercise", libId }); return; }
+    setPending({ libId });
+    setView("chart");
+  };
 
   let title;
   let back = null;
@@ -125,7 +120,6 @@ export default function TileMenu({ slot, onClose, onPick, onSize, onRemove }) {
         {slot.kind !== "date" && <SizePicker value={slot.size} onChange={onSize} t={t} />}
         {slot.kind !== "date" && <Row title={`${isEmpty ? t.tileMenuPick : t.tileMenuEdit} ›`} onClick={() => setView("kinds")} />}
         {!isEmpty && <Row title={t.tileMenuRemove} danger onClick={onRemove} />}
-        <Row title={t.tileMenuCancel} onClick={onClose} />
       </>
     );
   } else if (view === "kinds") {
@@ -140,6 +134,17 @@ export default function TileMenu({ slot, onClose, onPick, onSize, onRemove }) {
         onClick={() => (kind === "exercise" ? setView("exercise") : onPick({ kind }))}
       />
     ));
+  } else if (view === "chart") {
+    title = t.tilePickChart;
+    back = "exercise";
+    const same = slot.kind === "exercise" && slot.libId === pending.libId;
+    body = [["bar", t.tileChartBar, t.tileChartBarDesc], ["line", t.tileChartLine, t.tileChartLineDesc]].map(([id, name, desc]) => (
+      <Row
+        key={id} title={name} desc={desc}
+        checked={same && (slot.chart || "line") === id}
+        onClick={() => onPick({ kind: "exercise", libId: pending.libId, chart: id })}
+      />
+    ));
   } else {
     title = t.tilePickExercise;
     back = "kinds";
@@ -149,7 +154,7 @@ export default function TileMenu({ slot, onClose, onPick, onSize, onRemove }) {
         <Row
           title={t.tileExerciseRecent} desc={t.tileExerciseRecentDesc}
           checked={onExercise && !slot.libId}
-          onClick={() => onPick({ kind: "exercise", libId: null })}
+          onClick={() => chooseExercise(null, exercises[0]?.type)}
         />
         {exercises.map((ex) => (
           <Row
@@ -158,7 +163,7 @@ export default function TileMenu({ slot, onClose, onPick, onSize, onRemove }) {
             title={ex.name || t.graphDeleted}
             desc={`${t[TYPE_KEY[ex.type]]} · ${t.graphListMeta(ex.dayCount, ex.lastDate)}`}
             checked={onExercise && slot.libId === ex.libId}
-            onClick={() => onPick({ kind: "exercise", libId: ex.libId })}
+            onClick={() => chooseExercise(ex.libId, ex.type)}
           />
         ))}
         {exercises.length === 0 && <div style={{ padding: "8px 4px", color: "var(--gs-fg-dim)", fontSize: fs(14) }}>{t.graphNoData}</div>}
@@ -166,43 +171,17 @@ export default function TileMenu({ slot, onClose, onPick, onSize, onRemove }) {
     );
   }
 
-  const target = document.querySelector("[data-gs-shell-root]") || document.body;
-  return createPortal(
-    <div
-      role="presentation"
-      onClick={() => { if (live) onClose(); }}
-      style={{
-        position: "absolute", inset: 0, zIndex: 3, display: "flex", flexDirection: "column", justifyContent: "flex-end",
-        background: SHEET.backdrop, pointerEvents: live ? "auto" : "none",
-        animation: `gs-sheet-fade ${SHEET.slideMs}ms ease`,
-      }}
-    >
-      <style>{CSS}</style>
-      <div
-        role="dialog" aria-modal="true" aria-label={title}
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          maxHeight: SHEET.maxHeight, overflowY: "auto", overscrollBehavior: "contain",
-          padding: `${fluidSize(...SHEET.padding)} ${fluidSize(...SHEET.padding)} calc(${fluidSize(...SHEET.padding)} + env(safe-area-inset-bottom))`,
-          background: "var(--gs-bg)", color: "var(--gs-fg)",
-          borderTopLeftRadius: fluidSize(...SHEET.radius), borderTopRightRadius: fluidSize(...SHEET.radius),
-          animation: `gs-sheet-up ${SHEET.slideMs}ms ease`,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: fluidSize(10, 12), minHeight: "1.6em" }}>
-          {back && (
-            <button
-              type="button" onClick={() => setView(back)}
-              style={{ padding: 0, border: 0, background: "none", cursor: "pointer", font: "inherit", fontSize: fs(16), color: "var(--gs-accent)" }}
-            >
-              ‹ {t.back}
-            </button>
-          )}
-          <span style={{ flex: 1, textAlign: back ? "right" : "left", fontSize: fs(15), fontWeight: 600, color: "var(--gs-fg-dim)" }}>{title}</span>
-        </div>
-        {body}
-      </div>
-    </div>,
-    target
+    return (
+    <ShellSheet title={title} onClose={onClose} guard>
+      {back && (
+        <button
+          type="button" onClick={() => setView(back)}
+          style={{ display: "block", marginBottom: fluidSize(10, 12), padding: 0, border: 0, background: "none", cursor: "pointer", font: "inherit", fontSize: fs(16), color: "var(--gs-accent)" }}
+        >
+          ‹ {t.back}
+        </button>
+      )}
+      {body}
+    </ShellSheet>
   );
 }

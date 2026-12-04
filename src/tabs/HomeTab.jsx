@@ -12,6 +12,7 @@ import TileMenu from "../components/tiles/TileMenu.jsx";
 import useTileDrag from "../components/tiles/useTileDrag.js";
 import useLongPress from "../components/tiles/useLongPress.js";
 import { useHomeLayout, placeTile } from "../core/homeLayout.js";
+import SentenceTile from "../components/tiles/SentenceTile.jsx";
 import { T, useLang } from "../data/i18n.js";
 
 const HOME_GRID = {
@@ -63,7 +64,9 @@ export default function HomeTab() {
       case "date":
         return <DateTile />;
       case "exercise":
-        return <ExerciseTile libId={tile.libId} wide={wide} />;
+        return <ExerciseTile libId={tile.libId} chart={tile.chart} wide={wide} />;
+      case "sentence":
+        return <SentenceTile wide={wide} />;
       default:
         return <LastDayTile wide={wide} />;
     }

@@ -12,7 +12,9 @@ import { variantsOf } from "../data/palette.js";
 import { fluidSize, fs } from "../components/shell/scale.js";
 import BarChart from "../components/graph/BarChart.jsx";
 import LineChart from "../components/graph/LineChart.jsx";
-import IdealRangeTile from "../components/tiles/IdealRangeTile.jsx";
+import PaceChart from "../components/graph/PaceChart.jsx";
+import { ExerciseStatTiles } from "../components/tiles/StatTiles.jsx";
+import SentenceLine from "../components/tiles/SentenceLine.jsx";
 import DayPage from "./DayPage.jsx";
 import StatHome from "./StatHome.jsx";
 
@@ -22,8 +24,8 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const CAPTION_KEY = { weight: "graphRepsPerSet", bodyweight: "graphRepsPerSet", laps: "graphLapDistance", distance: "graphTotalDistance" };
 const INFO_KEY = { weight: "graphInfoWeight", bodyweight: "graphInfoBodyweight", laps: "graphInfoLaps", distance: "graphInfoDistance" };
 // 折線圖（總計）的圖表名稱與說明
-const LINE_CAPTION_KEY = { weight: "graphTotalReps", bodyweight: "graphTotalReps", laps: "graphTotalDistance" };
-const LINE_INFO_KEY = { weight: "graphInfoLineReps", bodyweight: "graphInfoLineReps", laps: "graphInfoLineLaps" };
+const LINE_CAPTION_KEY = { weight: "graphTotalReps", bodyweight: "graphTotalReps", laps: "graphTotalDistance", distance: "graphPace" };
+const LINE_INFO_KEY = { weight: "graphInfoLineReps", bodyweight: "graphInfoLineReps", laps: "graphInfoLineLaps", distance: "graphInfoLinePace" };
 
 const Dot = ({ color }) => (
   <span style={{ flex: "none", width: "0.65em", height: "0.65em", borderRadius: "50%", background: variantsOf(color).main }} />
@@ -73,6 +75,7 @@ function ExercisePage({ records, libId }) {
   const asLine = view === "total" && !!lineSeries;
   const caption = asLine ? t[LINE_CAPTION_KEY[series.type]] : t[CAPTION_KEY[series.type]];
   const info = asLine ? t[LINE_INFO_KEY[series.type]] : t[INFO_KEY[series.type]];
+  const unit = asLine && lineSeries.isPace ? lineSeries.paceLabel : series.valueUnit;
 
   const title = (
     <span style={{ display: "flex", alignItems: "center", gap: "0.45em" }}>
@@ -86,7 +89,7 @@ function ExercisePage({ records, libId }) {
       <div style={{ display: "flex", justifyContent: lineSeries ? "space-between" : "flex-end", alignItems: "center", gap: 8, padding: `0 ${PAD_X}`, color: "var(--gs-fg-dim)", fontSize: fs(14) }}>
         {lineSeries && <ViewToggle value={view} onChange={setView} t={t} />}
         <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span>{caption}{series.valueUnit === "reps" ? "" : ` (${series.valueUnit})`}</span>
+          <span>{caption}{unit === "reps" ? "" : ` (${unit})`}</span>
           <button
             type="button"
             aria-label={t.graphInfoLabel}
@@ -110,9 +113,12 @@ function ExercisePage({ records, libId }) {
         </Card>
       )}
       <div style={{ padding: `${fluidSize(4, 6)} ${PAD_X} 0` }}>
-        {asLine ? <LineChart series={lineSeries} /> : <BarChart series={series} />}
+          {!asLine ? <BarChart series={series} />
+          : lineSeries.isPace ? <PaceChart series={lineSeries} />
+          : <LineChart series={lineSeries} />}
       </div>
-      <IdealRangeTile libId={series.libId} type={series.type} weights={series.weights} />
+      <SentenceLine records={records} libIds={[series.libId]} />
+      <ExerciseStatTiles libId={series.libId} type={series.type} weights={series.weights} lastDate={series.lastDate} />
     </TabPage>
   );
 }

@@ -10,6 +10,7 @@ import { prepareImport, commitImport, isOlderBackup, clearBackup, readRoutineHis
 import { IN_SUITE, goToSuite } from "../core/suite.js";
 import { useDateTileSettings, DATE_FONTS } from "../components/tiles/dateTileSettings.js";
 import { GRADIENT_STYLES } from "../components/MonthGradient.jsx";
+import { removeAllOwn } from "../core/storage.js";
 
 // 語言名稱用各自的語言顯示，不隨介面語言翻譯
 const LANGS = [{ id: "zh", label: "中文" }, { id: "en", label: "English" }];
@@ -242,6 +243,36 @@ function DateTileCards() {
   );
 }
 
+// ── 重設 GymStats：清掉所有 gs_ key 後重新載入（不碰 GymReco 的 wt_）──
+function ResetCard() {
+  const t = T[useLang()];
+  const [asking, setAsking] = useState(false);
+  const line = { fontSize: fs(13), color: "var(--gs-fg-dim)", marginTop: fluidSize(4, 6) };
+  const row = { display: "flex", gap: fluidSize(8, 10), marginTop: fluidSize(10, 12) };
+  const red = { ...smallBtnStyle(false), color: "#FF3B30" };
+  const onReset = () => { removeAllOwn(); window.location.reload(); };
+  return (
+    <Card>
+      {t.resetTitle}
+      <div style={line}>{t.resetNote}</div>
+      {asking ? (
+        <>
+          <div style={{ marginTop: fluidSize(10, 12) }}>{t.resetAsk}</div>
+          <div style={line}>{t.resetDetail}</div>
+          <div style={row}>
+            <button type="button" style={red} onClick={onReset}>{t.resetConfirm}</button>
+            <button type="button" style={smallBtnStyle(false)} onClick={() => setAsking(false)}>{t.importCancel}</button>
+          </div>
+        </>
+      ) : (
+        <div style={row}>
+          <button type="button" style={red} onClick={() => setAsking(true)}>{t.resetButton}</button>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 export default function AboutTab({ setLang, fontKey, setFontKey }) {
   const lang = useLang();
   const t = T[lang];
@@ -264,6 +295,7 @@ export default function AboutTab({ setLang, fontKey, setFontKey }) {
       <SectionTitle>{t.aboutData}</SectionTitle>
       {data.source === "live" ? <LiveCard /> : <ImportCard />}
       <RoutineHistoryCard />
+      <ResetCard />
       {process.env.NODE_ENV === "development" && (
         <Card onClick={() => pushRoute("/validate")}>{t.aboutValidate} ›</Card>
       )}

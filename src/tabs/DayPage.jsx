@@ -9,6 +9,8 @@ import { buildDaySeries } from "../core/graph/series.js";
 import { variantsOf } from "../data/palette.js";
 import { fluidSize, fs } from "../components/shell/scale.js";
 import DayBarChart from "../components/graph/DayBarChart.jsx";
+import { DayStatTiles } from "../components/tiles/StatTiles.jsx";
+import SentenceLine from "../components/tiles/SentenceLine.jsx";
 
 const TAB_KEY = { reps: "dayTabReps", laps: "dayTabLaps", distance: "dayTabDistance" };
 const CAPTION_KEY = { reps: "graphRepsPerSet", laps: "graphLapDistance", distance: "graphTotalDistance" };
@@ -50,6 +52,7 @@ function KindTabs({ kinds, value, onChange, t }) {
 export default function DayPage({ records, date }) {
   const t = T[useLang()];
   const series = useMemo(() => buildDaySeries(records, date), [records, date]);
+  const upTo = useMemo(() => records.filter((r) => r.date <= date), [records, date]); // 短句、折線圖只算到這天
   const [kind, setKind] = useState(null);
 
   // 標題：日期＋當天出現過的顏色（同色只畫一個點）
@@ -85,6 +88,8 @@ export default function DayPage({ records, date }) {
       <div style={{ padding: `${fluidSize(4, 6)} ${PAD_X} 0` }}>
         <DayBarChart key={group.kind} group={group} />
       </div>
+      <SentenceLine records={upTo} libIds={series.groups.flatMap((g) => g.exercises.map((e) => e.libId))} />
+      <DayStatTiles records={upTo} series={series} />
     </TabPage>
   );
 }

@@ -161,12 +161,44 @@ export const buildBarSeries = (records, libId) => {
 // 趟數：一條線，點＝當日總距離（單位同長條圖）。
 // 距離類的折線圖是配速，之後再做，這裡回傳 null。
 // days 與長條圖的日期一一對應（由舊到新）；point.di 是日期索引。
-export const supportsLine = (type) => type === "weight" || type === "bodyweight" || type === "laps";
+export const supportsLine = (type) => type === "weight" || type === "bodyweight" || type === "laps" || type === "distance";
+
+// 配速的基準距離（公尺）：紀錄的 paceMin/paceSec 是「每這麼多公尺」的時間
+const PACE_METERS = { m: 100, km: METERS_PER_UNIT.km, mi: METERS_PER_UNIT.mi };
+const PACE_LABEL = { m: "/100m", km: "/km", mi: "/mi" };
+
+// 距離類：一天一點＝依距離加權的平均配速（秒）。沒填配速的段落不計；完全沒有配速時回傳 null
+const paceLine = (info, byDate) => {
+  const lastDay = byDate.get(info.lastDate);
+  const valueUnit = lastDay[lastDay.length - 1].unit; // 和長條圖一樣用最近一次的單位
+  const days = [];
+  const points = [];
+  for (const [date, sets] of byDate) {
+    let meters = 0;
+    let weighted = 0;
+    for (const s of sets) {
+      const pace = s.paceMin * 60 + s.paceSec;
+      if (!(pace > 0)) continue;
+      meters += s.distanceM;
+      weighted += s.distanceM * (pace / PACE_METERS[s.unit]); // 距離 × 每公尺秒數
+    }
+    if (!(meters > 0)) continue;
+    points.push({
+      di: days.length,
+      value: (weighted / meters) * PACE_METERS[valueUnit],
+      distance: Math.round((meters / METERS_PER_UNIT[valueUnit]) * 10) / 10,
+    });
+    days.push({ date });
+  }
+  if (points.length === 0) return null;
+  return { ...info, valueUnit, isPace: true, paceLabel: PACE_LABEL[valueUnit], days, lines: [{ weight: null, points }] };
+};
 
 export const buildLineSeries = (records, libId) => {
   const history = collectHistory(records, libId);
   if (!history || !supportsLine(history.info.type)) return null;
   const { info, byDate } = history;
+  if (info.type === "distance") return paceLine(info, byDate);
   const dates = [...byDate.keys()];
   const days = dates.map((date) => ({ date }));
 

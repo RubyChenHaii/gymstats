@@ -6,14 +6,13 @@
 // 編輯卡片列出已設定的重量，可新增（從這個運動做過的重量挑）、移除。
 // 只適用負重／自重（supportsIdeal）；其他類型這個 Tile 不出現。資料見 core/idealRange.js。
 import { Fragment, useState } from "react";
-import IdealMenu from "./IdealMenu.jsx";
-import { smallBtnStyle, PAD_X } from "../../tabs/TabPage.jsx";
+import { smallBtnStyle } from "../../tabs/TabPage.jsx";
 import { T, useLang } from "../../data/i18n.js";
 import { IDEAL_STYLE as I } from "../graph/graphStyle.js";
 import { fluidSize, fs } from "../shell/scale.js";
-import Tile, { TileGrid, TILE_RADIUS, TILE_HEIGHT } from "./Tile.jsx";
-import useLongPress from "./useLongPress.js";
-import { useIdeal, setIdealWeights, setIdealSize, setIdealHidden, idealRows, supportsIdeal } from "../../core/idealRange.js";
+import Tile from "./Tile.jsx";
+import ShellSheet from "../ShellSheet.jsx";
+import { useIdeal, setIdealWeights, idealRows } from "../../core/idealRange.js";
 
 const pad = fluidSize(10, 14);
 const dim = { color: "var(--gs-fg-dim)" };
@@ -21,7 +20,7 @@ const str = (v) => (v === undefined ? "" : String(v));
 const parse = (s) => (s.trim() === "" ? null : Number(s.replace(",", ".")));
 const tidy = (n) => String(Math.round(n * 1000) / 1000);
 
-// 黃底橘框（Tile 與編輯卡片共用）
+// 黃底橘框（Tile 與編輯彈窗的重量卡片共用）
 const idealBox = {
   boxSizing: "border-box",
   background: `color-mix(in srgb, ${I.fill} ${I.fillMix}%, var(--gs-bg))`,
@@ -76,7 +75,7 @@ function Field({ label, value, onChange, width = "4.5em", inputMode = "decimal" 
   );
 }
 
-function Editor({ libId, ideal, weights, onDone }) {
+export function IdealEditor({ libId, ideal, weights, onDone }) {
   const t = T[useLang()];
   const [rows, setRows] = useState(() =>
     idealRows(ideal).map((r) => ({
@@ -116,36 +115,37 @@ function Editor({ libId, ideal, weights, onDone }) {
   };
 
   const group = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginTop: fluidSize(6, 8) };
+  const card = { ...idealBox, padding: fluidSize(10, 14), marginBottom: fluidSize(10, 12), borderRadius: fluidSize(12, 14) };
+  // 右上角 ×、下滑、點背景＝取消；「完成」才儲存
   return (
-    <div style={{ ...idealBox, padding: fluidSize(12, 16), borderRadius: TILE_RADIUS, fontSize: fs(15) }}>
-      <div style={{ fontWeight: 600 }}>{t.idealTitle}</div>
-      {rows.length === 0 && <div style={{ ...dim, marginTop: fluidSize(8, 10), fontSize: fs(14) }}>{t.idealNone}</div>}
-      {rows.map((r) => (
-        <div key={r.key} style={{ marginTop: fluidSize(12, 14), paddingTop: fluidSize(10, 12), borderTop: "1px solid color-mix(in srgb, var(--gs-fg) 15%, transparent)" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontWeight: 700, fontSize: fs(16) }}>{labelOf(r.key, weights)}</span>
-            <button
-              type="button" aria-label={t.idealRemove} onClick={() => remove(r.key)}
-              style={{ padding: "2px 8px", border: 0, background: "none", cursor: "pointer", font: "inherit", fontSize: fs(18), color: "var(--gs-fg-dim)" }}
-            >
-              ×
-            </button>
+    <ShellSheet title={t.idealTitle} onClose={onDone}>
+      <div style={{ fontSize: fs(15) }}>
+        {rows.length === 0 && <div style={{ ...dim, marginBottom: fluidSize(10, 12), fontSize: fs(14) }}>{t.idealNone}</div>}
+        {rows.map((r) => (
+          <div key={r.key} style={card}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontWeight: 700, fontSize: fs(16) }}>{labelOf(r.key, weights)}</span>
+              <button
+                type="button" aria-label={t.idealRemove} onClick={() => remove(r.key)}
+                style={{ padding: "2px 8px", border: 0, background: "none", cursor: "pointer", font: "inherit", fontSize: fs(18), color: "var(--gs-fg-dim)" }}
+              >
+                ×
+              </button>
+            </div>
+            <div style={{ ...dim, fontSize: fs(13), marginTop: 6 }}>{t.idealEditTotal}</div>
+            <div style={group}>
+              <Field value={r.center} onChange={edit(r.key, "center")} />
+              <span>±</span>
+              <Field value={r.tol} onChange={edit(r.key, "tol")} width="3.5em" />
+            </div>
+            <div style={{ ...dim, fontSize: fs(13), marginTop: fluidSize(10, 12) }}>{t.idealEditPerSet}</div>
+            <div style={group}>
+              <Field value={r.sets} onChange={edit(r.key, "sets")} width="3.5em" inputMode="numeric" />
+              <span>{t.idealEditSetsWithin}</span>
+              <Field value={r.target} onChange={edit(r.key, "target")} />
+            </div>
           </div>
-          <div style={{ ...dim, fontSize: fs(13), marginTop: 6 }}>{t.idealEditTotal}</div>
-          <div style={group}>
-            <Field value={r.center} onChange={edit(r.key, "center")} />
-            <span>±</span>
-            <Field value={r.tol} onChange={edit(r.key, "tol")} width="3.5em" />
-          </div>
-          <div style={{ ...dim, fontSize: fs(13), marginTop: fluidSize(10, 12) }}>{t.idealEditPerSet}</div>
-          <div style={group}>
-            <Field value={r.sets} onChange={edit(r.key, "sets")} width="3.5em" inputMode="numeric" />
-            <span>{t.idealEditSetsWithin}</span>
-            <Field value={r.target} onChange={edit(r.key, "target")} />
-          </div>
-        </div>
-      ))}
-      <div style={{ marginTop: fluidSize(12, 14) }}>
+        ))}
         <select
           value="" disabled={addable.length === 0} onChange={(e) => add(e.target.value)} aria-label={t.idealAddWeight}
           style={{
@@ -156,88 +156,42 @@ function Editor({ libId, ideal, weights, onDone }) {
           <option value="">{addable.length ? t.idealAddWeight : t.idealNoMoreWeights}</option>
           {addable.map((w) => <option key={w.key} value={w.key}>{labelOf(w.key, weights)}</option>)}
         </select>
+        {err && <div style={{ marginTop: fluidSize(10, 12), color: "#FF3B30", fontSize: fs(13) }}>{err}</div>}
+        <button type="button" style={{ ...smallBtnStyle(true), display: "block", width: "100%", marginTop: fluidSize(14, 16) }} onClick={save}>
+          {t.idealSave}
+        </button>
       </div>
-      {err && <div style={{ marginTop: fluidSize(10, 12), color: "#FF3B30", fontSize: fs(13) }}>{err}</div>}
-      <div style={{ display: "flex", gap: fluidSize(8, 10), marginTop: fluidSize(14, 16) }}>
-        <button type="button" style={smallBtnStyle(true)} onClick={save}>{t.idealSave}</button>
-        <button type="button" style={smallBtnStyle(false)} onClick={onDone}>{t.idealCancel}</button>
-      </div>
-    </div>
+    </ShellSheet>
   );
 }
 
-// Tile 被移除後的空位：看不見，長按加回
-function HiddenSlot({ label, onRestore }) {
-  const press = useLongPress(onRestore);
-  return (
-    <div
-      aria-label={label} {...press}
-      style={{ height: TILE_HEIGHT, marginTop: fluidSize(8, 12), userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
-    />
-  );
-}
-
+// 理想區間 Tile 本體；長按、拖曳、選單由 StatTiles.jsx 處理
 // weights：這個運動做過的重量（series.weights：[{ key, value, unit, noLoad }]）
-export default function IdealRangeTile({ libId, type, weights = [] }) {
+export function IdealCard({ libId, weights = [], wide = false }) {
   const t = T[useLang()];
-  const ideal = useIdeal(libId);
-  const [menu, setMenu] = useState(false);
-  const [editing, setEditing] = useState(false);
-  if (!supportsIdeal(type)) return null;
-  if (ideal?.hidden) return <HiddenSlot label={t.idealTitle} onRestore={() => setIdealHidden(libId, false)} />;
-
-  const size = ideal?.size || "small";
-  const rows = idealRows(ideal);
-
-  if (editing) {
-    return (
-      <div style={{ padding: `${fluidSize(8, 12)} ${PAD_X} 0` }}>
-        <Editor key={libId} libId={libId} ideal={ideal} weights={weights} onDone={() => setEditing(false)} />
-      </div>
-    );
-  }
-
-  const cap = I.tileRows[size];
+  const rows = idealRows(useIdeal(libId));
+  const cap = I.tileRows[wide ? "large" : "small"];
   const shown = rows.slice(0, cap);
   const more = rows.length > cap;
-  const columns = size === "large" ? [shown.slice(0, cap / 2), shown.slice(cap / 2)] : [shown];
+  const columns = wide ? [shown.slice(0, cap / 2), shown.slice(cap / 2)] : [shown];
 
   return (
-    <>
-      <div style={{ paddingTop: fluidSize(8, 12) }}>
-        <TileGrid>
-          <Tile
-            wide={size === "large"} label={t.idealTitle} onLongPress={() => setMenu(true)}
-            style={{ ...idealBox, textAlign: "left" }}
-          >
-            <span style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", padding: pad, gap: fluidSize(6, 8) }}>
-              <span style={{ flex: "none", fontWeight: 600, fontSize: fs(I.titleSize) }}>{t.idealTitle}</span>
-              {rows.length === 0 ? (
-                <span style={{ ...dim, fontSize: fs(13) }}>
-                  {t.idealNone}
-                  <span style={{ display: "block", marginTop: 4, fontSize: fs(12) }}>{t.idealHint}</span>
-                </span>
-              ) : (
-                <span style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: columns.map(() => "minmax(0, 1fr)").join(" "), columnGap: fluidSize(14, 20), alignContent: "start" }}>
-                  {columns.map((col, i) => (
-                    col.length > 0 && <RowsBlock key={i} rows={col} weights={weights} more={more && i === columns.length - 1} t={t} />
-                  ))}
-                </span>
-              )}
-            </span>
-          </Tile>
-        </TileGrid>
-      </div>
-      {menu && (
-        <IdealMenu
-          size={size} hasRows={rows.length > 0}
-          onSize={(s) => { setIdealSize(libId, s); setMenu(false); }}
-          onEdit={() => { setMenu(false); setEditing(true); }}
-          onClear={() => { setIdealWeights(libId, {}); setMenu(false); }}
-          onRemove={() => { setIdealHidden(libId, true); setMenu(false); }}
-          onClose={() => setMenu(false)}
-        />
-      )}
-    </>
+    <Tile label={t.idealTitle} style={{ ...idealBox, textAlign: "left" }}>
+      <span style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", padding: pad, gap: fluidSize(6, 8) }}>
+        <span style={{ flex: "none", fontWeight: 600, fontSize: fs(I.titleSize) }}>{t.idealTitle}</span>
+        {rows.length === 0 ? (
+          <span style={{ ...dim, fontSize: fs(13) }}>
+            {t.idealNone}
+            <span style={{ display: "block", marginTop: 4, fontSize: fs(12) }}>{t.idealHint}</span>
+          </span>
+        ) : (
+          <span style={{ flex: 1, minHeight: 0, display: "grid", gridTemplateColumns: columns.map(() => "minmax(0, 1fr)").join(" "), columnGap: fluidSize(14, 20), alignContent: "start" }}>
+            {columns.map((col, i) => (
+              col.length > 0 && <RowsBlock key={i} rows={col} weights={weights} more={more && i === columns.length - 1} t={t} />
+            ))}
+          </span>
+        )}
+      </span>
+    </Tile>
   );
 }

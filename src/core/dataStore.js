@@ -12,6 +12,7 @@
 import { readJSON, writeJSONSync, remove } from "./storage.js";
 import { checkBackup, normalizeBackup } from "./normalize.js";
 import { readLiveBackup } from "./gymrecoLink.js";
+import { clearSeen } from "./medalSeen.js";
 
 const BACKUP_KEY = "gs_backup"; // { importedAt, fileName, backup }
 const ROUTINE_KEY = "gs_routine_history"; // [{ importedAt, exportedAt, routines }]
@@ -106,8 +107,8 @@ export const readRoutineHistory = () => {
   return Array.isArray(h) ? h : [];
 };
 
-// 只清備份，Routine 歷史保留（b3 的清除按鈕用）
-export const clearBackup = () => remove(BACKUP_KEY);
+// 清備份和成就慶祝紀錄，Routine 歷史保留（b3 的清除按鈕用）
+export const clearBackup = () => { remove(BACKUP_KEY); clearSeen(); };
 
 // 新備份是否比目前的舊（兩邊都有 exportedAt 才判斷）
 export const isOlderBackup = (nextSummary, currentSummary) => {

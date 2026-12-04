@@ -3,19 +3,13 @@
 //   <FilterButton scope="stats" onClick={...} />   清單右上角的漏斗；有項目被隱藏時變成強調色並出現小圓點
 //   <FilterSheet scope="stats" onClose={...} />    底部彈窗；點選項目切換「顯示」（有勾）／「不顯示」（變淡、刪除線）
 // 彈窗用 portal 放進外殼根節點（蓋過導覽列），外觀參數沿用 TileMenu 的 SHEET。
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
-import { SHEET, Row } from "../tiles/TileMenu.jsx";
+import { Row } from "../tiles/TileMenu.jsx";
+import ShellSheet from "../ShellSheet.jsx";
 import { FILTER_GROUPS, FILTER_COLORS, UNKNOWN_COLOR, hiddenCount, useFilter } from "../../core/filterModel.js";
 import { UNKNOWN_GROUP } from "../../core/normalize.js";
 import { T, MG_EN, colorName, useLang } from "../../data/i18n.js";
 import { variantsOf } from "../../data/palette.js";
 import { fluidSize, fs } from "../shell/scale.js";
-
-const CSS = `
-@keyframes gs-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes gs-sheet-fade { from { opacity: 0; } to { opacity: 1; } }
-`;
 
 export function FilterButton({ scope, onClick }) {
   const t = T[useLang()];
@@ -68,54 +62,27 @@ const SectionLabel = ({ children }) => (
 );
 const chipWrap = { display: "flex", flexWrap: "wrap", gap: fluidSize(8, 10), marginBottom: fluidSize(8, 10) };
 
-export default function FilterSheet({ scope, onClose }) {
+export default function FilterSheet({ scope, onClose, top, children }) {
   const lang = useLang();
   const t = T[lang];
   const { filter, setHidden, clear } = useFilter(scope);
   const any = hiddenCount(filter) > 0;
 
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
   const groupLabel = (g) => (g === UNKNOWN_GROUP ? t.filterUnknown : lang === "zh" ? g : MG_EN[g] || g);
   const colorLabel = (c) => (c === UNKNOWN_COLOR ? t.filterUnknown : colorName(t, c));
 
-  const target = document.querySelector("[data-gs-shell-root]") || document.body;
-  return createPortal(
-    <div
-      role="presentation" onClick={onClose}
-      style={{
-        position: "absolute", inset: 0, zIndex: 3, display: "flex", flexDirection: "column", justifyContent: "flex-end",
-        background: SHEET.backdrop, animation: `gs-sheet-fade ${SHEET.slideMs}ms ease`,
-      }}
-    >
-      <style>{CSS}</style>
-      <div
-        role="dialog" aria-modal="true" aria-label={t.filterTitle}
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          maxHeight: SHEET.maxHeight, overflowY: "auto", overscrollBehavior: "contain",
-          padding: `${fluidSize(...SHEET.padding)} ${fluidSize(...SHEET.padding)} calc(${fluidSize(...SHEET.padding)} + env(safe-area-inset-bottom))`,
-          background: "var(--gs-bg)", color: "var(--gs-fg)",
-          borderTopLeftRadius: fluidSize(...SHEET.radius), borderTopRightRadius: fluidSize(...SHEET.radius),
-          animation: `gs-sheet-up ${SHEET.slideMs}ms ease`,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-          <span style={{ fontSize: fs(18), fontWeight: 700 }}>{t.filterTitle}</span>
+  return (
+    <ShellSheet title={t.filterTitle} onClose={onClose}>
+        {top}
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
+          <span style={{ fontSize: fs(13), color: "var(--gs-fg-dim)" }}>{t.filterHint}</span>
           <button
             type="button" disabled={!any} onClick={clear}
-            style={{ padding: 0, border: 0, background: "none", font: "inherit", fontSize: fs(15), color: "var(--gs-accent)", opacity: any ? 1 : 0.4, cursor: any ? "pointer" : "default" }}
+            style={{ flex: "none", padding: 0, border: 0, background: "none", font: "inherit", fontSize: fs(15), color: "var(--gs-accent)", opacity: any ? 1 : 0.4, cursor: any ? "pointer" : "default" }}
           >
             {t.filterShowAll}
           </button>
         </div>
-        <div style={{ marginTop: 4, fontSize: fs(13), color: "var(--gs-fg-dim)" }}>{t.filterHint}</div>
-
-        <SectionLabel>{t.filterGroups}</SectionLabel>
         <div style={chipWrap}>
           {FILTER_GROUPS.map((g) => {
             const shown = !filter.hiddenGroups.includes(g);
@@ -136,10 +103,8 @@ export default function FilterSheet({ scope, onClose }) {
             );
           })}
         </div>
-
+        {children}
         <Row title={t.filterDone} onClick={onClose} />
-      </div>
-    </div>,
-    target
+    </ShellSheet>
   );
 }

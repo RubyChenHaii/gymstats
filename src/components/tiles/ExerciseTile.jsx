@@ -1,46 +1,40 @@
-// ExerciseTile.jsx：首頁「運動統計」格（G3）
+// ExerciseTile.jsx：首頁「運動統計」格
 // libId 為 null＝自動顯示最近做過的運動；有值＝固定顯示那個運動。
-// 內容：左上主色圓點＋運動名、精簡長條圖（最近 5 根）、下方一行圖表名稱小字（和 Stat 頁同一句）。
-// 點下去進該運動的 Stat 頁；長按由外面傳進來的 onLongPress 處理。
-// 理想區間色帶之後從 Graph 拿資料再加。視覺參數在 graphStyle.js 的 MINI_BAR_STYLE。
-import { useEffect, useMemo, useState } from "react";
+// chart："bar"＝精簡長條圖（每組）、"line"＝精簡折線圖（總計）。距離類沒有折線圖（配速尚未做），一律畫長條。
+// 內容：左上主色圓點＋運動名、圖表、下方一行圖表名稱小字。
+// 點下去進該運動的 Stat 頁。視覺參數在 graphStyle.js 的 MINI_BAR_STYLE（外框、文字共用）與 MINI_LINE_STYLE。
+import { useMemo } from "react";
 import Tile from "./Tile.jsx";
 import MiniBarChart from "../graph/MiniBarChart.jsx";
-import { MINI_BAR_STYLE as S } from "../graph/graphStyle.js";
+import MiniLineChart from "../graph/MiniLineChart.jsx";
+import { MINI_BAR_STYLE as S, MINI_LINE_STYLE as ML } from "../graph/graphStyle.js";
 import { useData } from "../../data/dataContext.js";
 import { T, useLang } from "../../data/i18n.js";
-import { listExercises, buildBarSeries } from "../../core/graph/series.js";
+import { listExercises, buildBarSeries, buildLineSeries } from "../../core/graph/series.js";
 import { variantsOf } from "../../data/palette.js";
+import usePrefersDark from "../../core/usePrefersDark.js";
 import { pushRoute, exercisePath } from "../shell/router.js";
 import { fluidSize, fs } from "../shell/scale.js";
 import { useIdeal, supportsIdeal } from "../../core/idealRange.js";
 
-const CAPTION_KEY = { weight: "graphRepsPerSet", bodyweight: "graphRepsPerSet", laps: "graphLapDistance", distance: "graphTotalDistance" };
+const BAR_CAPTION = { weight: "graphRepsPerSet", bodyweight: "graphRepsPerSet", laps: "graphLapDistance", distance: "graphTotalDistance" };
+const LINE_CAPTION = { weight: "graphTotalReps", bodyweight: "graphTotalReps", laps: "graphTotalDistance", distance: "graphPace" };
 
-const DARK_QUERY = "(prefers-color-scheme: dark)";
-function usePrefersDark() {
-  const [dark, setDark] = useState(() => typeof matchMedia === "function" && matchMedia(DARK_QUERY).matches);
-  useEffect(() => {
-    if (typeof matchMedia !== "function") return undefined;
-    const mq = matchMedia(DARK_QUERY);
-    const on = (e) => setDark(e.matches);
-    mq.addEventListener?.("change", on);
-    return () => mq.removeEventListener?.("change", on);
-  }, []);
-  return dark;
-}
-
-export default function ExerciseTile({ libId = null, wide = false, onLongPress }) {
+// records：有給就用這批紀錄（單日頁只算到那天為止）
+export default function ExerciseTile({ libId = null, chart = "line", wide = false, onLongPress, records: only = null }) {
   const t = T[useLang()];
   const { data } = useData();
   const dark = usePrefersDark();
-  const records = data.status === "ready" ? data.records : null;
+  const records = only || (data.status === "ready" ? data.records : null);
 
   const targetId = useMemo(() => {
     if (!records) return null;
     return libId || listExercises(records)[0]?.libId || null;
   }, [records, libId]);
-  const series = useMemo(() => (records && targetId ? buildBarSeries(records, targetId) : null), [records, targetId]);
+  // buildLineSeries 對不支援折線的類型回傳 null，這時退回長條圖
+  const line = useMemo(() => (records && targetId && chart === "line" ? buildLineSeries(records, targetId) : null), [records, targetId, chart]);
+  const bar = useMemo(() => (records && targetId && !line ? buildBarSeries(records, targetId) : null), [records, targetId, line]);
+  const series = line || bar;
   const stored = useIdeal(series ? series.libId : null);
   const ideal = series && supportsIdeal(series.type) ? stored : null;
 
@@ -56,7 +50,9 @@ export default function ExerciseTile({ libId = null, wide = false, onLongPress }
 
   const colors = variantsOf(series.color);
   const name = series.name || t.graphDeleted;
-  const caption = `${t[CAPTION_KEY[series.type]]}${series.valueUnit === "reps" ? "" : ` (${series.valueUnit})`}`;
+  const captionKey = (line ? LINE_CAPTION : BAR_CAPTION)[series.type];
+  const unit = line?.isPace ? line.paceLabel : series.valueUnit;
+  const caption = `${t[captionKey]}${unit === "reps" ? "" : ` (${unit})`}`;
   const background = dark ? `color-mix(in srgb, ${colors.main} ${S.darkBgMix}%, var(--gs-surface))` : colors.accent2;
 
   return (
@@ -74,7 +70,9 @@ export default function ExerciseTile({ libId = null, wide = false, onLongPress }
           </span>
         </span>
         <span style={{ flex: 1, minHeight: 0, position: "relative", display: "block" }}>
-          <MiniBarChart series={series} maxBars={wide ? S.maxBarsLarge : S.maxBars} ideal={ideal} />
+          {line
+            ? <MiniLineChart series={line} maxDays={wide ? ML.maxDaysLarge : ML.maxDays} ideal={ideal} />
+            : <MiniBarChart series={bar} maxBars={wide ? S.maxBarsLarge : S.maxBars} ideal={ideal} />}
         </span>
         <span
           style={{

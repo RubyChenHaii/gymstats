@@ -29,11 +29,27 @@ export const BAR_STYLE = {
   targetWidth: 1.5,     // 目標虛線粗細（px）
   targetOpacity: 0.8,   // 目標虛線濃度
 };
+// 完整版折線圖（LineChart.jsx）；縱軸、刻度、縮放、日期字級沿用 BAR_STYLE
+export const LINE_STYLE = {
+  dayWidth: 56,        // 每個日期欄寬度（px，跟字級放大）
+  lineWidth: 2,        // 線粗（px）
+  dotSize: 8,          // 點的直徑（px）
+  hitSize: 26,         // 點的觸控／hover 範圍（px）
+  labelSize: 11,       // 點上方數值字級
+  labelWeight: 600,
+  labelLine: 1.2,
+  dashes: [undefined, "6 4", "1.5 4"], // 線型輪流：實線、虛線、點線（每兩個重量換一種）
+  bandMix: 16,         // 理想區間色帶濃度（主色佔 %）
+  centerWidth: 1.5,    // 區間中心虛線粗細（px）
+  centerOpacity: 0.8,
+  legendSize: 12,      // 圖例字級
+  legendGap: 6,        // 圖例間距（px）
+};
 // 預覽泡泡（Peek.jsx）
 export const PEEK_STYLE = {
   holdMs: 150,         // 手指按住多久後顯示
   moveTolerance: 8,    // 按住期間移動超過幾 px 視為在捲動，取消
-  hitPadX: 6,         // 每個可預覽元素左右各多出幾 px 的看不見感應區（長條圖相鄰長條中心距 25px、長條寬 12px，超過 6 px 時相鄰長條的感應區會互相重疊，疊到的部分由後面那根接手）
+  hitPadX: 7,         // 每個可預覽元素左右各多出幾 px 的看不見感應區（長條圖相鄰長條中心距 25px、長條寬 12px，超過 6 px 時相鄰長條的感應區會互相重疊，疊到的部分由後面那根接手）
   hitPadY: 0,          // 上下各多出幾 px
   gap: 15,              // 泡泡和該段的距離
   arrow: 8,            // 小箭頭大小
@@ -59,21 +75,22 @@ export const MINI_BAR_STYLE = {
   captionOpacity: 55,  // 小字濃度 %
   darkBgMix: 30,       // 深色模式底色：主色佔幾 %
 };
-// 完整版折線圖（LineChart.jsx）；縱軸、刻度、縮放、日期字級沿用 BAR_STYLE
-export const LINE_STYLE = {
-  dayWidth: 56,        // 每個日期欄寬度（px，跟字級放大）
+// 首頁精簡折線圖（MiniLineChart.jsx）；外框與文字沿用 MINI_BAR_STYLE，線型沿用 LINE_STYLE
+export const MINI_LINE_STYLE = {
+  maxDays: 5,          // 小樣式橫軸涵蓋幾個訓練日
+  maxDaysLarge: 10,    // 大樣式
+  maxLines: 3,         // 最多幾條重量線
   lineWidth: 2,        // 線粗（px）
   dotSize: 8,          // 點的直徑（px）
-  hitSize: 26,         // 點的觸控／hover 範圍（px）
-  labelSize: 11,       // 點上方數值字級
-  labelWeight: 600,
-  labelLine: 1.2,
-  dashes: [undefined, "6 4", "1.5 4"], // 線型輪流：實線、虛線、點線（每兩個重量換一種）
-  bandMix: 16,         // 理想區間色帶濃度（主色佔 %）
-  centerWidth: 1.5,    // 區間中心虛線粗細（px）
-  centerOpacity: 0.8,
-  legendSize: 12,      // 圖例字級
-  legendGap: 6,        // 圖例間距（px）
+  headroom: 1.2,       // 最高點上方留白（滿高的倍數）
+  bandDays: 10,        // 選理想區間色帶時，比較最近幾個訓練日的平均總 reps
+  // 首頁折線 tile 的理想區間色帶（和運動頁的 IDEAL_STYLE／LINE_STYLE 分開）
+  bandFill: "#D9B13B",       // 色帶顏色
+  bandMix: 35,               // 色帶濃度 %，其餘透明
+  bandBorder: "#F28C28",     // 上下框線顏色
+  bandBorderWidth: 0,        // 框線粗細（px），0＝無框
+  bandBorderStyle: "solid",  // "solid" | "dashed" | "dotted"
+  bandMinHeight: 3,          // 色帶最小高度（px），範圍 ±0 時仍看得到
 };
 // 理想區間的固定樣式：土黃底＋橘框、橘色虛線（BarChart／MiniBarChart／LineChart／IdealRangeTile 共用）
 export const IDEAL_STYLE = {
@@ -81,7 +98,7 @@ export const IDEAL_STYLE = {
   fillMix: 24,          // Tile 底色：土黃佔 %，其餘混頁面底色
   bandMix: 28,          // 折線圖色帶：土黃佔 %，其餘透明
   border: "#F28C28",    // 橘（Tile 外框、色帶上下框）
-  borderWidth: 0.7,     // 框線粗細（px）
+  borderWidth: 0.5,     // 框線粗細（px）
   line: "#F28C28",      // 每組 reps 的橘色虛線
   lineWidth: 1.5,       // 虛線粗細（px）
   lineOpacity: 0.95,
@@ -101,4 +118,12 @@ export const DAY_STYLE = {
   dotOpacity: 0.55,
   legendSize: 12,
   legendGap: 6,
+};
+// 配速折線圖（PaceChart.jsx）；線、點、字級沿用 LINE_STYLE，高度與縮放沿用 BAR_STYLE
+export const PACE_STYLE = {
+  dayWidth: 56,     // 每個日期欄寬度（px，跟字級放大）
+  axisWidth: 40,    // 縱軸寬度（要放得下 12'00"）
+  majorTicks: 5,    // 縱軸大約分成幾格
+  minSpan: 30,      // 縱軸至少涵蓋幾秒（避免小差異被放得太大）
+  pad: 0.5,         // 上下留白（佔一格間距的比例）
 };
