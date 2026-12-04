@@ -28,8 +28,8 @@ export const DATE_FONTS = [
   {
     id: "artistic", labelKey: "dateFontArtistic", family: "Didot, serif",
     weekdaySize: 24, weekdayWeight: 400,
-    dateSize: 50, dateMax: 12.6, dateWeight: 600,
-    lineHeight: 1.5, gap: 2, stroke: 2,
+    dateSize: 55, dateMax: 12.6, dateWeight: 700,
+    lineHeight: 1.5, gap: 2, stroke: 1.5,
   },
 ];
 
