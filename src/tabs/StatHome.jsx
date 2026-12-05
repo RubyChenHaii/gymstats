@@ -3,7 +3,7 @@
 // 清單右上角的漏斗＝篩選（FilterSheet，scope "stats"）：只決定哪些肌群／顏色的運動要出現在清單，不影響日曆。
 // 分組展開狀態存在 gs_stat_groups_open：沒動過的，預設展開最近的 LIST_STYLE.defaultOpenGroups 組。
 import { useMemo, useState } from "react";
-import { Card, PAD_X } from "./TabPage.jsx";
+import { Card, PAD_X, Divider, HEADER_PAD_X } from "./TabPage.jsx";
 import StatCalendar from "../components/calendar/StatCalendar.jsx";
 import FilterSheet, { FilterButton } from "../components/filter/FilterSheet.jsx";
 import { T, MG_EN, useLang } from "../data/i18n.js";
@@ -19,17 +19,18 @@ import { fluidSize, fs } from "../components/shell/scale.js";
 // 視覺參數（自行調整）
 const LIST_STYLE = {
   headingSize: 28, headingWeight: 700, // 「日曆」「運動」標題
-  groupSize: 18,                       // 肌群標題字級
-  rowSize: 18,                         // 運動名稱字級
+  groupSize: 15,                       // 肌群標題字級
+  rowSize: 15,                         // 運動名稱字級
   metaSize: 13,                        // 右邊「最近 11/19」字級
-  rowPadding: [12, 14],                // 運動列內距（fluidSize）
+  rowHeight: [40, 45],                 // 運動列最小高度（fluidSize）
+  rowPadding: [12, 14],                // 運動列左右內距（fluidSize）
+  textExtra: 5,                        // 肌群標題比運動列多內縮（px）
   rowRadius: [12, 14],                 // 運動列圓角（fluidSize）
-  rowGap: 8,                           // 運動列間距（px）
-  dotSize: 14,                         // 顏色點直徑（px）
+  rowGap: 10,                           // 運動列間距（px）
+  dotSize: 12,                         // 顏色點直徑（px）
   chevronSize: 22,                     // 展開／收合箭頭大小
   darkBgMix: 30,                       // 深色模式列底色：主色佔幾 %（同首頁格子）
-  dividerOpacity: 0.6,                 // 標題下方分隔線濃度
-  defaultOpenGroups: 2,                // 沒動過時，預設展開最近幾組
+  defaultOpenGroups: 3,                // 沒動過時，預設展開最近幾組
 };
 const S = LIST_STYLE;
 
@@ -59,7 +60,7 @@ const Chevron = ({ open }) => (
 );
 
 const headingStyle = {
-  margin: `${fluidSize(12, 16)} ${PAD_X} ${fluidSize(8, 12)}`,
+  margin: `${fluidSize(8, 12)} ${HEADER_PAD_X}`,
   fontSize: fs(S.headingSize), fontWeight: S.headingWeight,
 };
 
@@ -80,14 +81,13 @@ export default function StatHome({ records }) {
 
   return (
     <>
-      <h1 style={headingStyle}>{t.statCalendar}</h1>
       <StatCalendar records={records} />
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingRight: PAD_X, marginTop: fluidSize(12, 18) }}>
-        <h2 style={{ ...headingStyle, margin: `${fluidSize(8, 12)} ${PAD_X}` }}>{t.statWorkouts}</h2>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingRight: HEADER_PAD_X, marginTop: fluidSize(12, 18) }}>
+        <h2 style={headingStyle}>{t.statWorkouts}</h2>
         <FilterButton scope="stats" onClick={() => setFilterOpen(true)} />
       </div>
-      <div style={{ height: 1, margin: `0 ${PAD_X} ${fluidSize(4, 6)}`, background: "var(--gs-line)", opacity: S.dividerOpacity }} />
+      <Divider bottom={fluidSize(4, 6)} />
 
       {list.length === 0 && <Card>{t.graphNoData}</Card>}
       {list.length > 0 && groups.length === 0 && (
@@ -106,7 +106,7 @@ export default function StatHome({ records }) {
               type="button" aria-expanded={open} onClick={() => toggle(group.name, defaultOpen)}
               style={{
                 display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8,
-                width: "100%", padding: `${fluidSize(8, 10)} ${PAD_X}`, background: "none", border: 0, cursor: "pointer",
+                width: "100%", padding: `${fluidSize(8, 10)} ${PAD_X} ${fluidSize(8, 10)} calc(${PAD_X} + ${S.textExtra}px)`, background: "none", border: 0, cursor: "pointer",
                 font: "inherit", fontSize: fs(S.groupSize), color: "var(--gs-fg)", textAlign: "left",
               }}
             >
@@ -122,7 +122,7 @@ export default function StatHome({ records }) {
                   style={{
                     display: "flex", alignItems: "center", gap: "0.6em",
                     width: `calc(100% - 2 * ${PAD_X})`, margin: `0 ${PAD_X} ${S.rowGap}px`,
-                    padding: fluidSize(...S.rowPadding), border: 0, borderRadius: fluidSize(...S.rowRadius),
+                    minHeight: fluidSize(...S.rowHeight), padding: `2px ${fluidSize(...S.rowPadding)}`, border: 0, borderRadius: fluidSize(...S.rowRadius),
                     background, color: "var(--gs-fg)", font: "inherit", fontSize: fs(S.rowSize), textAlign: "left", cursor: "pointer",
                   }}
                 >

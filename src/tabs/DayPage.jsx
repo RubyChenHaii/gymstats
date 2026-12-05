@@ -10,7 +10,7 @@ import { variantsOf } from "../data/palette.js";
 import { fluidSize, fs } from "../components/shell/scale.js";
 import DayBarChart from "../components/graph/DayBarChart.jsx";
 import { DayStatTiles } from "../components/tiles/StatTiles.jsx";
-import SentenceLine from "../components/tiles/SentenceLine.jsx";
+import SentenceLine from "../sentences/SentenceLine.jsx";
 
 const TAB_KEY = { reps: "dayTabReps", laps: "dayTabLaps", distance: "dayTabDistance" };
 const CAPTION_KEY = { reps: "graphRepsPerSet", laps: "graphLapDistance", distance: "graphTotalDistance" };
@@ -88,7 +88,7 @@ export default function DayPage({ records, date }) {
       <div style={{ padding: `${fluidSize(4, 6)} ${PAD_X} 0` }}>
         <DayBarChart key={group.kind} group={group} />
       </div>
-      <SentenceLine records={upTo} libIds={series.groups.flatMap((g) => g.exercises.map((e) => e.libId))} />
+      <SentenceLine records={upTo} date={date} libIds={series.groups.flatMap((g) => g.exercises.map((e) => e.libId))} />
       <DayStatTiles records={upTo} series={series} />
     </TabPage>
   );

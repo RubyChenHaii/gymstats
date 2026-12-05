@@ -38,7 +38,10 @@ const loadLive = (live) => {
   if (!live.ok) return { status: "invalid", ...base };
   const check = checkBackup(live.backup);
   if (!check.ok) return { status: "invalid", check, ...base };
-  if (live.backup.workouts.length === 0) return { status: "empty", ...base };
+  if (live.backup.workouts.length === 0) {
+    const hasContent = !!(live.backup.library?.length || live.backup.routines?.length);
+    return { status: "empty", ...base, hasContent };
+  }
   try {
     const norm = normalizeBackup(live.backup);
     syncLiveRoutines(norm.routines);

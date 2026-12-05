@@ -14,7 +14,7 @@ import BarChart from "../components/graph/BarChart.jsx";
 import LineChart from "../components/graph/LineChart.jsx";
 import PaceChart from "../components/graph/PaceChart.jsx";
 import { ExerciseStatTiles } from "../components/tiles/StatTiles.jsx";
-import SentenceLine from "../components/tiles/SentenceLine.jsx";
+import SentenceLine from "../sentences/SentenceLine.jsx";
 import DayPage from "./DayPage.jsx";
 import StatHome from "./StatHome.jsx";
 
@@ -139,7 +139,7 @@ export default function StatTab({ params }) {
     return <DayPage key={value} records={data.records} date={value} />;
   }
   return (
-    <TabPage>
+    <TabPage tab="stats" header={t.statCalendar}>
       {ready ? <StatHome records={data.records} /> : notReady}
     </TabPage>
   );

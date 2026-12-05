@@ -7,7 +7,7 @@ import { PAD_X } from "../../tabs/TabPage.jsx";
 // 視覺參數（自行調整）
 export const CAPSULE_STYLE = {
   iconSize: 64,            // icon 直徑（px；pixel art 用 64／32 最銳利）
-  inset: 7,                // icon 與膠囊邊緣的距離（px）
+  inset: 4,                // icon 與膠囊邊緣的距離（px）
   gap: 15,                 // icon 與文字的間距（px）
   rowGap: [10, 14],        // 膠囊之間的間距（fluidSize）
   endPad: 20,              // 右端內距（px）

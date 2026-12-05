@@ -13,25 +13,33 @@
   <a href="./README.zh-TW.md">繁體中文</a>
 </p>
 
-# GymStats
+---
 
-GymStats 是 GymReco 的 Companion App：讀取 GymReco 匯出的 JSON 備份，把資料製成圖表與成就。資料只留在你的裝置上，隱私優先。
+## Stat your Gym Journey
 
-GymStats is a companion app for GymReco. It reads the JSON backup exported from GymReco and turns it into charts and medals. Your data stays on your device.
+GymStats is a workout analytics app built around training records from GymReco. It turns every workout into visual statistics and progress insights, while offering a customizable dashboard.
 
-線上版 / Live: https://rubychenhaii.github.io/gymstats
+Review your training history, track changes in exercise performance, and celebrate milestones through Medals. 
 
-## 授權 / License
+With GymStats, your progress becomes more than just a record — it becomes something you can see.
 
-本專案有兩份授權，依檔案類型區分：
+## Live Demo
+
+Open with iPhone Safari or Android Chrome:
+
+👉  https://rubychenhaii.github.io/gymstats
+
+Then: **Share → Add to Home Screen** for full-screen experience.
+
+## License
+
 This project has two licenses, depending on the kind of file:
 
-| 內容 / Content                                                                | 授權 / License                    |
-| ----------------------------------------------------------------------------- | --------------------------------- |
-| 程式碼（`src/`、設定檔等） / Source code                                      | [GPL-3.0-or-later](LICENSE)       |
-| 圖片與美術素材（`public/icons/`、`public/medal-icons/`） / Images and artwork | [CC BY-NC 4.0](LICENSE-ASSETS.md) |
+| Content                                                      | License                           |
+| ------------------------------------------------------------ | --------------------------------- |
+| Source code (`src/`)                                         | [GPL-3.0-or-later](LICENSE)       |
+| Images and artwork (`public/icons/` , `public/medal-icons/`) | [CC BY-NC 4.0](LICENSE-ASSETS.md) |
 
-部分程式碼源自作者的另一個專案 GymReco（MIT），在本專案中一併以 GPL-3.0-or-later 授權。
 Some code originates from the author's other project GymReco (MIT) and is included here under GPL-3.0-or-later.
 
 Copyright (C) 2026 RubyChenHaii

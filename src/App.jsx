@@ -26,7 +26,8 @@ const DEV = process.env.NODE_ENV === "development";
 const MedalTool = DEV ? lazy(() => import("./devtools/loadMedalTool.jsx")) : null;
 // 這裡直接寫 process.env.NODE_ENV（不用 DEV），打包工具才能在正式 build 略過這個動態匯入
 const ValidatePage = process.env.NODE_ENV === "development" ? lazy(() => import("./pages/ValidatePage.jsx")) : null;
-const DEV_PAGES = DEV ? ["medal-tool", "validate"] : [];
+const SentenceCatalog = process.env.NODE_ENV === "development" ? lazy(() => import("./sentences/SentenceCatalog.jsx")) : null;
+const DEV_PAGES = DEV ? ["medal-tool", "validate", "sentences"] : [];
 
 const TAB_VIEWS = { home: HomeTab, history: HistoryTab, stats: StatTab, medals: MedalTab, about: AboutTab };
 
@@ -77,6 +78,12 @@ export default function App() {
     page = (
       <Suspense fallback={<p style={{ padding: 16 }}>載入驗證頁…</p>}>
         <ValidatePage setLang={setLang} />
+      </Suspense>
+    );
+  } else if (route.tab === "sentences" && SentenceCatalog) {
+    page = (
+      <Suspense fallback={<p style={{ padding: 16 }}>載入短句總覽…</p>}>
+        <SentenceCatalog />
       </Suspense>
     );
   } else if (isTab(route.tab)) {

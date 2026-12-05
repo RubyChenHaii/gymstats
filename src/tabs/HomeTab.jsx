@@ -12,7 +12,7 @@ import TileMenu from "../components/tiles/TileMenu.jsx";
 import useTileDrag from "../components/tiles/useTileDrag.js";
 import useLongPress from "../components/tiles/useLongPress.js";
 import { useHomeLayout, placeTile } from "../core/homeLayout.js";
-import SentenceTile from "../components/tiles/SentenceTile.jsx";
+import SentenceTile from "../sentences/SentenceTile.jsx";
 import { T, useLang } from "../data/i18n.js";
 
 const HOME_GRID = {
@@ -99,7 +99,7 @@ export default function HomeTab() {
   const close = () => setEditing(null);
 
   return (
-    <TabPage title="GymStats">
+    <TabPage tab="home" title="GymStats">
       <TileGrid ref={gridRef}>
         {blanks.map((b) => (
           <Blank key={`b${b.row}-${b.col}`} {...b} label={t.tileEmptyLabel} onLongPress={() => setEditing({ ...b, size: "small" })} />

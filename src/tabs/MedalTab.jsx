@@ -2,7 +2,7 @@
 // 上方一列：左＝排序方式（點開選擇）、右＝方向切換與篩選漏斗；下面是膠囊清單，點一下看詳細。
 // 篩選用共用的 FilterSheet（scope "medals"），多一個「顯示未取得」開關。
 import { useMemo, useState } from "react";
-import TabPage, { Card, PAD_X } from "./TabPage.jsx";
+import TabPage, { Card, HEADER_PAD_X } from "./TabPage.jsx";
 import MedalCapsule from "../components/medals/MedalCapsule.jsx";
 import MedalDetailSheet from "../components/medals/MedalDetailSheet.jsx";
 import FilterSheet, { FilterButton } from "../components/filter/FilterSheet.jsx";
@@ -20,7 +20,6 @@ const BAR_STYLE = {
   sortSize: 16,
   sortWeight: 600,
   dirSize: 15,
-  dividerOpacity: 0.6,
 };
 const B = BAR_STYLE;
 
@@ -78,7 +77,7 @@ export default function MedalTab() {
 
   if (!records) {
     return (
-      <TabPage title={t.navMedals}>
+      <TabPage tab="medals" header={t.navMedals}>
         <Card>{data.status === "invalid" ? t.dataInvalid : t.dataEmpty}</Card>
       </TabPage>
     );
@@ -92,9 +91,8 @@ export default function MedalTab() {
   const showAll = () => { clear(); update({ showLocked: true }); };
 
   return (
-    <TabPage title={t.navMedals}>
-      <div style={{ height: 1, margin: `0 ${PAD_X}`, background: "var(--gs-line)", opacity: B.dividerOpacity }} />
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: `${fluidSize(6, 8)} ${PAD_X}` }}>
+    <TabPage tab="medals" header={t.navMedals}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: `0 ${HEADER_PAD_X} ${fluidSize(6, 8)}` }}>
         <span style={{ fontSize: fs(B.sortSize), fontWeight: B.sortWeight }}>{t[SORT_LABEL[view.key]]}</span>
         <span style={{ display: "flex", alignItems: "center", gap: fluidSize(10, 14) }}>
           <button type="button" onClick={() => update({ dir: view.dir === "desc" ? "asc" : "desc" })} style={{ ...textBtn, fontSize: fs(B.dirSize), color: "var(--gs-fg-dim)" }}>

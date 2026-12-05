@@ -119,6 +119,7 @@ export const T = {
     filterGroups:"肌群", filterColors:"顏色", filterShowAll:"全部顯示", filterDone:"完成", filterUnknown:"未知",
     filterActive:(n)=>`已隱藏 ${n} 項`,
     statCalendar:"日曆", statWorkouts:"運動", statLatest:(d)=>`最近 ${d}`,
+    historyAllDays:"所有運動日",
     statFilteredEmpty:"目前的篩選條件下沒有運動可以顯示。",
     // 1204 - reset & sentences
     tileKindSentence:"簡述短句", tileKindSentenceDesc:"用一句話說明最近的表現，每天輪換",
@@ -145,6 +146,13 @@ export const T = {
     celebTitle:"取得成就！", celebNext:"下一個", celebDone:"完成", celebSkip:"跳過", celebToSummary:"查看總覽",
     celebSummaryTitle:(n)=>`本次取得 ${n} 個成就`,
     celebNth:(n)=>`第 ${n} 次取得`, celebMulti:(k, n)=>`本次取得 ${k} 次 · 累計 ${n} 次`,
+    // About 正式畫面（UI_draft_8）。aboutIntro 裡可用 \n 換行
+    aboutIntro:"GymStats 是一款以 GymReco 訓練紀錄為基礎的數據分析工具。\n你可以回顧訓練歷史、追蹤各項動作的表現變化，並透過獎章系統記錄每一次達成的里程碑。",
+    aboutLangTitle:"Language", // 刻意和介面語言相反
+    aboutDisplay:"顯示設定", aboutFontSize:"文字大小", aboutGradient:"漸層樣式",
+    aboutLinks:"連結", aboutManage:"資料管理",
+    aboutLive:"使用即時資料中", aboutStatsData:"GymStats 資料",
+    aboutViewHistory:"查看 Routine 歷史", aboutColon:"：",
   },
   en: {
     // Common
@@ -243,6 +251,7 @@ export const T = {
     filterGroups:"Muscle groups", filterColors:"Colors", filterShowAll:"Show all", filterDone:"Done", filterUnknown:"Unknown",
     filterActive:(n)=>`${n} hidden`,
     statCalendar:"Calendar", statWorkouts:"Workouts", statLatest:(d)=>`Last ${d}`,
+    historyAllDays:"All workout days",
     statFilteredEmpty:"No exercises match the current filter.",
     // 1204 - reset & sentences
     tileKindSentence:"Summary", tileKindSentenceDesc:"One line about your recent training, rotates daily",
@@ -270,6 +279,13 @@ export const T = {
     celebSummaryTitle:(n)=>`Medals earned: ${n}`,
     celebNth:(n)=>`Earned for the ${n}${n%100>=11&&n%100<=13?"th":["th","st","nd","rd"][n%10]||"th"} time`,
     celebMulti:(k, n)=>`${k} new · ${n} in total`,
+    // About screen (UI_draft_8). Use \n in aboutIntro for line breaks
+    aboutIntro:"GymStats is a workout analytics app built around training records from GymReco. \nReview your training history, track changes in exercise performance, and celebrate milestones through Medals.",
+    aboutLangTitle:"語言", // intentionally the opposite of the UI language
+    aboutDisplay:"Display", aboutFontSize:"Text size", aboutGradient:"Gradient style",
+    aboutLinks:"Links", aboutManage:"Data management",
+    aboutLive:"Using live data", aboutStatsData:"GymStats data",
+    aboutViewHistory:"View routine history", aboutColon:": ",
   },
 };
 

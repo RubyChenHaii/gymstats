@@ -13,26 +13,34 @@
   <a href="./README.zh-TW.md">繁體中文</a>
 </p>
 
-# GymStats
+---
 
-GymStats 是 GymReco 的 Companion App：讀取 GymReco 匯出的 JSON 備份，把資料製成圖表與成就。資料只留在你的裝置上，隱私優先。
+## 在健身路上陪伴你
 
-GymStats is a companion app for GymReco. It reads the JSON backup exported from GymReco and turns it into charts and medals. Your data stays on your device.
+GymStats 是一款以 GymReco 訓練紀錄為基礎的數據分析工具。將每一次訓練轉化為直觀的統計圖表、進度摘要，以及個人化儀表板。
 
-線上版 / Live: https://rubychenhaii.github.io/gymstats
+你可以回顧訓練歷史、追蹤各項動作的表現變化，並透過獎章系統記錄每一次達成的里程碑。
+
+GymStats 讓訓練成果不只被記錄，也能被看見。
+
+## 線上體驗
+
+使用 iPhone Safari 或 Android Chrome 開啟：
+
+👉  https://rubychenhaii.github.io/gymstats
+
+接著選擇：**分享 → 加入主畫面**，即可享有全螢幕使用體驗。
 
 ## 授權 / License
 
 本專案有兩份授權，依檔案類型區分：
-This project has two licenses, depending on the kind of file:
 
-| 內容 / Content | 授權 / License |
-| --- | --- |
-| 程式碼（`src/`、設定檔等） / Source code | [GPL-3.0-or-later](LICENSE) |
-| 圖片與美術素材（`public/icons/`、`public/medal-icons/`） / Images and artwork | [CC BY-NC 4.0](LICENSE-ASSETS.md) |
+| 內容                                                     | 授權                              |
+| -------------------------------------------------------- | --------------------------------- |
+| 程式碼（`src/`、設定檔等）                               | [GPL-3.0-or-later](LICENSE)       |
+| 圖片與美術素材（`public/icons/`、`public/medal-icons/`） | [CC BY-NC 4.0](LICENSE-ASSETS.md) |
 
 部分程式碼源自作者的另一個專案 GymReco（MIT），在本專案中一併以 GPL-3.0-or-later 授權。
-Some code originates from the author's other project GymReco (MIT) and is included here under GPL-3.0-or-later.
 
 Copyright (C) 2026 RubyChenHaii
 

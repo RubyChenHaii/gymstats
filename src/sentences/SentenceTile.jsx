@@ -1,24 +1,24 @@
 // SentenceTile.jsx：首頁「簡述短句」格（c3）。每天輪換一句，點下去進那個運動的 Stat 頁。
-// 樣式依句子類型自動決定（data/sentencePresets.js 的 SENTENCE_LOOK）：
+// 沒有符合的分析短句時顯示時段問候（不可點）；資料來源完全沒有內容時才顯示「尚無資料」。
+// 樣式由每條短句的 look 決定（sentenceRules.js）：
 //   quote  A 底色引言：運動色底、大字
 //   number B 重點數字：大數字＋短句
 //   icon   C 狀態圖示：圖示＋短句
 //   chart  D 迷你圖：小 Tile 只有文字，大 Tile 右側畫句子講的那個重量（含理想區間色帶）
 // A、B、C 的大 Tile 是同樣版型放大。
 import { useMemo } from "react";
-import Tile from "./Tile.jsx";
-import MiniLineChart from "../graph/MiniLineChart.jsx";
-import { MINI_LINE_STYLE as ML, MINI_BAR_STYLE as MB } from "../graph/graphStyle.js";
-import { useData } from "../../data/dataContext.js";
-import { T, useLang } from "../../data/i18n.js";
-import { SENTENCES, SENTENCE_LOOK, SENTENCE_ICON } from "../../data/sentencePresets.js";
-import { buildSentences, pickOfDay } from "../../core/sentences.js";
-import { useIdealMap } from "../../core/idealRange.js";
-import usePrefersDark from "../../core/usePrefersDark.js";
-import { variantsOf } from "../../data/palette.js";
-import { todayStr } from "../../utils/date.js";
-import { pushRoute, exercisePath } from "../shell/router.js";
-import { fluidSize, fs } from "../shell/scale.js";
+import Tile from "../components/tiles/Tile.jsx";
+import MiniLineChart from "../components/graph/MiniLineChart.jsx";
+import { MINI_LINE_STYLE as ML, MINI_BAR_STYLE as MB } from "../components/graph/graphStyle.js";
+import { useData } from "../data/dataContext.js";
+import { T, useLang } from "../data/i18n.js";
+import { buildSentences, pickOfDay, sentenceText, greetingText, hasSourceContent } from "./sentenceEngine.js";
+import { useIdealMap } from "../core/idealRange.js";
+import usePrefersDark from "../core/usePrefersDark.js";
+import { variantsOf } from "../data/palette.js";
+import { todayStr } from "../utils/date.js";
+import { pushRoute, exercisePath } from "../components/shell/router.js";
+import { fluidSize, fs } from "../components/shell/scale.js";
 
 // [小 Tile, 大 Tile]
 const SENTENCE_STYLE = {
@@ -32,6 +32,7 @@ const SENTENCE_STYLE = {
   iconSize: [26, 36], iconTextSize: [15, 19], iconLines: [3, 2],  // C 狀態圖示：圖示大小、說明字級、最多行數
   chartTextSize: [15, 16], chartLines: [4, 4],  // D 迷你圖：說明字級、最多行數
   chartShare: 55,                           // D 迷你圖：大 Tile 中圖表佔寬度 %
+  greetingSize: [19, 26], greetingLines: [4, 3],  // 預設問候：字級、最多行數
 };
 const S = SENTENCE_STYLE;
 
@@ -68,6 +69,12 @@ const Middle = ({ children }) => (
   <span style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>{children}</span>
 );
 
+const Centered = ({ children }) => (
+  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: fluidSize(...S.padding), textAlign: "center" }}>
+    {children}
+  </span>
+);
+
 // 把句子附的走勢包成 MiniLineChart 看得懂的單線資料
 function SentenceChart({ item }) {
   const series = useMemo(() => ({
@@ -94,19 +101,22 @@ export default function SentenceTile({ wide = false }) {
   const z = wide ? 1 : 0;
 
   if (!item) {
+    const greeting = hasSourceContent(data) ? greetingText(lang, today, new Date().getHours()) : "";
     return (
-      <Tile wide={wide} label={t.tileKindSentence}>
-        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: fluidSize(...S.padding), textAlign: "center", fontSize: fs(S.headSize[0] + 1), color: "var(--gs-fg-dim)" }}>
-          {records ? t.sentenceNone : t.tileNoData}
-        </span>
+      <Tile wide={wide} label={greeting || t.tileKindSentence}>
+        <Centered>
+          {greeting
+            ? <Text size={S.greetingSize[z]} lines={S.greetingLines[z]}>{greeting}</Text>
+            : <span style={{ fontSize: fs(S.headSize[0] + 1), color: "var(--gs-fg-dim)" }}>{t.tileNoData}</span>}
+        </Centered>
       </Tile>
     );
   }
 
   const name = item.name || t.graphDeleted;
-  const text = SENTENCES[item.id][lang]({ name, weight: item.weight });
+  const text = sentenceText(item, lang, { today, fallbackName: t.graphDeleted });
   const colors = variantsOf(item.color);
-  const look = SENTENCE_LOOK[item.id] || "quote";
+  const { look, icon: [icon, iconColor] } = item.rule;
   const head = <Head color={colors.main} name={name} size={S.headSize[z]} />;
   const frame = {
     position: "absolute", inset: 0, display: "flex", flexDirection: "column", textAlign: "left",
@@ -139,10 +149,9 @@ export default function SentenceTile({ wide = false }) {
       </span>
     );
   } else if (look === "icon") {
-    const [icon, color] = SENTENCE_ICON[item.id] || [];
     body = (
       <span style={frame}>
-        <Icon name={icon} color={color} size={fs(S.iconSize[z])} />
+        <Icon name={icon} color={iconColor} size={fs(S.iconSize[z])} />
         <Middle><Text size={S.iconTextSize[z]} lines={S.iconLines[z]}>{text}</Text></Middle>
         {head}
       </span>
