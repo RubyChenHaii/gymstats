@@ -156,7 +156,7 @@ export const T = {
     aboutLangTitle:"Language", // 刻意和介面語言相反
     aboutDisplay:"顯示設定", aboutFontSize:"文字大小", aboutGradient:"漸層樣式",
     aboutLinks:"連結", aboutManage:"資料管理",
-    aboutLive:"使用即時資料中", aboutStatsData:"GymStats 資料",
+    aboutLive:"正在使用 GymSuite 中的即時資料", aboutStatsData:"GymStats 資料",
     aboutViewHistory:"查看 Routine 歷史", aboutColon:"：",
   },
   en: {
@@ -289,7 +289,7 @@ export const T = {
     aboutLangTitle:"語言", // intentionally the opposite of the UI language
     aboutDisplay:"Display", aboutFontSize:"Text size", aboutGradient:"Gradient style",
     aboutLinks:"Links", aboutManage:"Data management",
-    aboutLive:"Using live data", aboutStatsData:"GymStats data",
+    aboutLive:"Using live data in GymSuite", aboutStatsData:"GymStats data",
     aboutViewHistory:"View routine history", aboutColon:": ",
   },
 };
