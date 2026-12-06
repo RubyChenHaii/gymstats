@@ -14,6 +14,7 @@
 //   外殼本身就佔滿可視範圍，所以效果等同全螢幕；彈窗請放進 overlay 這個插槽。
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useVisualViewport, useTextInputFocused, useBlockPinchZoom } from "./hooks.js";
+import Background from "./Background.jsx";
 
 const MAX_WIDTH = 480; // 大螢幕時維持單直欄置中（雙欄／側邊欄之後再做）
 
@@ -48,6 +49,7 @@ export default function AppShell({ nav, overlay, fontScale = 1, maxWidth = MAX_W
         background: "var(--gs-bg)", color: "var(--gs-fg)",
       }}
     >
+      <Background />
       <div
         data-gs-shell-root
         style={{

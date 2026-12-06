@@ -6,18 +6,23 @@
 // 工具只會用到這裡的共用名稱（稀有度、分類、狀態、色名），而且固定讀 T.zh。
 // 新增字串時 zh 與 en 兩邊都要有同樣的 key。
 import { createContext, useContext } from "react";
+import { IN_SUITE, readSuiteLang } from "../core/suite.js";
 
 export const LangCtx = createContext("zh");
 export const useLang = () => useContext(LangCtx);
 
 // 語言偏好存在 gs_lang（GymStats 的 key 一律用 gs_ 前綴）。沒存過時依瀏覽器語言：中文系統用中文，其他用英文。
 const LANG_KEY = "gs_lang";
+const browserLang = () =>
+  String((typeof navigator !== "undefined" && navigator.language) || "").toLowerCase().startsWith("zh") ? "zh" : "en";
 export const readLang = () => {
+  // GymSuite 版：語言由 GymSuite 決定，不讀 gs_lang；GymSuite 沒存過時和它一樣依瀏覽器語言
+  if (IN_SUITE) return readSuiteLang() || browserLang();
   try {
     const s = localStorage.getItem(LANG_KEY);
     if (s === "zh" || s === "en") return s;
   } catch { /* 略過 */ }
-  return String((typeof navigator !== "undefined" && navigator.language) || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  return browserLang();
 };
 export const writeLang = (lang) => { try { localStorage.setItem(LANG_KEY, lang); } catch { /* 略過 */ } };
 

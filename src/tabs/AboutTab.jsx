@@ -410,10 +410,14 @@ export default function AboutTab({ setLang, fontKey, setFontKey }) {
 
       <IntroCard />
 
-      <SectionTitle>{t.aboutLangTitle}</SectionTitle>
-      <div style={{ margin: `0 calc(${PAD_X} + ${fluidSize(8, 10)})` }}>
-        <Segmented bold options={LANGS} value={lang} onChange={setLang} />
-      </div>
+      {!IN_SUITE && (
+        <>
+          <SectionTitle>{t.aboutLangTitle}</SectionTitle>
+          <div style={{ margin: `0 calc(${PAD_X} + ${fluidSize(8, 10)})` }}>
+            <Segmented bold options={LANGS} value={lang} onChange={setLang} />
+          </div>
+        </>
+      )}
 
       <SectionTitle>{t.aboutDisplay}</SectionTitle>
       <DisplayCard fontKey={fontKey} setFontKey={setFontKey} />

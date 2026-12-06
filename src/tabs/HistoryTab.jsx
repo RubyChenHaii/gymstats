@@ -30,7 +30,7 @@ const HISTORY_STYLE = {
   rowRadius: [10, 12],        // 日期格圓角
   rowGap: [9, 11],           // 日期格間距
   rowBg: "#D1DBE5",          // 日期格底色（淺色模式）
-  rowBgDark: "#243447",      // 日期格底色（深色模式）
+  rowBgDark: "#384a63",      // 日期格底色（深色模式）
   dotSize: 12,               // 顏色點直徑（px）
   dotGap: 11,                // 顏色點間距（px）
   maxDots: 6,                // 每一列最多顯示幾個顏色點

@@ -13,14 +13,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --gs-bg: #000000;
+    --gs-bg: #1C1C1E;
     --gs-fg: #F2F2F7;
     --gs-fg-dim: #A1A1A8;
-    --gs-surface: #1C1C1E;
-    --gs-line: #3A3A3C;
-    --gs-divider: #48484A;
+    --gs-surface: #2C2C2E;
+    --gs-line: #48484A;
+    --gs-divider: #5A5A5E;
     --gs-accent: #0A84FF;
-    --gs-nav-bg: #161618;
+    --gs-nav-bg: #252527;
   }
 }
 

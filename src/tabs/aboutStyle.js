@@ -21,20 +21,20 @@ const LIGHT = {
 };
 
 const DARK = {
-  card: "#1C1C1E",
-  button: "#3A3A3C",
+  card: "#2C2C2E",
+  button: "#48484A",
   buttonText: "#F2F2F7",
   selected: "#4A5F8F",
   selectedText: "#FFFFFF",
   primary: "#4A5F8F",
   primaryText: "#FFFFFF",
-  outlineBg: "#2C2C2E",
+  outlineBg: "#3A3A3C",
   outline: "#8E8E93",
   danger: "#FF6B78",
   link: "#0A84FF",
   title: "#8E8E93",
   dim: "#A1A1A8",
-  line: "#48484A",
+  line: "#5A5A5E",
   iconShadow: "0 0 10px rgba(0,0,0,0.8)",
 };
 
