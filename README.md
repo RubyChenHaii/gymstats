@@ -21,7 +21,7 @@ GymStats is a workout analytics app built around training records from GymReco. 
 
 Review your training history, track changes in exercise performance, and celebrate milestones through Medals. 
 
-With GymStats, your progress becomes more than just a record — it becomes something you can see.
+Your progress becomes more than just a record — GymStats turns them into a clear picture of your progress.
 
 ## Live Demo
 
@@ -29,7 +29,81 @@ Open with iPhone Safari or Android Chrome:
 
 👉  https://rubychenhaii.github.io/gymstats
 
-Then: **Share → Add to Home Screen** for full-screen experience.
+Then: **Share → Add to Home Screen** for full-screen experience.
+
+## Highlights
+
+### Short lines that read your training
+
+GymStats talks to you.
+
+A daily insight highlights recent trends in your exercises, based on your latest workouts. 
+
+The wording follows how long ago things happened, and some lines come with a highlighted figure, a status icon, or a tiny chart.
+
+### Charts that fit the exercise
+
+- **Weights and bodyweight:** reps per set as stacked bars, total reps as lines split by weight.
+- **Runs and distance:** distance per day, or pace, where faster sits higher.
+- Swipe through every date, long-press any point to peek at its numbers, and the Y axis rescales itself to what is on screen.
+
+### Ideal ranges
+
+Set a target for the weights you actually lift. 
+
+Every bar that reaches it earns a crown, so you can see at a glance which days hit the goal.
+
+### Medals
+
+Achievements are driven by rules, from weekly consistency streaks to running a cumulative marathon distance. 
+
+Each Medal comes in Bronze, Silver, Gold or Platinum with its own pixel-art icon, and every new one is celebrated with confetti that matches its rarity. The first time you import, your whole history is replayed.
+
+| Bronze                                                        | Silver                                                        | Gold                                                        | Platinum                                                        |
+|:-------------------------------------------------------------:|:-------------------------------------------------------------:|:-----------------------------------------------------------:|:---------------------------------------------------------------:|
+| <img src="public/medal-icons/_default-bronze.png" width="64"> | <img src="public/medal-icons/_default-silver.png" width="64"> | <img src="public/medal-icons/_default-gold.png" width="64"> | <img src="public/medal-icons/_default-platinum.png" width="64"> |
+
+### A dashboard that is yours
+
+The home screen is a free-form grid of tiles. Long-press to drag, resize or remove them, or to add new ones. The date tile paints a gradient from the colors of this month's workouts.
+
+### History at a glance
+
+A calendar of workout days, a year → month history, and a page for every single day.
+
+### Private by design
+
+No account and no backend. 
+
+Your data stays in your browser's local storage. Pure React, with no third-party UI libraries. 
+
+It installs as a PWA, works offline, follows your system's light or dark mode, and speaks English and 繁體中文.
+
+## Screenshots
+
+| Home                                              | Stats                                              | Medals                                              | Day                                              |
+|:-------------------------------------------------:|:--------------------------------------------------:|:---------------------------------------------------:|:------------------------------------------------:|
+| <img src="public/screenshots/home.png" width="200"> | <img src="public/screenshots/stats.png" width="200"> | <img src="public/screenshots/medals.png" width="200"> | <img src="public/screenshots/day.png" width="200"> |
+
+## Getting your data in
+
+1. In GymReco, export your data as a JSON file.
+2. In GymStats, open **About** and import that file.
+
+Each import replaces the previous one, and the file never leaves your device. Only GymReco data schema version 1 is supported.
+
+## Part of GymSuite
+
+[GymSuite](https://github.com/RubyChenHaii/gymsuite) bundles GymReco and GymStats into a single home-screen app. Inside GymSuite, GymStats reads your GymReco data live and read-only, so there is nothing to export or import. GymReco and GymStats also keep working on their own.
+
+## Run it yourself
+
+```bash
+npm install
+npm start
+```
+
+Built with Create React App and React 19.
 
 ## License
 
