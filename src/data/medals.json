@@ -11,11 +11,9 @@
     },
     "category": "consistency",
     "rarity": "bronze",
-    "tags": [
-      "leg"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "",
     "rule": {
       "window": "week",
@@ -41,11 +39,9 @@
     },
     "category": "consistency",
     "rarity": "silver",
-    "tags": [
-      "leg"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "",
     "rule": {
       "window": "week",
@@ -71,11 +67,9 @@
     },
     "category": "consistency",
     "rarity": "gold",
-    "tags": [
-      "leg"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "已改版：原本是一週 4 天；連續 4 週每滿一次算 1 次，不重疊，中斷就重新累計",
     "rule": {
       "streak": {
@@ -90,32 +84,36 @@
           "gte": 2
         }
       }
-    }
+    },
+    "require": [
+      "con-leg-2"
+    ]
   },
   {
     "id": "con-leg-4",
     "name": {
-      "en": "",
-      "zh": ""
+      "en": "Family Bucket",
+      "zh": "全家桶"
     },
     "desc": {
-      "zh": "連續取得 3 次「棒棒腿」，也就是連續 12 週，每週至少 2 天的腿部運動",
-      "en": "Earn Drumsticks 3 times in a row: 12 consecutive weeks with at least 2 leg days each week"
+      "zh": "連續取得 3 次「棒棒腿」",
+      "en": "Earn Drumsticks 3 times in a row"
     },
     "category": "consistency",
     "rarity": "platinum",
-    "tags": [
-      "leg"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
-    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）；名稱留到成就工具階段決定",
+    "status": "final",
+    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）",
     "rule": {
       "medalStreak": {
         "medal": "con-leg-3",
         "length": 3
       }
-    }
+    },
+    "require": [
+      "con-leg-3"
+    ]
   },
   {
     "id": "con-back-1",
@@ -129,11 +127,9 @@
     },
     "category": "consistency",
     "rarity": "bronze",
-    "tags": [
-      "back"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "",
     "rule": {
       "window": "week",
@@ -159,11 +155,9 @@
     },
     "category": "consistency",
     "rarity": "silver",
-    "tags": [
-      "back"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "",
     "rule": {
       "window": "week",
@@ -180,8 +174,8 @@
   {
     "id": "con-back-3",
     "name": {
-      "en": "Hanma",
-      "zh": "範馬"
+      "en": "Baki",
+      "zh": "刃牙"
     },
     "desc": {
       "zh": "連續 4 週，每週至少 2 天的背部運動",
@@ -189,11 +183,9 @@
     },
     "category": "consistency",
     "rarity": "gold",
-    "tags": [
-      "back"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "已改版：原本是一週 4 天；連續 4 週每滿一次算 1 次，不重疊，中斷就重新累計",
     "rule": {
       "streak": {
@@ -208,32 +200,36 @@
           "gte": 2
         }
       }
-    }
+    },
+    "require": [
+      "con-back-2"
+    ]
   },
   {
     "id": "con-back-4",
     "name": {
-      "en": "",
-      "zh": ""
+      "en": "Yujiro",
+      "zh": "勇次郎"
     },
     "desc": {
-      "zh": "連續取得 3 次「範馬」，也就是連續 12 週，每週至少 2 天的背部運動",
-      "en": "Earn Hanma 3 times in a row: 12 consecutive weeks with at least 2 back days each week"
+      "zh": "連續取得 3 次「刃牙」",
+      "en": "Earn Baki 3 times in a row"
     },
     "category": "consistency",
     "rarity": "platinum",
-    "tags": [
-      "back"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
-    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）；名稱留到成就工具階段決定",
+    "status": "final",
+    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）",
     "rule": {
       "medalStreak": {
         "medal": "con-back-3",
         "length": 3
       }
-    }
+    },
+    "require": [
+      "con-back-3"
+    ]
   },
   {
     "id": "con-chest-1",
@@ -247,11 +243,9 @@
     },
     "category": "consistency",
     "rarity": "bronze",
-    "tags": [
-      "chest"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "",
     "rule": {
       "window": "week",
@@ -277,11 +271,9 @@
     },
     "category": "consistency",
     "rarity": "silver",
-    "tags": [
-      "chest"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "",
     "rule": {
       "window": "week",
@@ -307,11 +299,9 @@
     },
     "category": "consistency",
     "rarity": "gold",
-    "tags": [
-      "chest"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
+    "status": "final",
     "note": "已改版：原本是一週 4 天；連續 4 週每滿一次算 1 次，不重疊，中斷就重新累計",
     "rule": {
       "streak": {
@@ -326,32 +316,36 @@
           "gte": 2
         }
       }
-    }
+    },
+    "require": [
+      "con-chest-2"
+    ]
   },
   {
     "id": "con-chest-4",
     "name": {
-      "en": "",
-      "zh": ""
+      "en": "Superman",
+      "zh": "超人"
     },
     "desc": {
-      "zh": "連續取得 3 次「胸肌人」，也就是連續 12 週，每週至少 2 天的胸肌運動",
-      "en": "Earn Chester 3 times in a row: 12 consecutive weeks with at least 2 chest days each week"
+      "zh": "連續取得 3 次「胸肌人」",
+      "en": "Earn Chester 3 times in a row"
     },
     "category": "consistency",
     "rarity": "platinum",
-    "tags": [
-      "chest"
-    ],
+    "tags": [],
     "hidden": false,
-    "status": "draft",
-    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）；名稱留到成就工具階段決定",
+    "status": "final",
+    "note": "連續取得 3 次對應的 Gold（結果等同連續 12 週、每週至少 2 天）",
     "rule": {
       "medalStreak": {
         "medal": "con-chest-3",
         "length": 3
       }
-    }
+    },
+    "require": [
+      "con-chest-3"
+    ]
   },
   {
     "id": "vol-abs",
@@ -365,9 +359,7 @@
     },
     "category": "volume",
     "rarity": "gold",
-    "tags": [
-      "abs"
-    ],
+    "tags": [],
     "hidden": false,
     "status": "draft",
     "note": "只算重量模式的 reps（圈數模式的 reps 是圈數）；伸展運動是否排除待定",
@@ -386,32 +378,38 @@
   {
     "id": "vol-arms",
     "name": {
-      "en": "Popeye",
-      "zh": "大力水手"
+      "en": "Star Platinum",
+      "zh": "白金之星"
     },
     "desc": {
-      "zh": "單日手臂訓練累計達成 70 reps",
-      "en": "Reach 70 total reps of arm training in a single day"
+      "zh": "單週手臂訓練累計達成 150 reps",
+      "en": "Reach 150 total reps of arm training within a week"
     },
     "category": "volume",
     "rarity": "platinum",
     "tags": [
-      "arms"
+      "Anime"
     ],
     "hidden": false,
-    "status": "draft",
-    "note": "同 Crunchy Abs",
+    "status": "final",
+    "note": "",
     "rule": {
-      "window": "day",
+      "window": "week",
       "when": {
         "totalReps": {
           "muscleGroup": [
             "手臂"
+          ],
+          "kind": [
+            "weight"
           ]
         },
-        "gte": 70
+        "gte": 150
       }
-    }
+    },
+    "require": [
+      "vol-arms-3"
+    ]
   },
   {
     "id": "dist-marathon",
@@ -425,9 +423,7 @@
     },
     "category": "distance",
     "rarity": "gold",
-    "tags": [
-      "running"
-    ],
+    "tags": [],
     "hidden": false,
     "status": "draft",
     "note": "終身累計、可重複取得；只計算肌群為「跑步」的紀錄（需在 GymReco 把跑步動作的肌群改成「跑步」）",
@@ -456,9 +452,7 @@
     },
     "category": "milestones",
     "rarity": "bronze",
-    "tags": [
-      "green"
-    ],
+    "tags": [],
     "hidden": false,
     "status": "draft",
     "note": "已定案：當日所有 exercise 都是綠色，而且至少 2 筆",
@@ -559,11 +553,7 @@
     },
     "category": "milestones",
     "rarity": "silver",
-    "tags": [
-      "red",
-      "yellow",
-      "blue"
-    ],
+    "tags": [],
     "hidden": false,
     "status": "draft",
     "note": "紅＝任一紅；藍＝淺藍或深藍皆可",
@@ -601,11 +591,7 @@
     },
     "category": "milestones",
     "rarity": "silver",
-    "tags": [
-      "red",
-      "green",
-      "blue"
-    ],
+    "tags": [],
     "hidden": false,
     "status": "draft",
     "note": "紅＝任一紅；藍＝淺藍或深藍皆可",
@@ -643,12 +629,7 @@
     },
     "category": "milestones",
     "rarity": "gold",
-    "tags": [
-      "blue",
-      "purple",
-      "yellow",
-      "grey"
-    ],
+    "tags": [],
     "hidden": false,
     "status": "draft",
     "note": "深藍＝#007AFF；紫只算 #AF52DE",
@@ -688,7 +669,7 @@
     "category": "easterEggs",
     "rarity": "platinum",
     "tags": [],
-    "hidden": false,
+    "hidden": true,
     "status": "draft",
     "note": "",
     "rule": {
@@ -697,7 +678,10 @@
         "distinctMuscleGroups": {},
         "gte": 10
       }
-    }
+    },
+    "require": [
+      "mil-pentagon"
+    ]
   },
   {
     "id": "egg-artist",
@@ -745,7 +729,10 @@
       "has": {
         "medal": "mil-rgb"
       }
-    }
+    },
+    "require": [
+      "mil-rgb"
+    ]
   },
   {
     "id": "egg-printer",
@@ -769,7 +756,10 @@
       "has": {
         "medal": "mil-cmyk"
       }
-    }
+    },
+    "require": [
+      "mil-cmyk"
+    ]
   },
   {
     "id": "egg-itten",
@@ -855,6 +845,253 @@
           ]
         },
         "gte": 1
+      }
+    }
+  },
+  {
+    "id": "dist-half-marathon",
+    "name": {
+      "en": "21K",
+      "zh": "半馬"
+    },
+    "desc": {
+      "zh": "跑步累積總里程每達到 21 公里取得一次",
+      "en": "Earn this each time your total running distance adds up to another 21 km"
+    },
+    "category": "distance",
+    "rarity": "silver",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "終身累計、可重複取得；只計算肌群為「跑步」的紀錄。",
+    "rule": {
+      "window": "lifetime",
+      "when": {
+        "totalDistance": {
+          "muscleGroup": [
+            "跑步"
+          ],
+          "unit": "km"
+        },
+        "repeatEvery": 21
+      }
+    }
+  },
+  {
+    "id": "con-arm-2",
+    "name": {
+      "en": "Armor",
+      "zh": "鎧甲"
+    },
+    "desc": {
+      "zh": "一週內從事 3 天以上的手臂運動",
+      "en": "Train arms on 3 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "silver",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "手臂"
+          ]
+        },
+        "gte": 3
+      }
+    }
+  },
+  {
+    "id": "con-arm-1",
+    "name": {
+      "en": "Armband",
+      "zh": "臂章"
+    },
+    "desc": {
+      "zh": "一週內從事 2 天以上的手臂運動",
+      "en": "Train arms on 2 or more days within a week"
+    },
+    "category": "consistency",
+    "rarity": "bronze",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "distinctDays": {
+          "muscleGroup": [
+            "手臂"
+          ]
+        },
+        "gte": 2
+      }
+    }
+  },
+  {
+    "id": "con-arm-3",
+    "name": {
+      "en": "Armstrong",
+      "zh": "阿姆斯壯"
+    },
+    "desc": {
+      "zh": "連續 4 週，每週至少 2 天的手臂運動",
+      "en": "Train arms on at least 2 days a week, for 4 weeks in a row"
+    },
+    "category": "consistency",
+    "rarity": "gold",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "streak": {
+        "window": "week",
+        "length": 4,
+        "each": {
+          "distinctDays": {
+            "muscleGroup": [
+              "手臂"
+            ]
+          },
+          "gte": 2
+        }
+      }
+    },
+    "require": [
+      "con-arm-2"
+    ]
+  },
+  {
+    "id": "con-arm-4",
+    "name": {
+      "en": "Popeye",
+      "zh": "大力水手"
+    },
+    "desc": {
+      "zh": "連續取得 3 次「阿姆斯壯」",
+      "en": "Earn Armstrong 3 times in a row"
+    },
+    "category": "consistency",
+    "rarity": "platinum",
+    "tags": [],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "medalStreak": {
+        "medal": "con-arm-3",
+        "length": 3
+      }
+    },
+    "require": [
+      "con-arm-3"
+    ]
+  },
+  {
+    "id": "vol-arms-2",
+    "name": {
+      "en": "Stone Free",
+      "zh": "石之自由"
+    },
+    "desc": {
+      "zh": "單日手臂訓練累計達成 50 reps",
+      "en": "Reach 50 total reps of arm training in a single day"
+    },
+    "category": "volume",
+    "rarity": "silver",
+    "tags": [
+      "Anime"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "day",
+      "when": {
+        "totalReps": {
+          "muscleGroup": [
+            "手臂"
+          ],
+          "kind": [
+            "weight"
+          ]
+        },
+        "gte": 50
+      }
+    }
+  },
+  {
+    "id": "vol-arms-3",
+    "name": {
+      "en": "Gold Experience",
+      "zh": "黃金體驗"
+    },
+    "desc": {
+      "zh": "單週手臂訓練累計達成 100 reps",
+      "en": "Reach 100 total reps of arm training within a week"
+    },
+    "category": "volume",
+    "rarity": "gold",
+    "tags": [
+      "Anime"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "week",
+      "when": {
+        "totalReps": {
+          "muscleGroup": [
+            "手臂"
+          ],
+          "kind": [
+            "weight"
+          ]
+        },
+        "gte": 100
+      }
+    },
+    "require": [
+      "vol-arms-2"
+    ]
+  },
+  {
+    "id": "vol-arms-1",
+    "name": {
+      "en": "The World",
+      "zh": "世界"
+    },
+    "desc": {
+      "zh": "單日手臂訓練累計達成 30 reps",
+      "en": "Reach 30 total reps of arm training in a single day"
+    },
+    "category": "volume",
+    "rarity": "bronze",
+    "tags": [
+      "Anime"
+    ],
+    "hidden": false,
+    "status": "draft",
+    "note": "",
+    "rule": {
+      "window": "day",
+      "when": {
+        "totalReps": {
+          "muscleGroup": [
+            "手臂"
+          ],
+          "kind": [
+            "weight"
+          ]
+        },
+        "gte": 30
       }
     }
   }

@@ -1,6 +1,7 @@
 // medalList.js：成就清單的資料整理、排序、篩選與顯示設定（Medals 分頁）
 // - 成就的肌群／顏色標籤由規則推導（core/medals/tags.js）。
 // - 排序依肌群／顏色時，取清單順序（色盤順序、肌群順序）最前面的那一個；沒有標籤的一律排最後。
+// - 排序層級：稀有度＝稀有度→肌群→類別；肌群／顏色＝該欄位→類別→稀有度（低到高）；最後看 medals.json 順序。順序／反序只翻轉第一層。
 // - 篩選：某一類（肌群或顏色）的標籤「全部」被隱藏才不顯示；沒有標籤的成就不受該類篩選影響。
 // - 排序方式與「顯示未取得」存在 gs_medal_view。
 import { useCallback, useState } from "react";
@@ -58,25 +59,48 @@ export const filterRows = (rows, filter, showLocked) =>
     passes(r.groups, filter.hiddenGroups) &&
     passes(r.colors, filter.hiddenColors));
 
-const rankOf = (row, key) => {
-  if (key === "rarity") return RARITY_ORDER.indexOf(row.medal.rarity);
+export const CATEGORY_ORDER = ["consistency", "volume", "distance", "milestones", "easterEggs"];
+
+const rarityRank = (row) => RARITY_ORDER.indexOf(row.medal.rarity);
+const categoryRank = (row) => {
+  const i = CATEGORY_ORDER.indexOf(row.medal.category);
+  return i < 0 ? CATEGORY_ORDER.length : i;
+};
+// 肌群／顏色順位；沒有標籤＝-1
+const tagRank = (row, key) => {
   const first = key === "color" ? row.colors[0] : row.groups[0];
   if (first === undefined) return -1;
   return (key === "color" ? COLOR_OPTS : MG_OPTIONS).indexOf(first);
 };
 
-// 同一順位內：已取得在前 → 稀有度高在前 → medals.json 的順序
+// 各排序方式的比較順序（前面的優先），dir 只翻轉第一層：
+//   稀有度：稀有度 → 肌群 → 類別 → medals.json 順序
+//   肌群　：肌群 → 類別 → 稀有度（低到高）→ medals.json 順序
+//   顏色　：顏色 → 類別 → 稀有度（低到高）→ medals.json 順序
+const SORT_LEVELS = {
+  rarity: ["rarity", "group", "category"],
+  group: ["group", "category", "rarity"],
+  color: ["color", "category", "rarity"],
+};
+
+// sign 只用在可翻轉的第一層；沒有標籤的永遠排後面，不受翻轉影響
+const compareLevel = (a, b, level, sign) => {
+  if (level === "category") return categoryRank(a) - categoryRank(b);
+  if (level === "rarity") return sign * (rarityRank(a) - rarityRank(b));
+  const ra = tagRank(a, level);
+  const rb = tagRank(b, level);
+  if ((ra < 0) !== (rb < 0)) return ra < 0 ? 1 : -1;
+  return sign * (ra - rb);
+};
+
 export const sortRows = (rows, key, dir) => {
-  const sign = dir === "desc" ? -1 : 1;
+  const flip = dir === "desc" ? -1 : 1;
+  const levels = SORT_LEVELS[key] || SORT_LEVELS.rarity;
   return [...rows].sort((a, b) => {
-    const ra = rankOf(a, key);
-    const rb = rankOf(b, key);
-    if ((ra < 0) !== (rb < 0)) return ra < 0 ? 1 : -1; // 沒有標籤的永遠排最後
-    return (
-      sign * (ra - rb) ||
-      Number(b.count > 0) - Number(a.count > 0) ||
-      RARITY_ORDER.indexOf(b.medal.rarity) - RARITY_ORDER.indexOf(a.medal.rarity) ||
-      a.index - b.index
-    );
+    for (let i = 0; i < levels.length; i++) {
+      const c = compareLevel(a, b, levels[i], i === 0 ? flip : 1);
+      if (c) return c;
+    }
+    return a.index - b.index;
   });
 };
