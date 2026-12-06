@@ -83,7 +83,7 @@ It installs as a PWA, works offline, follows your system's light or dark mode, a
 
 | Home                                              | Stats                                              | Medals                                              | Day                                              |
 |:-------------------------------------------------:|:--------------------------------------------------:|:---------------------------------------------------:|:------------------------------------------------:|
-| <img src="public/screenshots/home.png" width="200"> | <img src="public/screenshots/stats.png" width="200"> | <img src="public/screenshots/medals.png" width="201"> | <img src="public/screenshots/day.png" width="200"> |
+| <img src="public/screenshots/home.PNG" width="200"> | <img src="public/screenshots/stats.PNG" width="200"> | <img src="public/screenshots/medals.PNG" width="200"> | <img src="public/screenshots/day.PNG" width="200"> |
 
 ## Getting your data in
 

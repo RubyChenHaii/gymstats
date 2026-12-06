@@ -81,7 +81,7 @@ GymStats 會對你說話。
 
 | 首頁                                              | 統計                                               | 成就                                                | 單日                                             |
 |:-------------------------------------------------:|:--------------------------------------------------:|:---------------------------------------------------:|:------------------------------------------------:|
-| <img src="public/screenshots/home.png" width="200"> | <img src="public/screenshots/stats.png" width="200"> | <img src="public/screenshots/medals.png" width="200"> | <img src="public/screenshots/day.png" width="200"> |
+| <img src="public/screenshots/home.PNG" width="200"> | <img src="public/screenshots/stats.PNG" width="200"> | <img src="public/screenshots/medals.PNG" width="200"> | <img src="public/screenshots/day.PNG" width="200"> |
 
 ## 匯入你的資料
 
