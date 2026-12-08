@@ -825,13 +825,13 @@
       "zh": "三位一體"
     },
     "desc": {
-      "zh": "同時持有 Bronze、Silver、Gold 成就至少各一個",
+      "zh": "同時持有銅牌、銀牌、金牌成就至少各一個",
       "en": "Hold at least one Bronze, one Silver and one Gold medal at the same time"
     },
     "category": "easterEggs",
     "rarity": "platinum",
     "tags": [],
-    "hidden": false,
+    "hidden": true,
     "status": "draft",
     "note": "",
     "rule": {
